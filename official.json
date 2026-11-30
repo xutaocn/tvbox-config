@@ -1535,6 +1535,12 @@
   {
    "name": "直播源",
    "type": 0
+  },
+  {
+   "name": "央视高清",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/cctv.m3u",
+   "playerType": 0
   }
  ],
  "homepage": "https://www.tvbox.org/",

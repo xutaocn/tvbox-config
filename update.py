@@ -21,6 +21,16 @@ UPSTREAM = {
 }
 UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
 
+# 固定注入的直播组：央视高清（cctv.m3u 与本脚本同目录，随仓库发布）
+EXTRA_LIVES = [
+    {
+        "name": "央视高清",
+        "type": 0,
+        "url": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/cctv.m3u",
+        "playerType": 0,
+    },
+]
+
 
 def log(msg):
     print(time.strftime("%H:%M:%S"), msg, flush=True)
@@ -130,6 +140,18 @@ def clean_doh(cfg, dblock):
     return cfg
 
 
+def inject_lives(cfg):
+    """把固定直播组补进 lives（已存在同名组则跳过，避免重复）。"""
+    cfg = dict(cfg)
+    lives = list(cfg.get("lives", []))
+    names = {str(x.get("name", "")) for x in lives}
+    for g in EXTRA_LIVES:
+        if g["name"] not in names:
+            lives.append(dict(g))
+    cfg["lives"] = lives
+    return cfg
+
+
 def clean_parses(cfg, pblock):
     if not pblock:
         return cfg
@@ -186,6 +208,7 @@ def main():
         cleaned = clean_parses(cleaned, pblock)
         cleaned = clean_lives(cleaned, lblock)
         cleaned = clean_doh(cleaned, dblock)
+        cleaned = inject_lives(cleaned)
         write_json("official.json", cleaned)
         status["sources"]["official"] = {
             "config_md5": hashlib.md5(raw).hexdigest(),
