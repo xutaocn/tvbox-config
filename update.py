@@ -116,8 +116,15 @@ def clean_parses(cfg, pblock):
     if not pblock:
         return cfg
     cfg = dict(cfg)
-    cfg["parses"] = [p for p in cfg.get("parses", [])
-                     if (str(p.get("name", "")) + "|" + str(p.get("url", ""))) not in pblock]
+    kept = []
+    for p in cfg.get("parses", []):
+        name = str(p.get("name", ""))
+        url = str(p.get("url", ""))
+        base = url.split("?")[0]
+        if (name + "|" + url) in pblock or (name + "|" + base) in pblock:
+            continue
+        kept.append(p)
+    cfg["parses"] = kept
     return cfg
 
 
