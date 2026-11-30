@@ -21,15 +21,15 @@ UPSTREAM = {
 }
 UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
 
-# 固定注入的直播组：央视高清（cctv.m3u 与本脚本同目录，随仓库发布）
-EXTRA_LIVES = [
-    {
-        "name": "央视高清",
-        "type": 0,
-        "url": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/cctv.m3u",
-        "playerType": 0,
-    },
-]
+# 独立直播配置 live.json 的头部组：央视高清（cctv.m3u 与本脚本同目录，随仓库发布）
+# playerType: 1 = IJK（LJK）硬解，直播默认走这个内核
+CCTV_LIVE = {
+    "name": "央视高清",
+    "type": 0,
+    "url": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/cctv.m3u",
+    "playerType": 1,
+    "epg": "http://epg.51zmt.top:8000/e.xml",
+}
 
 
 def log(msg):
@@ -140,16 +140,22 @@ def clean_doh(cfg, dblock):
     return cfg
 
 
-def inject_lives(cfg):
-    """把固定直播组补进 lives（已存在同名组则跳过，避免重复）。"""
-    cfg = dict(cfg)
-    lives = list(cfg.get("lives", []))
-    names = {str(x.get("name", "")) for x in lives}
-    for g in EXTRA_LIVES:
-        if g["name"] not in names:
-            lives.append(dict(g))
-    cfg["lives"] = lives
-    return cfg
+def write_live_json(cfg):
+    """生成独立直播配置 live.json：央视高清置顶 + 上游清理后的直播组。
+
+    点播配置（merged/official/fish）只保留点播内容，不再塞直播组；
+    用户在 TVBox 的"直播源"里单独填 live.json 地址即可。
+    """
+    lives = [dict(CCTV_LIVE)]
+    seen = {CCTV_LIVE["name"]}
+    for x in cfg.get("lives", []):
+        name = str(x.get("name", ""))
+        if name in seen:      # 同名组只保留第一个（上游有 Kimentanm 正反两个代理的重复项）
+            continue
+        seen.add(name)
+        lives.append(dict(x))
+    write_json("live.json", {"epg": "http://epg.51zmt.top:8000/e.xml", "lives": lives})
+    return len(lives)
 
 
 def clean_parses(cfg, pblock):
@@ -208,8 +214,9 @@ def main():
         cleaned = clean_parses(cleaned, pblock)
         cleaned = clean_lives(cleaned, lblock)
         cleaned = clean_doh(cleaned, dblock)
-        cleaned = inject_lives(cleaned)
         write_json("official.json", cleaned)
+        live_count = write_live_json(cleaned)
+        log("live.json ok: %d 组（央视高清置顶）" % live_count)
         status["sources"]["official"] = {
             "config_md5": hashlib.md5(raw).hexdigest(),
             "spider_md5": smd5,

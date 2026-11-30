@@ -797,6 +797,42 @@
    "hide": 1
   },
   {
+   "key": "tv_back-026_tiantang",
+   "name": "🍀┃天堂┃资源·1号VIP源",
+   "type": 1,
+   "api": "https://api.dyttcj.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "categories": [
+    "韩国剧",
+    "欧美剧",
+    "台湾剧",
+    "战争片",
+    "国产剧",
+    "大陆综艺"
+   ],
+   "hide": 1
+  },
+  {
+   "key": "tv_back-026_JuLiang",
+   "name": "🍀┃巨量┃资源·1号VIP源",
+   "type": 1,
+   "api": "https://api.juliang.live/api/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "categories": [
+    "韩国剧",
+    "欧美剧",
+    "台湾剧",
+    "战争片",
+    "国产剧",
+    "大陆综艺"
+   ],
+   "hide": 1
+  },
+  {
    "key": "tv_back-023_量子资源",
    "name": "🥑┃量子┃资源·ok线路1",
    "type": 1,
@@ -1535,12 +1571,6 @@
   {
    "name": "直播源",
    "type": 0
-  },
-  {
-   "name": "央视高清",
-   "type": 0,
-   "url": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/cctv.m3u",
-   "playerType": 0
   }
  ],
  "homepage": "https://www.tvbox.org/",

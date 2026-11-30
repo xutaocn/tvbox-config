@@ -10,16 +10,14 @@
 | official.json | 100 | 官方源净化版，只保留 dex 里真实存在的类 |
 | fish.json | 104 | 摸鱼儿，完整 jar（1536 类），4K 站点 39 个，网盘源偏多 |
 
-## 央视直播（cctv.m3u）
+## 直播源（live.json，独立于点播配置）
 
-`cctv.m3u` 是一份独立的央视直播源清单，已作为"央视高清"组注入 merged.json / official.json 的 `lives`。
+直播单独一份配置，点播配置（merged / official / fish）里不再混直播组，两边互不干扰。
 
-- 覆盖 CCTV-1 至 CCTV-15（缺 CCTV-16 奥运、CCTV-17 农业农村，暂无可用国内源）
-- 每个频道两条线路：湖南 IPTV（119.39.9.8:9901，实测 6.5 MB/s）+ 山西 IPTV（124.165.251.82:85，实测 413 KB/s）
-- 28 条线路全部实测返回有效 m3u8 播放列表
-- 地址：`https://raw.githubusercontent.com/xutaocn/tvbox-config/main/cctv.m3u`
-
-选择口径：只采用国内 IP 的 IPTV 源。Guovin 聚合源里 171 条央视中 109 条是海外 IP 转播（63.141.x / 38.75.x / 74.91.x 等），国内观看会卡，未采用。
+- **地址**：`https://raw.githubusercontent.com/xutaocn/tvbox-config/main/live.json`（TVBox 的"直播源地址"填这里）
+- **组结构**：央视高清置顶（`playerType: 1` = IJK/LJK 硬解，自带 51zmt EPG）+ 上游清理后 16 组（Kimentanm 的同内容双代理重复项已去掉）
+- **cctv.m3u** 是央视高清组的播放列表：CCTV-1 至 CCTV-15，每频道两条线路 —— 湖南 IPTV（119.39.9.8:9901，实测 6.5 MB/s）+ 山西 IPTV（124.165.251.82:85，实测 413 KB/s），28 条全部实测返回有效播放列表
+- 缺 CCTV-16 奥运、CCTV-17 农业农村，暂无可用国内源
 
 ## 地址
 
@@ -44,9 +42,10 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/fish.json
 
 | 文件 | 站点 | 解析 | 直播 | DoH |
 |---|---|---|---|---|---|
-| **merged.json** | 103 | 25 | 18 | 0 |
-| official.json | 91 | 25 | 18 | 0 |
+| **merged.json** | 105 | 25 | 17 | 0 |
+| official.json | 93 | 25 | 17 | 0 |
 | fish.json | 104 | 0 | 1 | 0 |
+| live.json | — | — | 17 | — |
 
 ## 各字段清理口径
 
