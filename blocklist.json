@@ -85,5 +85,22 @@
   "巧技二|http://pan.qiaoji8.com/tvbox/gouzi.php",
   "-zui-|https://jx.zui.cm/"
  ],
- "parse_note": "解析接口二次核验：IP 端口不通 / TCP 失败 / NXDOMAIN。777 因 SSL 证书验证失败被误判，实际 TCP 通，保留。"
+ "parse_note": "解析接口二次核验：IP 端口不通 / TCP 失败 / NXDOMAIN。777 因 SSL 证书验证失败被误判，实际 TCP 通，保留。",
+ "live_keys": [
+  "直播|http://home.jundie.top:81/Cat/tv/live.txt",
+  "肥猫|http://我不是.肥猫.live/TV/tvzb.txt",
+  "IPV6|https://raw.liucn.cc/box/lib/tv/ipv6.m3u",
+  "极直播电视(php)|http://php.cqshushu.ggff.net/jzb.php?公众号【医工学习日志】",
+  "88KQ|http://php.cqshushu.ggff.net/kqt.php?公众号【医工学习日志】",
+  "港澳台|http://rihou.cc:567/gggg.nzk"
+ ],
+ "live_note": "直播订阅测活：404 或 DNS 不可达。type=3/python 类无 URL 的保留（无法静态测）。",
+ "doh_names": [
+  "Google",
+  "Cloudflare",
+  "AdGuard",
+  "DNSWatch",
+  "Quad9"
+ ],
+ "doh_note": "5 个 DoH 全部不可达（Google/AdGuard/Quad9 网络不可达、Cloudflare 被 reset、DNSWatch 域名注销、Quad9 URL 还拼错 dns-quer）。删除后 TVBox 走系统 DNS。"
 }

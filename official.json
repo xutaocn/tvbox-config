@@ -1446,33 +1446,9 @@
    "logo": "https://epg.112114.xyz/logo/{name}.png"
   },
   {
-   "name": "直播",
-   "type": 0,
-   "url": "http://home.jundie.top:81/Cat/tv/live.txt",
-   "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}"
-  },
-  {
-   "name": "肥猫",
-   "type": 0,
-   "url": "http://我不是.肥猫.live/TV/tvzb.txt",
-   "playerType": 1,
-   "ua": "okhttp/3.15",
-   "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
-  },
-  {
    "name": "SAO0",
    "type": 0,
    "url": "https://raw.liucn.cc/box/libs/tv/tvlive.txt",
-   "playerType": 1,
-   "ua": "okhttp/3.15",
-   "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
-  },
-  {
-   "name": "IPV6",
-   "type": 0,
-   "url": "https://raw.liucn.cc/box/lib/tv/ipv6.m3u",
    "playerType": 1,
    "ua": "okhttp/3.15",
    "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
@@ -1517,12 +1493,6 @@
    "logo": "https://live.fanmingming.com/tv/{name}.png"
   },
   {
-   "name": "极直播电视(php)",
-   "url": "http://php.cqshushu.ggff.net/jzb.php?公众号【医工学习日志】",
-   "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
-  },
-  {
    "name": "快直播体育(python)",
    "type": 3,
    "api": "http://urlzf.zone.id/tvjk/kzbty.py",
@@ -1547,12 +1517,6 @@
    "ext": {}
   },
   {
-   "name": "88KQ",
-   "url": "http://php.cqshushu.ggff.net/kqt.php?公众号【医工学习日志】",
-   "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
-  },
-  {
    "name": "16万•MV",
    "type": 0,
    "url": "https://gh.tryxd.cn/raw.githubusercontent.com/lystv/short/main/影视/tvb/MTV.txt"
@@ -1567,12 +1531,6 @@
    "name": "Guovin",
    "type": 0,
    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u"
-  },
-  {
-   "name": "港澳台",
-   "type": 0,
-   "url": "http://rihou.cc:567/gggg.nzk",
-   "playerType": 1
   },
   {
    "name": "直播源",
@@ -1687,50 +1645,7 @@
   "pv.vipwm.cc",
   "static-mozai.4gtv.tv"
  ],
- "doh": [
-  {
-   "name": "Google",
-   "url": "https://dns.google/dns-query",
-   "ips": [
-    "8.8.4.4",
-    "8.8.8.8"
-   ]
-  },
-  {
-   "name": "Cloudflare",
-   "url": "https://cloudflare-dns.com/dns-query",
-   "ips": [
-    "1.1.1.1",
-    "1.0.0.1",
-    "2606:4700:4700::1111",
-    "2606:4700:4700::1001"
-   ]
-  },
-  {
-   "name": "AdGuard",
-   "url": "https://dns.adguard.com/dns-query",
-   "ips": [
-    "94.140.14.140",
-    "94.140.14.141"
-   ]
-  },
-  {
-   "name": "DNSWatch",
-   "url": "https://resolver2.dns.watch/dns-query",
-   "ips": [
-    "84.200.69.80",
-    "84.200.70.40"
-   ]
-  },
-  {
-   "name": "Quad9",
-   "url": "https://dns.quad9.net/dns-quer",
-   "ips": [
-    "9.9.9.9",
-    "149.112.112.112"
-   ]
-  }
- ],
+ "doh": [],
  "headers": [
   {
    "host": "hlsztemgsplive.miguvideo.com",

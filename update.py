@@ -107,9 +107,27 @@ def load_blocklist():
     try:
         with open("blocklist.json", encoding="utf-8") as f:
             d = json.load(f)
-        return set(d.get("keys", [])), set(d.get("parse_keys", []))
+        return (set(d.get("keys", [])), set(d.get("parse_keys", [])),
+                set(d.get("live_keys", [])), set(d.get("doh_names", [])))
     except Exception:
-        return set(), set()
+        return set(), set(), set(), set()
+
+
+def clean_lives(cfg, lblock):
+    if not lblock:
+        return cfg
+    cfg = dict(cfg)
+    cfg["lives"] = [l for l in cfg.get("lives", [])
+                    if (str(l.get("name", "")) + "|" + str(l.get("url", ""))) not in lblock]
+    return cfg
+
+
+def clean_doh(cfg, dblock):
+    if not dblock:
+        return cfg
+    cfg = dict(cfg)
+    cfg["doh"] = [x for x in cfg.get("doh", []) if str(x.get("name", "")) not in dblock]
+    return cfg
 
 
 def clean_parses(cfg, pblock):
@@ -153,9 +171,11 @@ def write_json(path, obj):
 
 def main():
     status = {"updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sources": {}}
-    block, pblock = load_blocklist()
+    block, pblock, lblock, dblock = load_blocklist()
     status["blocklist_size"] = len(block)
     status["parse_blocklist_size"] = len(pblock)
+    status["live_blocklist_size"] = len(lblock)
+    status["doh_blocklist_size"] = len(dblock)
 
     # ---------- official ----------
     try:
@@ -164,6 +184,8 @@ def main():
         cls, smd5, _ = load_spider(cfg.get("spider", ""))
         cleaned, dropped = clean_sites(cfg, cls, block)
         cleaned = clean_parses(cleaned, pblock)
+        cleaned = clean_lives(cleaned, lblock)
+        cleaned = clean_doh(cleaned, dblock)
         write_json("official.json", cleaned)
         status["sources"]["official"] = {
             "config_md5": hashlib.md5(raw).hexdigest(),
@@ -188,6 +210,8 @@ def main():
             wcls, wmd5, _ = load_spider(w2.get("spider", ""))
             w2_clean, w2_drop = clean_sites(w2, wcls, block)
             w2_clean = clean_parses(w2_clean, pblock)
+            w2_clean = clean_lives(w2_clean, lblock)
+            w2_clean = clean_doh(w2_clean, dblock)
             spider_same = str(cfg.get("spider", "")) == str(w2.get("spider", ""))
             o_keys = set(s["key"] for s in cleaned["sites"])
             extra = [s for s in w2_clean["sites"] if s["key"] not in o_keys]
@@ -215,6 +239,8 @@ def main():
         fcls, fmd5, _ = load_spider(fish.get("spider", ""))
         fclean, fdrop = clean_sites(fish, fcls, block)
         fclean = clean_parses(fclean, pblock)
+        fclean = clean_lives(fclean, lblock)
+        fclean = clean_doh(fclean, dblock)
         write_json("fish.json", fclean)
         status["sources"]["fish"] = {
             "spider_md5": fmd5, "classes": len(fcls),

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-30T17:17:57Z",
+ "updated_at": "2026-11-30T17:32:01Z",
  "sources": {
   "official": {
    "config_md5": "a9373ba4d1c0b5dc9cc15f56169b0374",
@@ -27,5 +27,7 @@
   }
  },
  "blocklist_size": 9,
- "parse_blocklist_size": 24
+ "parse_blocklist_size": 24,
+ "live_blocklist_size": 6,
+ "doh_blocklist_size": 5
 }

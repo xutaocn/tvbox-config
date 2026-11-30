@@ -31,11 +31,19 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/fish.json
 
 ## 当前结果
 
-| 文件 | 原始 | 剔除缺类 | 剔除死直连 | 最终 |
-|---|---|---|---|---|
-| official.json | 160 | 60 | 9 | 91 |
-| merged.json | 160+95 | 60 | 9 | 103 |
-| fish.json | 104 | 0 | 0 | 104 |
+| 文件 | 站点 | 解析 | 直播 | DoH |
+|---|---|---|---|---|---|
+| **merged.json** | 103 | 25 | 17 | 0 |
+| official.json | 91 | 25 | 17 | 0 |
+| fish.json | 104 | 0 | 1 | 0 |
+
+## 各字段清理口径
+
+- `sites`：剔除 dex 里不存在的类（69）+ 直连死链（9）
+- `parses`：两轮核验（HTTP + DoH/TCP），剔除 24 个
+- `lives`：404 / DNS 不可达的剔除 6 个；type=3 python 类无 URL 的保留（无法静态测）
+- `doh`：5 个全部不可达，清空，TVBox 走系统 DNS
+- `rules` / `ads`：无法静态测活，保留（`ads` 在 app 里零引用）
 
 ## 更新日志
 
