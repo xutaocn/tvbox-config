@@ -27,9 +27,16 @@ def log(msg):
 
 
 def fetch(url, timeout=90):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    last = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:
+            last = e
+            time.sleep(2 + attempt * 2)
+    raise last
 
 
 def parse_spider(spider):
@@ -99,9 +106,19 @@ def load_spider(spider):
 def load_blocklist():
     try:
         with open("blocklist.json", encoding="utf-8") as f:
-            return set(json.load(f).get("keys", []))
+            d = json.load(f)
+        return set(d.get("keys", [])), set(d.get("parse_keys", []))
     except Exception:
-        return set()
+        return set(), set()
+
+
+def clean_parses(cfg, pblock):
+    if not pblock:
+        return cfg
+    cfg = dict(cfg)
+    cfg["parses"] = [p for p in cfg.get("parses", [])
+                     if (str(p.get("name", "")) + "|" + str(p.get("url", ""))) not in pblock]
+    return cfg
 
 
 def clean_sites(cfg, classes, block=None):
@@ -129,8 +146,9 @@ def write_json(path, obj):
 
 def main():
     status = {"updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sources": {}}
-    block = load_blocklist()
+    block, pblock = load_blocklist()
     status["blocklist_size"] = len(block)
+    status["parse_blocklist_size"] = len(pblock)
 
     # ---------- official ----------
     try:
@@ -138,6 +156,7 @@ def main():
         cfg = json.loads(raw.decode("utf-8"))
         cls, smd5, _ = load_spider(cfg.get("spider", ""))
         cleaned, dropped = clean_sites(cfg, cls, block)
+        cleaned = clean_parses(cleaned, pblock)
         write_json("official.json", cleaned)
         status["sources"]["official"] = {
             "config_md5": hashlib.md5(raw).hexdigest(),
@@ -161,6 +180,7 @@ def main():
             w2 = json.loads(fetch(UPSTREAM["wangerxiao"]).decode("utf-8"))
             wcls, wmd5, _ = load_spider(w2.get("spider", ""))
             w2_clean, w2_drop = clean_sites(w2, wcls, block)
+            w2_clean = clean_parses(w2_clean, pblock)
             spider_same = str(cfg.get("spider", "")) == str(w2.get("spider", ""))
             o_keys = set(s["key"] for s in cleaned["sites"])
             extra = [s for s in w2_clean["sites"] if s["key"] not in o_keys]
@@ -187,6 +207,7 @@ def main():
         fish = json.loads(fetch(UPSTREAM["fish"]).decode("utf-8"))
         fcls, fmd5, _ = load_spider(fish.get("spider", ""))
         fclean, fdrop = clean_sites(fish, fcls, block)
+        fclean = clean_parses(fclean, pblock)
         write_json("fish.json", fclean)
         status["sources"]["fish"] = {
             "spider_md5": fmd5, "classes": len(fcls),
