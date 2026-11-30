@@ -115,7 +115,7 @@ def write_json(path, obj):
 
 
 def main():
-    status = {"updated_at": time.strftime("%Y-%m-%dT%H:%M:%S+08:00"), "sources": {}}
+    status = {"updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sources": {}}
 
     # ---------- official ----------
     try:
