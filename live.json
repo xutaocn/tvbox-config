@@ -9,6 +9,13 @@
    "epg": "http://epg.51zmt.top:8000/e.xml"
   },
   {
+   "name": "地方台高清",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/iptv_extra.m3u",
+   "playerType": 1,
+   "epg": "http://epg.51zmt.top:8000/e.xml"
+  },
+  {
    "name": "Kimentanm",
    "type": 0,
    "url": "https://down.nigx.cn/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",

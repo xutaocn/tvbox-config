@@ -1,0 +1,218 @@
+#EXTM3U x-tvg-url="http://epg.51zmt.top:8000/e.xml"
+#EXTVLCOPT:http-referrer=https://www.btime.com/live
+#EXTVLCOPT:http-origin=https://www.btime.com
+#EXTINF:-1 tvg-name="慢直播｜云赏石家庄正定古城" group-title="北京景观",慢直播｜云赏石家庄正定古城
+https://qcloud-play.v.btime.com/live/510cl40p5dj9knp866mknm4dh29.m3u8
+#EXTVLCOPT:http-referrer=https://www.btime.com/live
+#EXTVLCOPT:http-origin=https://www.btime.com
+#EXTINF:-1 tvg-name="慢直播｜最美中轴线钟鼓楼慢直播/我在最美中轴线祈愿2026" group-title="北京景观",慢直播｜最美中轴线钟鼓楼慢直播/我在最美中轴线祈愿2026
+https://qcloud-play.v.btime.com/live/51rme8gi1sh8m59ha032eiql3nb.m3u8
+#EXTVLCOPT:http-referrer=https://www.btime.com/live
+#EXTVLCOPT:http-origin=https://www.btime.com
+#EXTINF:-1 tvg-name="慢直播｜副中心五河交汇——北京邮储大厦（副中心）2026" group-title="北京景观",慢直播｜副中心五河交汇——北京邮储大厦（副中心）2026
+https://qcloud-play.v.btime.com/live/550q48dhhai83ma0jud7fpgbnr7.m3u8
+#EXTVLCOPT:http-referrer=https://www.btime.com/live
+#EXTVLCOPT:http-origin=https://www.btime.com
+#EXTINF:-1 tvg-name="慢直播｜我把故宫带回家2026" group-title="北京景观",慢直播｜我把故宫带回家2026
+https://qcloud-play.v.btime.com/live/579vsfakcln8teakb36o9pmnu17.m3u8
+#EXTVLCOPT:http-referrer=https://www.btime.com/live
+#EXTVLCOPT:http-origin=https://www.btime.com
+#EXTINF:-1 tvg-name="慢直播｜秦皇岛阿那亚 静听潮起潮落" group-title="北京景观",慢直播｜秦皇岛阿那亚 静听潮起潮落
+https://qcloud-play.v.btime.com/live/53sfopqlurt95g9ljh0u70j301c.m3u8
+#EXTVLCOPT:http-referrer=https://www.btime.com/live
+#EXTVLCOPT:http-origin=https://www.btime.com
+#EXTINF:-1 tvg-name="慢直播｜跟着课本去旅行《迷人的张家界》" group-title="北京景观",慢直播｜跟着课本去旅行《迷人的张家界》
+https://qcloud-play.v.btime.com/live/5543crojj8u9719o4vm15hgtt20.m3u8
+#EXTINF:-1 tvg-name="五马渡" group-title="南京景观",五马渡
+https://nklive1.nbs.cn/hls/019fe26e-5595-4330-a3be-df72d5e01e6b/index.m3u8
+#EXTINF:-1 tvg-name="北极阁" group-title="南京景观",北极阁
+https://nklive2.nbs.cn/hls/157b42cc-93a7-42aa-89e7-0a07452ad4c3/index.m3u8
+#EXTINF:-1 tvg-name="南京眼" group-title="南京景观",南京眼
+https://nklive2.nbs.cn/hls/2496cb32-fa2a-469b-bfd7-2d1991d671d5/index.m3u8
+#EXTINF:-1 tvg-name="紫金山" group-title="南京景观",紫金山
+https://nklive2.nbs.cn/hls/aff6d607-073a-4b4b-ab42-2f65f2b9ac4c/index.m3u8
+#EXTINF:-1 tvg-name="长江大桥" group-title="南京景观",长江大桥
+https://nklive2.nbs.cn/hls/292e69b9-9ca1-4908-bba0-32438dd7c464/index.m3u8
+#EXTINF:-1 tvg-name="怒江综合" group-title="云南",怒江综合
+https://hwapi.yntv.cn/s5xpv2/9r4ei4.m3u8
+#EXTINF:-1 tvg-name="昭通综合" group-title="云南",昭通综合
+https://hwapi.yntv.cn/ew265l/z1z6s5.m3u8
+#EXTINF:-1 tvg-name="内蒙古卫视" group-title="内蒙古",内蒙古卫视
+http://play1-qk.nmtv.cn/live/1769652018126032.m3u8
+#EXTINF:-1 tvg-name="吉林卫视" group-title="吉林",吉林卫视
+https://hls.avap.jilintv.cn/zqvk7vpj/channel/0533b55e42354f4f802bdec78e26b571/index.m3u8?txSecret=201ddecf744ee0c663f1a6a663b3e9f4&txTime=6B0DFC6A
+#EXTINF:-1 tvg-name="吉林乡村" group-title="吉林",吉林乡村
+https://hls.avap.jilintv.cn/zqvk7vpj/channel/3ffc4824dce54b92be185555923ce382/index.m3u8?txSecret=201ddecf744ee0c663f1a6a663b3e9f4&txTime=6B0DFC6A
+#EXTINF:-1 tvg-name="吉林影视" group-title="吉林",吉林影视
+https://hls.avap.jilintv.cn/zqvk7vpj/channel/906341e6f19b4c4bacdc89941eb85d12/index.m3u8?txSecret=201ddecf744ee0c663f1a6a663b3e9f4&txTime=6B0DFC6A
+#EXTINF:-1 tvg-name="吉林生活" group-title="吉林",吉林生活
+https://hls.avap.jilintv.cn/zqvk7vpj/channel/0a76740c72b74fabae611845aa21e06a/index.m3u8?txSecret=201ddecf744ee0c663f1a6a663b3e9f4&txTime=6B0DFC6A
+#EXTINF:-1 tvg-name="吉林综艺文化" group-title="吉林",吉林综艺文化
+https://hls.avap.jilintv.cn/zqvk7vpj/channel/b3925adaf01e41f287f482f0aea3d233/index.m3u8?txSecret=201ddecf744ee0c663f1a6a663b3e9f4&txTime=6B0DFC6A
+#EXTINF:-1 tvg-name="吉林都市" group-title="吉林",吉林都市
+https://hls.avap.jilintv.cn/zqvk7vpj/channel/7e8474e6daea44ccaa5aa2300191439e/index.m3u8?txSecret=201ddecf744ee0c663f1a6a663b3e9f4&txTime=6B0DFC6A
+#EXTINF:-1 tvg-name="通化新闻综合" group-title="吉林",通化新闻综合
+https://live-master.jlntv.cn/thhd/sd/live.m3u8
+#EXTINF:-1 tvg-name="《红男绿女》慢直播" group-title="吉林风景",《红男绿女》慢直播
+https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/1ceb537a60664ac49649b639e823678c/index.m3u8
+#EXTINF:-1 tvg-name="敦化市·中成朝鲜生态村" group-title="吉林风景",敦化市·中成朝鲜生态村
+https://hls.avap.jilintv.cn/zqvk7vpj/channel/eY18d901ac994922b63039c4b9fb749d/index.m3u8?txSecret=0827fcf2068eb95e10843a06bde7e041&txTime=6B0DFC6D
+#EXTINF:-1 tvg-name="敦化市·六鼎山文化旅游区" group-title="吉林风景",敦化市·六鼎山文化旅游区
+https://hls.avap.jilintv.cn/zqvk7vpj/channel/dYfb1b070d0e45b392987292bf1a6333/index.m3u8?txSecret=0827fcf2068eb95e10843a06bde7e041&txTime=6B0DFC6D
+#EXTINF:-1 tvg-name="敦化市·渤海湖公园" group-title="吉林风景",敦化市·渤海湖公园
+https://hls.avap.jilintv.cn/zqvk7vpj/channel/2Yce6412fd6b45ca80973a9885dd0103/index.m3u8?txSecret=0827fcf2068eb95e10843a06bde7e041&txTime=6B0DFC6D
+#EXTINF:-1 tvg-name="看敦化" group-title="吉林风景",看敦化
+https://plus-live.jlntv.cn/live/20260923dunhua.m3u8
+#EXTINF:-1 tvg-name="让吉林影像写入中国记忆" group-title="吉林风景",让吉林影像写入中国记忆
+https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/da805d8d77a24db8aaa62328eb6d874e/index.m3u8
+#EXTINF:-1 tvg-name="通化市·浑江" group-title="吉林风景",通化市·浑江
+https://hls.avap.jilintv.cn/zqvk7vpj/channel/axc1057eee4849fd9664c0b272ca544f/index.m3u8?txSecret=acb5a77cf31349a4a56bac89e9235e12&txTime=6B0DFC6C
+#EXTINF:-1 tvg-name="长白山·万达滑雪场" group-title="吉林风景",长白山·万达滑雪场
+https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/7a91db469e6d47a7803fcf304bd5e682/index.m3u8
+#EXTINF:-1 tvg-name="长白山·万达滑雪场将军顶" group-title="吉林风景",长白山·万达滑雪场将军顶
+https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/9y446edd82554fa0a4ff95104be92e83/index.m3u8
+#EXTINF:-1 tvg-name="梅州客家生活" group-title="广东",梅州客家生活
+https://livepull.hellohakka.cn/live/ch_kejiashenghuo.m3u8
+#EXTVLCOPT:http-referrer=https://www.sztv.com.cn/pindao/index.html?liveId=AxeFRth
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+#EXTVLCOPT:http-origin=https://www.sztv.com.cn
+#EXTINF:-1 tvg-name="深圳卫视" group-title="广东",深圳卫视
+https://sztv-live.sztv.com.cn/AxeFRth/500/t17A0e0.m3u8?sign=25fbfa2a9a70505d8f10801aa2bce8f9&t=6b0de0a3
+#EXTVLCOPT:http-referrer=https://www.sztv.com.cn/pindao/index.html?liveId=R77mK1v
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+#EXTVLCOPT:http-origin=https://www.sztv.com.cn
+#EXTINF:-1 tvg-name="深圳卫视4K" group-title="广东",深圳卫视4K
+https://sztv-live.sztv.com.cn/R77mK1v/500/x43R070.m3u8?sign=473f8f0c156594e6e5a2b3f9b623ffdf&t=6b0de0a3
+#EXTVLCOPT:http-referrer=https://www.sztv.com.cn/pindao/index.html?liveId=sztvgjpd
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+#EXTVLCOPT:http-origin=https://www.sztv.com.cn
+#EXTINF:-1 tvg-name="深圳国际" group-title="广东",深圳国际
+https://sztv-live.sztv.com.cn/sztvgjpd/500/767s0t03.m3u8?sign=e90dfb91cafa1ff1f338cc341852655e&t=6b0de0a4
+#EXTVLCOPT:http-referrer=https://www.sztv.com.cn/pindao/index.html?liveId=1SIQj6s
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+#EXTVLCOPT:http-origin=https://www.sztv.com.cn
+#EXTINF:-1 tvg-name="深圳少儿" group-title="广东",深圳少儿
+https://sztv-live.sztv.com.cn/1SIQj6s/500/95r10I0.m3u8?sign=c2f98c3fd9747eb63284cfd1422fee82&t=6b0de0a4
+#EXTVLCOPT:http-referrer=https://www.sztv.com.cn/pindao/index.html?liveId=4azbkoY
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+#EXTVLCOPT:http-origin=https://www.sztv.com.cn
+#EXTINF:-1 tvg-name="深圳电视剧" group-title="广东",深圳电视剧
+https://sztv-live.sztv.com.cn/4azbkoY/500/91r40z0.m3u8?sign=1978b364686f2b7db249e99e14e25a57&t=6b0de0a4
+#EXTVLCOPT:http-referrer=https://www.sztv.com.cn/pindao/index.html?liveId=ZwxzUXr
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+#EXTVLCOPT:http-origin=https://www.sztv.com.cn
+#EXTINF:-1 tvg-name="深圳都市" group-title="广东",深圳都市
+https://sztv-live.sztv.com.cn/ZwxzUXr/500/uuZ0x0U.m3u8?sign=03f384c74ebe00f8e05507828be39fc5&t=6b0de0a3
+#EXTINF:-1 tvg-name="广西卫视" group-title="广西电视台",广西卫视
+https://hlscdn.liangtv.cn/live/0c4ef3a44b934cacb8b47121dfada66c/d7e04258157b480dae53883cc6f8123b.m3u8
+#EXTINF:-1 tvg-name="广西国际" group-title="广西电视台",广西国际
+https://txlivecdn.liangtv.cn/live/0234c48e0bc24fe1b41b9999a253e581/1075ee38e04f490690f6a36a16e09c79.m3u8
+#EXTINF:-1 tvg-name="广西影视" group-title="广西电视台",广西影视
+https://txlivecdn.liangtv.cn/live/a84182dabc5147afbd3d90ddbb5a9404/d097f6c24c53463e897de496b32c7d2b.m3u8
+#EXTINF:-1 tvg-name="广西新闻" group-title="广西电视台",广西新闻
+https://txlivecdn.liangtv.cn/live/a48635e37ac84afa82c0d0edc4bfabf9/dbc9a18971294257bad7c75b7f3f0c20.m3u8
+#EXTINF:-1 tvg-name="广西移动" group-title="广西电视台",广西移动
+https://txlivecdn.liangtv.cn/live/b6cea70bfad24970aaa2256a3c340ad4/0a79a8e5f94641e583d1872ef7bed2bf.m3u8
+#EXTINF:-1 tvg-name="广西综艺旅游" group-title="广西电视台",广西综艺旅游
+https://txlivecdn.liangtv.cn/live/de0f97348eb84f62aa6b7d8cf0430770/dd505d87880c478f901f38560ca4d4e6.m3u8
+#EXTINF:-1 tvg-name="广西都市" group-title="广西电视台",广西都市
+https://txlivecdn.liangtv.cn/live/b8f4e500a4024fd2bf189b46f490359f/b04d249044fb4d0887b88aa9c2cc8f6c.m3u8
+#EXTINF:-1 tvg-name="扬州新闻" group-title="江苏",扬州新闻
+https://yztv-wshls.yzbtv.cn/live/8bb.m3u8
+#EXTVLCOPT:http-referrer=https://live.jstv.com/
+#EXTVLCOPT:http-origin=https://live.jstv.com
+#EXTINF:-1 tvg-name="优漫卡通" group-title="江苏电视台",优漫卡通
+https://litchi-play-encrypted-site.jstv.com/applive/ymktpro.m3u8?txSecret=b48d9854c2050596b958ee1f0b461934&txTime=6b0dc51e
+#EXTVLCOPT:http-referrer=https://live.jstv.com/
+#EXTVLCOPT:http-origin=https://live.jstv.com
+#EXTINF:-1 tvg-name="江苏体育休闲" group-title="江苏电视台",江苏体育休闲
+https://litchi-play-encrypted-site.jstv.com/applive/jsxxpro.m3u8?txSecret=ab33d0c32a5e1ee4d434eb5a1d74f068&txTime=6b0dc51d
+#EXTVLCOPT:http-referrer=https://live.jstv.com/
+#EXTVLCOPT:http-origin=https://live.jstv.com
+#EXTINF:-1 tvg-name="江苏卫视" group-title="江苏电视台",江苏卫视
+https://litchi-play-encrypted-site.jstv.com/applive/jswspro.m3u8?txSecret=f6b57697bbca311ce587e600807a147f&txTime=6b0dc51d
+#EXTVLCOPT:http-referrer=https://live.jstv.com/
+#EXTVLCOPT:http-origin=https://live.jstv.com
+#EXTINF:-1 tvg-name="江苏卫视4K" group-title="江苏电视台",江苏卫视4K
+https://litchi-play-encrypted-site.jstv.com/4klive/jsws4kpro.m3u8?txSecret=e5e10061ed4d42bc6c3fe2530edb1159&txTime=6b0dc51d
+#EXTVLCOPT:http-referrer=https://live.jstv.com/
+#EXTVLCOPT:http-origin=https://live.jstv.com
+#EXTINF:-1 tvg-name="江苏国际" group-title="江苏电视台",江苏国际
+https://litchi-play-encrypted-site.jstv.com/applive/jsgjpro.m3u8?txSecret=014177fb8a17ad7074f1d725c3bd5958&txTime=6b0dc51e
+#EXTVLCOPT:http-referrer=https://live.jstv.com/
+#EXTVLCOPT:http-origin=https://live.jstv.com
+#EXTINF:-1 tvg-name="江苏城市" group-title="江苏电视台",江苏城市
+https://litchi-play-encrypted-site.jstv.com/applive/jscspro.m3u8?txSecret=fdea9000ea1d9df8d0a23d85a36865f6&txTime=6b0dc51d
+#EXTVLCOPT:http-referrer=https://live.jstv.com/
+#EXTVLCOPT:http-origin=https://live.jstv.com
+#EXTINF:-1 tvg-name="江苏影视" group-title="江苏电视台",江苏影视
+https://litchi-play-encrypted-site.jstv.com/applive/jsyspro.m3u8?txSecret=336c8c1cc908e7ccc1b47ca656e66ad9&txTime=6b0dc51d
+#EXTVLCOPT:http-referrer=https://live.jstv.com/
+#EXTVLCOPT:http-origin=https://live.jstv.com
+#EXTINF:-1 tvg-name="江苏教育" group-title="江苏电视台",江苏教育
+https://litchi-play-encrypted-site.jstv.com/applive/jsjypro.m3u8?txSecret=9ebd08ef13c17986d2c4cee28c7c2058&txTime=6b0dc51d
+#EXTVLCOPT:http-referrer=https://live.jstv.com/
+#EXTVLCOPT:http-origin=https://live.jstv.com
+#EXTINF:-1 tvg-name="江苏新闻" group-title="江苏电视台",江苏新闻
+https://litchi-play-encrypted-site.jstv.com/applive/jsxwpro.m3u8?txSecret=fcf26c5bb967e5af9009bd8b4e950c8c&txTime=6b0dc51d
+#EXTVLCOPT:http-referrer=https://live.jstv.com/
+#EXTVLCOPT:http-origin=https://live.jstv.com
+#EXTINF:-1 tvg-name="江苏综艺" group-title="江苏电视台",江苏综艺
+https://litchi-play-encrypted-site.jstv.com/applive/jszypro.m3u8?txSecret=a7ef55967df48802edb388e0ffe9e7ad&txTime=6b0dc51d
+#EXTINF:-1 tvg-name="国学频道" group-title="河南电视台",国学频道
+https://tvcdn.stream3.hndt.com/tv/647f9277018410008cf925e200000000_transios/playlist.m3u8?wsSecret=846688e3dccbb976d0486af874aaa7da&wsTime=1796078650
+#EXTINF:-1 tvg-name="文物宝库" group-title="河南电视台",文物宝库
+https://dxtx.hntv.tv/live/wwbk.m3u8?txSecret=317b89626134fd6bea6e129455b5ff18&txTime=7C4C635C&wsSecret=c4c6dc299d5cee162b0a032a55a05d58&wsTime=1796078650
+#EXTINF:-1 tvg-name="梨园频道" group-title="河南电视台",梨园频道
+https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=aa331958bd0101a016d3f4ed82250e72&wsTime=1796078650
+#EXTINF:-1 tvg-name="武术世界" group-title="河南电视台",武术世界
+https://dxtx.hntv.tv/live/wssj.m3u8?txSecret=c38b4d31ba4c45c6babb5c47132123e3&txTime=7ABB976A&wsSecret=75415ba67141fb6ae4b27656676c03a8&wsTime=1796078650
+#EXTINF:-1 tvg-name="河南公共" group-title="河南电视台",河南公共
+https://tvcdn.stream3.hndt.com/tv/65b93894017e10000ae6b07d00000000_transios/playlist.m3u8?wsSecret=f532709ef5e2c4d565b5e9f7786cec32&wsTime=1796078650
+#EXTINF:-1 tvg-name="河南卫视" group-title="河南电视台",河南卫视
+https://tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=30a00fab3d83ab010ff2c43e511287dc&wsTime=1796078650
+#EXTINF:-1 tvg-name="河南新闻" group-title="河南电视台",河南新闻
+https://tvcdn.stream3.hndt.com/tv/65bb6966017e100059b75a8500000000_transios/playlist.m3u8?wsSecret=6752361cf768fbed39a7a4a47788e719&wsTime=1796078650
+#EXTINF:-1 tvg-name="河南民生" group-title="河南电视台",河南民生
+https://tvcdn.stream3.hndt.com/tv/65bef28a017e10009c49d5f900000000_transios/playlist.m3u8?wsSecret=e4f2a3967206f0117f8abda055b51a62&wsTime=1796078650
+#EXTINF:-1 tvg-name="河南都市" group-title="河南电视台",河南都市
+https://tvcdn.stream3.hndt.com/tv/65c3fbc5017e1000fde13faa00000000_transios/playlist.m3u8?wsSecret=ca5331e653ec7cfb580698e66b1f42a1&wsTime=1796078650
+#EXTINF:-1 tvg-name="海南新闻" group-title="海南电视台",海南新闻
+https://live2.hnntv.cn/srs/tv/xwpd.m3u8?_upt=1dc9802c1796071524
+#EXTINF:-1 tvg-name="宁德文化旅游" group-title="福建",宁德文化旅游
+https://live.0593tv.cn/live/d1znvar7tabf.m3u8
+#EXTINF:-1 tvg-name="宁德新闻综合" group-title="福建",宁德新闻综合
+https://live.0593tv.cn/live/aedcnbnyl2jd.m3u8
+#EXTINF:-1 tvg-name="南平综合" group-title="福建地市台",南平综合
+https://live4-fuyun.fjtv.net/hb_nptv/sd/live.m3u8?_upt=17acf7361796074276
+#EXTVLCOPT:http-referrer=https://www.xmtv.cn/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+#EXTINF:-1 tvg-name="厦视一套" group-title="福建地市台",厦视一套
+https://live1.kxm.xmtv.cn/xmtjs1/ytkTnG/live.m3u8?_upt=f7f8855a1796071477
+#EXTVLCOPT:http-referrer=https://www.xmtv.cn/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+#EXTINF:-1 tvg-name="厦视三套" group-title="福建地市台",厦视三套
+https://live4.kxm.xmtv.cn/xmtjs3/kytRPb/live.m3u8?_upt=c4ac87641796071477
+#EXTVLCOPT:http-referrer=https://www.xmtv.cn/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+#EXTINF:-1 tvg-name="厦视二套" group-title="福建地市台",厦视二套
+https://live1.kxm.xmtv.cn/xmtjs2/XMLDrw/live.m3u8?_upt=2a1ebc981796071477
+#EXTINF:-1 tvg-name="福州生活" group-title="福建地市台",福州生活
+http://live.zohi.tv/video/s10001-fztv-3/index.m3u8
+#EXTINF:-1 tvg-name="福州综合" group-title="福建地市台",福州综合
+http://live.zohi.tv/video/s10001-fztv-1/index.m3u8
+#EXTINF:-1 tvg-name="莆田新闻综合" group-title="福建地市台",莆田新闻综合
+https://live4-fuyun.fjtv.net/hb_puttv/sd/live.m3u8?_upt=dabd81fc1796074276
+#EXTVLCOPT:http-referrer=http://wzjw.bdy.lnyun.com.cn
+#EXTINF:-1 tvg-name="沈阳公共" group-title="辽宁",沈阳公共
+https://sygbdsttvzb.lnyun.com.cn/sygbdst/tvzb3.m3u8?auth_key=1796066028-0-0-4b16f9f95c55e573fe051d43925965a7
+#EXTVLCOPT:http-referrer=http://wzjw.bdy.lnyun.com.cn
+#EXTINF:-1 tvg-name="沈阳新闻综合" group-title="辽宁",沈阳新闻综合
+https://sygbdsttvzb.lnyun.com.cn/sygbdst/tvzb1.m3u8?auth_key=1796066028-0-0-89efaa4564a405bf68aa959b58f59699
+#EXTVLCOPT:http-referrer=http://wzjw.bdy.lnyun.com.cn
+#EXTINF:-1 tvg-name="沈阳经济" group-title="辽宁",沈阳经济
+https://sygbdsttvzb.lnyun.com.cn/sygbdst/tvzb2.m3u8?auth_key=1796066028-0-0-1ce027c75639773846ab6ba3b3e6f418
+#EXTINF:-1 tvg-name="格尔木新闻综合" group-title="青海",格尔木新闻综合
+https://miku-live-hls-gemwkl-tv.geermurmt.cn/gemwkl-tv/xwzh.m3u8?sign=bd290c67d513b07aa49842b8aedd02c2&t=1876791311
+#EXTINF:-1 tvg-name="海东综合频道" group-title="青海",海东综合频道
+https://hls-hdapp.hdhhy.cn/ashh-tv/zhds.m3u8?sign=26c873e6e3d94ba02aa78c0fbf326dfd&t=1886228277
