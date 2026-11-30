@@ -16,8 +16,10 @@
 
 - **地址**：`https://raw.githubusercontent.com/xutaocn/tvbox-config/main/live.json`（TVBox 的"直播源地址"填这里）
 - **组结构**：央视高清置顶（`playerType: 1` = IJK/LJK 硬解，自带 51zmt EPG）+ 上游清理后 16 组（Kimentanm 的同内容双代理重复项已去掉）
-- **cctv.m3u** 是央视高清组的播放列表：CCTV-1 至 CCTV-15，每频道两条线路 —— 湖南 IPTV（119.39.9.8:9901，实测 6.5 MB/s）+ 山西 IPTV（124.165.251.82:85，实测 413 KB/s），28 条全部实测返回有效播放列表
-- 缺 CCTV-16 奥运、CCTV-17 农业农村，暂无可用国内源
+- **cctv.m3u** 是央视高清组的播放列表，两段来源合并：
+  - **央视频官方票**（62 个频道，1080p，官方 CDN）：CCTV-1 至 CCTV-17 全套、CCTV-4K/8K、CCTV-16 4K、6 个 CGTN、3 个付费剧场、33 个省级卫视、CETV1、国学频道。票 4 小时有效，由定时任务每 3 小时刷新（`refresh_cctv.sh` → `gen_cctv.mjs` → `merge_cctv.py`）
+  - **国内 IPTV 备源**（28 条，作 CCTV-1~15 的兜底）：湖南 IPTV `119.39.9.8:9901`（6.5 MB/s）+ 山西 IPTV `124.165.251.82:85`（413 KB/s）
+- 新疆卫视当前无直播流（官方返回“节目已结束”），其余 62 个频道全部取票成功
 
 ## 地址
 
