@@ -45,6 +45,12 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/fish.json
 - `doh`：5 个全部不可达，清空，TVBox 走系统 DNS
 - `rules` / `ads`：无法静态测活，保留（`ads` 在 app 里零引用）
 
+## 维护机制
+
+- **每天 06:30（北京时间）**：GitHub Actions 跑 `update.py`，拉上游 → 校验 spider md5 → 解析 dex 类名 → 剔除缺类站点 → 按 `blocklist.json` 剔除死源 → 合并王二小 → 推送
+- **每月 1 号 05:30**：豆包定时任务在国内网络跑 `probe.py`，探测直连/解析/直播/DoH 的死活，更新 `blocklist.json` 后推送
+- `probe.py` 只删"确认死"（NXDOMAIN / 端口不通 / 假 IP / 404 / DoH 不可达），超时等不确定的不动；活过来的会从 blocklist 自动移除
+
 ## 更新日志
 
 见 commits。
