@@ -26,7 +26,16 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/fish.json
 ## 净化规则
 
 - 上游配置里 type=3（`csp_` 类爬虫）的站点，逐个比对 spider 包内 classes.dex 的真实类名，缺类的直接剔除（这些站点加载时必 SpiderNull）
+- `blocklist.json` 里列出的直连站点（type=1 HTTP 接口）直接剔除，判定依据是 DNS NXDOMAIN、GFW 污染指向假 IP、连接超时
 - 直播、解析、rules、ads、doh、headers、spider 全部原样保留
+
+## 当前结果
+
+| 文件 | 原始 | 剔除缺类 | 剔除死直连 | 最终 |
+|---|---|---|---|---|
+| official.json | 160 | 60 | 9 | 91 |
+| merged.json | 160+95 | 60 | 9 | 103 |
+| fish.json | 104 | 0 | 0 | 104 |
 
 ## 更新日志
 

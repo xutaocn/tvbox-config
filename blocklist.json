@@ -1,0 +1,26 @@
+{
+ "updated_at": "2026-12-01T00:30:00+08:00",
+ "note": "直连站点（type=1，非 csp_ 类）测活结果。判定依据：DNS NXDOMAIN / GFW 污染指向假 IP / 连接超时。这些站点在 TVBox 里加载会直接失败，保留只会拖慢配置。",
+ "keys": [
+  "tv_back-023_csp_SNzy",
+  "tv_back-023_csp_小胡",
+  "tv_back-023_csp_非凡资源",
+  "tv_back-023_49zy",
+  "tv_back-023_奇虎资源",
+  "tv_back-023_可可资源",
+  "tv_back-023_feisu",
+  "tv_back-024_暴風",
+  "tv_back-024_索尼"
+ ],
+ "details": [
+  {"key": "tv_back-023_csp_SNzy", "api": "https://suoniapi.com/api.php/provide/vod/?ac=list", "reason": "DNS 污染指向 168.143.171.189，连接超时"},
+  {"key": "tv_back-023_csp_小胡", "api": "http://c.小胡.icu/api.php/provide/vod/", "reason": "域名 NXDOMAIN"},
+  {"key": "tv_back-023_csp_非凡资源", "api": "http://ffzy1.tv/api.php/provide/vod/", "reason": "DNS 污染指向 128.242.250.155，连接超时"},
+  {"key": "tv_back-023_49zy", "api": "https://49zy1.com/api.php/provide/vod/?ac=list", "reason": "域名 NXDOMAIN"},
+  {"key": "tv_back-023_奇虎资源", "api": "https://caiji.qhzyapi.com/api.php/provide/vod/", "reason": "域名 NXDOMAIN"},
+  {"key": "tv_back-023_可可资源", "api": "https://kekezy1.com/api.php/provide/vod/?ac=list", "reason": "域名 NXDOMAIN"},
+  {"key": "tv_back-023_feisu", "api": "https://www.feisuzyapi.com/api.php/provide/vod/?ac=list", "reason": "域名 NXDOMAIN"},
+  {"key": "tv_back-024_暴風", "api": "https://bfzyapi.com/api.php/provide/vod", "reason": "DNS 污染指向 108.160.169.171，连接超时"},
+  {"key": "tv_back-024_索尼", "api": "https://suoniapi.com/api.php/provide/vod", "reason": "DNS 污染指向 168.143.171.189，连接超时"}
+ ]
+}

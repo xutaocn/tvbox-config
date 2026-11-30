@@ -96,12 +96,25 @@ def load_spider(spider):
     return cls, real, declared
 
 
-def clean_sites(cfg, classes):
+def load_blocklist():
+    try:
+        with open("blocklist.json", encoding="utf-8") as f:
+            return set(json.load(f).get("keys", []))
+    except Exception:
+        return set()
+
+
+def clean_sites(cfg, classes, block=None):
+    block = block or set()
     kept, dropped = [], []
     for s in cfg.get("sites", []):
+        key = s.get("key", "")
         api = str(s.get("api", ""))
+        if key in block:
+            dropped.append(key + "(blocklist)")
+            continue
         if s.get("type") == 3 and api.startswith("csp_") and api[4:] not in classes:
-            dropped.append(s.get("key", ""))
+            dropped.append(key)
             continue
         kept.append(s)
     out = dict(cfg)
@@ -116,13 +129,15 @@ def write_json(path, obj):
 
 def main():
     status = {"updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sources": {}}
+    block = load_blocklist()
+    status["blocklist_size"] = len(block)
 
     # ---------- official ----------
     try:
         raw = fetch(UPSTREAM["official"])
         cfg = json.loads(raw.decode("utf-8"))
         cls, smd5, _ = load_spider(cfg.get("spider", ""))
-        cleaned, dropped = clean_sites(cfg, cls)
+        cleaned, dropped = clean_sites(cfg, cls, block)
         write_json("official.json", cleaned)
         status["sources"]["official"] = {
             "config_md5": hashlib.md5(raw).hexdigest(),
@@ -145,7 +160,7 @@ def main():
         try:
             w2 = json.loads(fetch(UPSTREAM["wangerxiao"]).decode("utf-8"))
             wcls, wmd5, _ = load_spider(w2.get("spider", ""))
-            w2_clean, w2_drop = clean_sites(w2, wcls)
+            w2_clean, w2_drop = clean_sites(w2, wcls, block)
             spider_same = str(cfg.get("spider", "")) == str(w2.get("spider", ""))
             o_keys = set(s["key"] for s in cleaned["sites"])
             extra = [s for s in w2_clean["sites"] if s["key"] not in o_keys]
@@ -171,7 +186,7 @@ def main():
     try:
         fish = json.loads(fetch(UPSTREAM["fish"]).decode("utf-8"))
         fcls, fmd5, _ = load_spider(fish.get("spider", ""))
-        fclean, fdrop = clean_sites(fish, fcls)
+        fclean, fdrop = clean_sites(fish, fcls, block)
         write_json("fish.json", fclean)
         status["sources"]["fish"] = {
             "spider_md5": fmd5, "classes": len(fcls),
