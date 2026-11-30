@@ -31,6 +31,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "no change"
           else
-            git commit -m "auto: $(date -u +%Y-%m-%d_%H:%M UTC)"
+            git commit -m "auto: $(date -u +%Y-%m-%d_%H:%M)"
             git push
           fi
