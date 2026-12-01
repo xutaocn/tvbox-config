@@ -10,11 +10,11 @@
 
 上游的 `official.json` / `fish.json` 不再单独发布，只把官方上游作为 `merged.json` 的数据源。
 
-## 直播（live.json / m3u 均已撤下）
+## 直播（live.json 已撤下；`hubei_unicom.m3u` 已恢复发布）
 
-`live.json` 已删除，`update.py` 不再生成它。仓库里的 `cctv.m3u`、`cctv_ysp.m3u`、`hubei_unicom.m3u`、`iptv_extra.m3u` 已于 2026-12-01 全部下架，不再对外发布。
+`live.json` 已删除，`update.py` 不再生成它。仓库里的 `cctv.m3u`、`cctv_ysp.m3u`、`iptv_extra.m3u` 已于 2026-12-01 下架，不再对外发布。`hubei_unicom.m3u` 于 2026-12-01 重新发布，仅作为本人在 TVBox 里配置的外网备用直播源（94 条，含 CCTV-15 音乐与 CCTV-4K）。
 
-这四个播放列表已下载到本机保存（`D:\dev\tvbox\m3u\`），不再从仓库拉取，也不再对外发布；仓库只保留 `merged.json` / `blocklist.json` / `status.json` 与净化脚本 `update.py` / `probe.py`。
+其余三个播放列表已下载到本机保存（`D:\dev\tvbox\m3u\`），不再从仓库拉取，也不再对外发布；仓库只保留 `merged.json` / `blocklist.json` / `status.json` 与净化脚本 `update.py` / `probe.py`。
 
 `merged.json` 内仍带上游清理后的 17 组直播组。
 
