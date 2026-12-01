@@ -212,6 +212,23 @@ def write_json(path, obj):
         json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
+# 小米电视的 IPv6 只有地址没有出口：raw.githubusercontent.com 被系统 DNS 解析到
+# 2606:50c0:8003::154 后连接必然 10 秒超时，live.json / cctv.m3u 都拉不下来。
+# 用 TVBox 配置自带的 hosts 机制把该域名钉死到 IPv4，CustomDns.lookup 会直接返回这个 IP。
+CDN_HOSTS = [
+    "raw.githubusercontent.com=185.199.108.133",
+]
+
+
+def with_cdn_hosts(cfg):
+    """合并上游 hosts 与固定 IPv4 映射，去掉重复的 raw.githubusercontent.com 条目"""
+    hosts = [str(h) for h in cfg.get("hosts") or []
+             if "raw.githubusercontent.com=" not in str(h)]
+    out = dict(cfg)
+    out["hosts"] = hosts + list(CDN_HOSTS)
+    return out
+
+
 def main():
     status = {"updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sources": {}}
     block, pblock, lblock, dblock = load_blocklist()
@@ -263,11 +280,11 @@ def main():
             if spider_same:
                 m = dict(cleaned)
                 m["sites"] = list(cleaned["sites"]) + extra
-                write_json("merged.json", m)
+                write_json("merged.json", with_cdn_hosts(m))
                 merged_ok = True
                 log("merged ok: %d 站点 (+%d 来自王二小, spider 相同)" % (len(m["sites"]), len(extra)))
             else:
-                write_json("merged.json", cleaned)
+                write_json("merged.json", with_cdn_hosts(cleaned))
                 log("merged: spider 已变化(%s vs %s)，不合并，等于 official" % (smd5[:8], wmd5[:8]))
             status["sources"]["wangerxiao"] = {
                 "spider_md5": wmd5, "classes": len(wcls), "sites_total": len(w2.get("sites", [])),

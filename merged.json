@@ -1863,5 +1863,8 @@
     "User-Agent": "bingcha/1.1 (mianfeifenxiang) "
    }
   }
+ ],
+ "hosts": [
+  "raw.githubusercontent.com=185.199.108.133"
  ]
 }
