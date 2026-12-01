@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""每日更新 TVBox 三份配置：official(净化) / merged(official+王二小) / fish(摸鱼儿)。
+"""每日更新 TVBox 配置：只发布 merged.json（官方上游净化版 + 王二小合并）。
 
 净化规则：type=3 且 api 为 csp_<类名> 的站点，若 spider 包内 classes.dex 找不到该类，剔除。
 任一上游失败则保留该文件旧版本，其余照常更新。
@@ -21,36 +21,6 @@ UPSTREAM = {
     "wangerxiao": "https://9280.kstore.vip/newwex.json",
 }
 UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
-
-# 独立直播配置 live.json 的头部组：央视高清（cctv.m3u 与本脚本同目录，随仓库发布）
-# playerType: 1 = IJK（LJK）硬解，直播默认走这个内核
-CCTV_LIVE = {
-    "name": "央视高清",
-    "type": 0,
-    "url": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/cctv.m3u",
-    "playerType": 1,
-    "epg": "http://epg.51zmt.top:8000/e.xml",
-}
-
-# 主力源：湖北联通 IPTV 组播（91 路 rtp，含央视/卫视/湖北/4K），
-# 只在联通宽带 + IGMP 通的环境可用，放第一位；不通时切「央视高清」。
-HUBEI_LIVE = {
-    "name": "湖北联通组播",
-    "type": 0,
-    "url": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/hubei_unicom.m3u",
-    "playerType": 1,
-    "epg": "http://epg.51zmt.top:8000/e.xml",
-}
-
-# 免登录地方台/景观高清（akiralereal/iptv 抓取，只保留 ffprobe 实测 1080p 以上且不卡的）
-# 单独 cron 每 6 小时刷新 iptv_extra.m3u；无文件时不注入，避免空组
-EXTRA_LIVE = {
-    "name": "地方台高清",
-    "type": 0,
-    "url": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/iptv_extra.m3u",
-    "playerType": 1,
-    "epg": "http://epg.51zmt.top:8000/e.xml",
-}
 
 
 def log(msg):
@@ -161,28 +131,6 @@ def clean_doh(cfg, dblock):
     return cfg
 
 
-def write_live_json(cfg):
-    """生成独立直播配置 live.json：央视高清置顶 + 上游清理后的直播组。
-
-    点播配置（merged/official/fish）只保留点播内容，不再塞直播组；
-    用户在 TVBox 的"直播源"里单独填 live.json 地址即可。
-    """
-    lives = [dict(HUBEI_LIVE), dict(CCTV_LIVE)]
-    # 地方台高清：只有 iptv_extra.m3u 真实存在（有通过质量检测的频道）才挂上去
-    extra_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "iptv_extra.m3u")
-    if os.path.exists(extra_path) and os.path.getsize(extra_path) > 200:
-        lives.append(dict(EXTRA_LIVE))
-    seen = {CCTV_LIVE["name"], HUBEI_LIVE["name"]}
-    for x in cfg.get("lives", []):
-        name = str(x.get("name", ""))
-        if name in seen:      # 同名组只保留第一个（上游有 Kimentanm 正反两个代理的重复项）
-            continue
-        seen.add(name)
-        lives.append(dict(x))
-    write_json("live.json", {"epg": "http://epg.51zmt.top:8000/e.xml", "lives": lives})
-    return len(lives)
-
-
 def clean_parses(cfg, pblock):
     if not pblock:
         return cfg
@@ -223,7 +171,7 @@ def write_json(path, obj):
 
 
 # 小米电视的 IPv6 只有地址没有出口：raw.githubusercontent.com 被系统 DNS 解析到
-# 2606:50c0:8003::154 后连接必然 10 秒超时，live.json / cctv.m3u 都拉不下来。
+# 2606:50c0:8003::154 后连接必然 10 秒超时，merged.json / cctv.m3u 都拉不下来。
 # 用 TVBox 配置自带的 hosts 机制把该域名钉死到 IPv4，CustomDns.lookup 会直接返回这个 IP。
 CDN_HOSTS = [
     "raw.githubusercontent.com=185.199.108.133",
@@ -256,8 +204,6 @@ def main():
         cleaned = clean_parses(cleaned, pblock)
         cleaned = clean_lives(cleaned, lblock)
         cleaned = clean_doh(cleaned, dblock)
-        live_count = write_live_json(cleaned)
-        log("live.json ok: %d 组（央视高清置顶）" % live_count)
         # 只作 merged 的数据源，不落 official.json
         status["sources"]["official_upstream"] = {
             "config_md5": hashlib.md5(raw).hexdigest(),
