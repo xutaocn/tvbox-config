@@ -10,15 +10,13 @@
 
 上游的 `official.json` / `fish.json` 不再单独发布，只把官方上游作为 `merged.json` 的数据源。
 
-## 直播（live.json 已撤下）
+## 直播（live.json / m3u 均已撤下）
 
-`live.json` 已从仓库删除，`update.py` 不再生成它，TVBox 的“直播源地址”先留空即可。仓库里仍保留可直接当 M3U 直播源填的播放列表：
+`live.json` 已删除，`update.py` 不再生成它。仓库里的 `cctv.m3u`、`cctv_ysp.m3u`、`hubei_unicom.m3u`、`iptv_extra.m3u` 已于 2026-12-01 全部下架，不再对外发布。
 
-- **cctv.m3u**：央视频官方票 62 个频道（1080p，CCTV-1~17 全套、4K/8K、6 个 CGTN、付费剧场、33 个省级卫视）+ 国内 IPTV 备源 28 条（CCTV-1~15 兜底）。票有效期 4 小时，自动刷新任务已停止，过期后需重新执行 `refresh_cctv.sh` 取票
-- **hubei_unicom.m3u**：湖北联通 IPTV 组播 91 频道（rtp://228.0.0.x，仅联通宽带且 IGMP 通的环境可播）
-- **iptv_extra.m3u**：免登录地方台/景观高清
+这四个播放列表改为放电视本地：`/sdcard/TVBox/` 下（TVBox 内置服务地址 `http://localhost/TVBox/湖北联通组播.m3u`）。本机不再从仓库拉取，仓库只保留 `merged.json` / `blocklist.json` / `status.json`。
 
-`merged.json` 内仍带上游清理后的 17 组直播组，不填直播源地址时 TVBox 不会加载它们。
+`merged.json` 内仍带上游清理后的 17 组直播组。
 
 ## 地址
 
