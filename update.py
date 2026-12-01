@@ -32,6 +32,16 @@ CCTV_LIVE = {
     "epg": "http://epg.51zmt.top:8000/e.xml",
 }
 
+# 主力源：湖北联通 IPTV 组播（91 路 rtp，含央视/卫视/湖北/4K），
+# 只在联通宽带 + IGMP 通的环境可用，放第一位；不通时切「央视高清」。
+HUBEI_LIVE = {
+    "name": "湖北联通组播",
+    "type": 0,
+    "url": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/hubei_unicom.m3u",
+    "playerType": 1,
+    "epg": "http://epg.51zmt.top:8000/e.xml",
+}
+
 # 免登录地方台/景观高清（akiralereal/iptv 抓取，只保留 ffprobe 实测 1080p 以上且不卡的）
 # 单独 cron 每 6 小时刷新 iptv_extra.m3u；无文件时不注入，避免空组
 EXTRA_LIVE = {
@@ -157,12 +167,12 @@ def write_live_json(cfg):
     点播配置（merged/official/fish）只保留点播内容，不再塞直播组；
     用户在 TVBox 的"直播源"里单独填 live.json 地址即可。
     """
-    lives = [dict(CCTV_LIVE)]
+    lives = [dict(HUBEI_LIVE), dict(CCTV_LIVE)]
     # 地方台高清：只有 iptv_extra.m3u 真实存在（有通过质量检测的频道）才挂上去
     extra_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "iptv_extra.m3u")
     if os.path.exists(extra_path) and os.path.getsize(extra_path) > 200:
         lives.append(dict(EXTRA_LIVE))
-    seen = {CCTV_LIVE["name"]}
+    seen = {CCTV_LIVE["name"], HUBEI_LIVE["name"]}
     for x in cfg.get("lives", []):
         name = str(x.get("name", ""))
         if name in seen:      # 同名组只保留第一个（上游有 Kimentanm 正反两个代理的重复项）

@@ -15,10 +15,11 @@
 直播单独一份配置，`merged.json` 里不再混直播组，两边互不干扰。
 
 - **地址**：`https://raw.githubusercontent.com/xutaocn/tvbox-config/main/live.json`（TVBox 的"直播源地址"填这里）
-- **组结构**：央视高清置顶（`playerType: 1` = IJK/LJK 硬解，自带 51zmt EPG）+ 上游清理后 16 组（Kimentanm 的同内容双代理重复项已去掉）
+- **组结构**：湖北联通组播（主力，91 路 rtp，仅联通宽带 + IGMP 通的环境可用）→ 央视高清（`playerType: 1` = IJK/LJK 硬解，自带 51zmt EPG）→ 地方台高清 → 上游清理后 16 组（Kimentanm 的同内容双代理重复项已去掉）
 - **cctv.m3u** 是央视高清组的播放列表，两段来源合并：
   - **央视频官方票**（62 个频道，1080p，官方 CDN）：CCTV-1 至 CCTV-17 全套、CCTV-4K/8K、CCTV-16 4K、6 个 CGTN、3 个付费剧场、33 个省级卫视、CETV1、国学频道。票 4 小时有效，由定时任务每 3 小时刷新（`refresh_cctv.sh` → `gen_cctv.mjs` → `merge_cctv.py`）
   - **国内 IPTV 备源**（28 条，作 CCTV-1~15 的兜底）：湖南 IPTV `119.39.9.8:9901`（6.5 MB/s）+ 山西 IPTV `124.165.251.82:85`（413 KB/s）
+- **hubei_unicom.m3u** 是湖北联通 IPTV 组播源（91 频道：央视 36 / 卫视 37 / 湖北 9 / 其他 9），rtp://228.0.0.x，只在联通宽带且 IGMP 通的环境可播
 - 新疆卫视当前无直播流（官方返回“节目已结束”），其余 62 个频道全部取票成功
 
 ## 地址

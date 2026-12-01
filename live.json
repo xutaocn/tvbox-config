@@ -2,6 +2,13 @@
  "epg": "http://epg.51zmt.top:8000/e.xml",
  "lives": [
   {
+   "name": "湖北联通组播",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/hubei_unicom.m3u",
+   "playerType": 1,
+   "epg": "http://epg.51zmt.top:8000/e.xml"
+  },
+  {
    "name": "央视高清",
    "type": 0,
    "url": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/cctv.m3u",
