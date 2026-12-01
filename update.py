@@ -16,9 +16,9 @@ import urllib.request
 import zipfile
 
 UPSTREAM = {
+    # 官方上游只作为 merged.json 的数据源，不再单独发布 official.json
     "official": "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json",
     "wangerxiao": "https://9280.kstore.vip/newwex.json",
-    "fish": "https://6800.kstore.vip/fish.json",
 }
 UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
 
@@ -229,10 +229,10 @@ def main():
         cleaned = clean_parses(cleaned, pblock)
         cleaned = clean_lives(cleaned, lblock)
         cleaned = clean_doh(cleaned, dblock)
-        write_json("official.json", cleaned)
         live_count = write_live_json(cleaned)
         log("live.json ok: %d 组（央视高清置顶）" % live_count)
-        status["sources"]["official"] = {
+        # 只作 merged 的数据源，不落 official.json
+        status["sources"]["official_upstream"] = {
             "config_md5": hashlib.md5(raw).hexdigest(),
             "spider_md5": smd5,
             "classes": len(cls),
@@ -240,11 +240,11 @@ def main():
             "sites_kept": len(cleaned["sites"]),
             "dropped": len(dropped),
         }
-        log("official ok: %d/%d 保留, 剔除 %d, 类 %d" % (
+        log("upstream ok: %d/%d 保留, 剔除 %d, 类 %d" % (
             len(cleaned["sites"]), len(cfg.get("sites", [])), len(dropped), len(cls)))
     except Exception as e:
-        log("official FAIL: %r（保留旧文件）" % (e,))
-        status["sources"]["official"] = {"error": repr(e)}
+        log("upstream FAIL: %r（merged.json 保留旧文件）" % (e,))
+        status["sources"]["official_upstream"] = {"error": repr(e)}
         cfg, cls, smd5 = None, None, None
 
     # ---------- merged ----------
@@ -277,26 +277,6 @@ def main():
         except Exception as e:
             log("merged FAIL: %r（保留旧文件）" % (e,))
             status["sources"]["wangerxiao"] = {"error": repr(e)}
-
-    # ---------- fish ----------
-    try:
-        fish = json.loads(fetch(UPSTREAM["fish"]).decode("utf-8"))
-        fcls, fmd5, _ = load_spider(fish.get("spider", ""))
-        fclean, fdrop = clean_sites(fish, fcls, block)
-        fclean = clean_parses(fclean, pblock)
-        fclean = clean_lives(fclean, lblock)
-        fclean = clean_doh(fclean, dblock)
-        write_json("fish.json", fclean)
-        status["sources"]["fish"] = {
-            "spider_md5": fmd5, "classes": len(fcls),
-            "sites_total": len(fish.get("sites", [])),
-            "sites_kept": len(fclean["sites"]), "dropped": len(fdrop),
-        }
-        log("fish ok: %d/%d 保留, 剔除 %d, 类 %d" % (
-            len(fclean["sites"]), len(fish.get("sites", [])), len(fdrop), len(fcls)))
-    except Exception as e:
-        log("fish FAIL: %r（保留旧文件）" % (e,))
-        status["sources"]["fish"] = {"error": repr(e)}
 
     write_json("status.json", status)
     log("done")

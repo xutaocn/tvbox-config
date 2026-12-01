@@ -2,17 +2,17 @@
 
 每天 06:30（Asia/Shanghai）自动从上游拉取并净化后推送，地址固定不变，TVBox 里配一次即可。
 
-## 三个配置
+## 点播配置（only merged.json）
 
 | 文件 | 站点 | 特点 |
 |---|---|---|
-| **merged.json** | 112 | 推荐。official 净化版 100 + 王二小独有 12，spider 相同（145 类），4K 站点 19 个 |
-| official.json | 100 | 官方源净化版，只保留 dex 里真实存在的类 |
-| fish.json | 104 | 摸鱼儿，完整 jar（1536 类），4K 站点 39 个，网盘源偏多 |
+| **merged.json** | 105 | 唯一维护的点播配置。官方上游净化版 + 王二小独有站点，spider 相同（145 类） |
+
+上游的 `official.json` / `fish.json` 不再单独发布，只把官方上游作为 `merged.json` 的数据源。
 
 ## 直播源（live.json，独立于点播配置）
 
-直播单独一份配置，点播配置（merged / official / fish）里不再混直播组，两边互不干扰。
+直播单独一份配置，`merged.json` 里不再混直播组，两边互不干扰。
 
 - **地址**：`https://raw.githubusercontent.com/xutaocn/tvbox-config/main/live.json`（TVBox 的"直播源地址"填这里）
 - **组结构**：央视高清置顶（`playerType: 1` = IJK/LJK 硬解，自带 51zmt EPG）+ 上游清理后 16 组（Kimentanm 的同内容双代理重复项已去掉）
@@ -27,12 +27,6 @@
 https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 ```
 
-备用：
-
-```
-https://raw.githubusercontent.com/xutaocn/tvbox-config/main/official.json
-https://raw.githubusercontent.com/xutaocn/tvbox-config/main/fish.json
-```
 
 ## 净化规则
 
@@ -45,9 +39,7 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/fish.json
 | 文件 | 站点 | 解析 | 直播 | DoH |
 |---|---|---|---|---|---|
 | **merged.json** | 105 | 25 | 17 | 0 |
-| official.json | 93 | 25 | 17 | 0 |
-| fish.json | 104 | 0 | 1 | 0 |
-| live.json | — | — | 17 | — |
+| live.json | — | — | 18 | — |
 
 ## 各字段清理口径
 
