@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-01T11:06:02Z",
+ "updated_at": "2026-12-02T17:44:39Z",
  "sources": {
   "official_upstream": {
-   "config_md5": "8993537d3336992c111358a04b826457",
+   "config_md5": "93721641f4159894221cd05afb3698ab",
    "spider_md5": "231915407140da7d4319728bf4266174",
    "classes": 145,
    "sites_total": 160,
-   "sites_kept": 93,
-   "dropped": 67
+   "sites_kept": 91,
+   "dropped": 69
   },
   "wangerxiao": {
    "spider_md5": "231915407140da7d4319728bf4266174",
