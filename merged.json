@@ -910,15 +910,6 @@
    ]
   },
   {
-   "key": "tv_back-023_MV_vod",
-   "name": "🎹┃MTV┃合集·ok线路1",
-   "type": 1,
-   "api": "https://mv.wogg.link/mv/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "tv_back-023_taopian",
    "name": "🕹️淘片┃采集·ok线路1",
    "type": 1,
