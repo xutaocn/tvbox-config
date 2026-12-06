@@ -151,9 +151,16 @@ def main():
         if v == "dead":
             live_keys.append(name + "|" + url)
 
+    # 手工加入的 blacklist 条目不能被月度探活覆盖掉：与现有文件取并集
+    try:
+        _old = json.load(open("blocklist.json", encoding="utf-8"))
+    except Exception:
+        _old = {}
+    _manual_keys = set(_old.get("keys", []))
+
     new = {
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "keys": sorted(set(site_dead)),
+        "keys": sorted(set(site_dead) | _manual_keys),
         "parse_keys": sorted(set(parse_dead_keys)),
         "live_keys": sorted(set(live_keys)),
         "doh_names": sorted(set(doh_dead)),
