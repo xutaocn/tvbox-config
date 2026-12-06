@@ -33,15 +33,6 @@
    "changeable": 0
   },
   {
-   "key": "AiNewGuanYing",
-   "name": "💓‍观影┃4K💓‍",
-   "type": 3,
-   "api": "csp_AiNewGuanYingGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0
-  },
-  {
    "key": "AiQwMkv",
    "name": "💓‍七味┃4K💓‍",
    "type": 3,
