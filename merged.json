@@ -1,5 +1,5 @@
 {
- "spider": "http://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg;md5;0685987f8e4761ac543ab6365cdcf11a",
+ "spider": "http://oss4liview.moji.com/thd_file/2026/12/06/1a22b4445703d74d897dfc2b747172cc.jpg;md5;3d05302028877115c7469a681efba898",
  "wallpaper": "https://www.loliapi.com/acg/",
  "logo": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaFile/3CEAE9E_773_wexfnw_20250911190012684newMediaFile.gif",
  "sites": [
@@ -959,6 +959,45 @@
    ]
   },
   {
+   "key": "tv_back-023_feisu",
+   "name": "🛰️飞速┃采集·ok线路1",
+   "type": 1,
+   "api": "https://www.feisuzyapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "filterable": 0,
+   "categories": [
+    "国产动漫",
+    "日本动漫",
+    "欧美动漫",
+    "海外动漫",
+    "大陆综艺",
+    "港台综艺",
+    "日韩综艺",
+    "欧美综艺",
+    "动作片",
+    "喜剧片",
+    "爱情片",
+    "科幻片",
+    "恐怖片",
+    "剧情片",
+    "战争片",
+    "国产剧",
+    "香港剧",
+    "欧美剧",
+    "韩国剧",
+    "台湾剧",
+    "日本剧",
+    "泰国剧",
+    "纪录片",
+    "动画片",
+    "电影解说",
+    "其他片",
+    "其他剧",
+    "体育赛事",
+    "短剧"
+   ]
+  },
+  {
    "key": "tv_back-023_火狐",
    "name": "🦊火狐采集·ok线路1",
    "type": 1,
@@ -1045,7 +1084,7 @@
   },
   {
    "key": "Doubanaaaa",
-   "name": "🐮【更新日期:20261205】🐮",
+   "name": "🐮【更新日期:20261206】🐮",
    "type": 3,
    "api": "csp_NewDouBanGuard",
    "indexs": 1,
