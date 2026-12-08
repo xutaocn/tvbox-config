@@ -165,6 +165,32 @@ def clean_sites(cfg, classes, block=None):
     return out, dropped
 
 
+def ext_sig(s):
+    """站点的后端标识：ext 归一化字符串。无 ext 可比较时返回 None，不参与判重。"""
+    e = s.get("ext")
+    if isinstance(e, str):
+        e = e.strip()
+        return e or None
+    if isinstance(e, dict):
+        vals = sorted(str(v).strip() for v in e.values() if isinstance(v, str))
+        return "|".join(vals) or None
+    return None
+
+
+def dedup_sites(sites):
+    """ext 完全相同的站点视为换皮重复，只保留先出现的一个。"""
+    kept, dropped, seen = [], [], {}
+    for s in sites:
+        sig = ext_sig(s)
+        if sig:
+            if sig in seen:
+                dropped.append("%s(dup:%s)" % (s.get("key", ""), seen[sig]))
+                continue
+            seen[sig] = s.get("key", "")
+        kept.append(s)
+    return kept, dropped
+
+
 def write_json(path, obj):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
@@ -236,11 +262,18 @@ def main():
             if spider_same:
                 m = dict(cleaned)
                 m["sites"] = list(cleaned["sites"]) + extra
+                m["sites"], dup = dedup_sites(m["sites"])
+                if dup:
+                    log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
                 write_json("merged.json", with_cdn_hosts(m))
                 merged_ok = True
                 log("merged ok: %d 站点 (+%d 来自王二小, spider 相同)" % (len(m["sites"]), len(extra)))
             else:
-                write_json("merged.json", with_cdn_hosts(cleaned))
+                m = dict(cleaned)
+                m["sites"], dup = dedup_sites(m["sites"])
+                if dup:
+                    log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
+                write_json("merged.json", with_cdn_hosts(m))
                 log("merged: spider 已变化(%s vs %s)，不合并，等于 official" % (smd5[:8], wmd5[:8]))
             status["sources"]["wangerxiao"] = {
                 "spider_md5": wmd5, "classes": len(wcls), "sites_total": len(w2.get("sites", [])),
