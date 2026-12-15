@@ -1,22 +1,22 @@
 {
- "updated_at": "2026-12-14T10:08:16Z",
+ "updated_at": "2026-12-15T16:10:06Z",
  "sources": {
   "official_upstream": {
-   "config_md5": "6700b1f8c22226ad801c3e3d2c0ab38a",
-   "spider_md5": "0820e221d17afac4239893ffea24e065",
+   "config_md5": "518ec0886acdcbec7f11afaa4d40f860",
+   "spider_md5": "521eb1d932e9728845bb3649cd2b37e4",
    "classes": 148,
    "sites_total": 160,
    "sites_kept": 95,
    "dropped": 65
   },
   "wangerxiao": {
-   "spider_md5": "0820e221d17afac4239893ffea24e065",
+   "spider_md5": "d27f07279c6986f4a218e8c89d147526",
    "classes": 148,
    "sites_total": 97,
    "sites_kept": 97,
    "dropped": 0,
-   "spider_same_as_official": true,
-   "merged_added": 12
+   "spider_same_as_official": false,
+   "merged_added": 0
   }
  },
  "blocklist_size": 9,
