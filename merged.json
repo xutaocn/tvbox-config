@@ -798,32 +798,6 @@
    }
   },
   {
-   "key": "tv_back-023_量子资源",
-   "name": "🥑┃量子┃资源·ok线路1",
-   "type": 1,
-   "api": "https://lzizy1.com/api.php/provide/vod/",
-   "playurl": "json:http://jx.84jia.com/m3u8ts.php?url=",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 0,
-   "categories": [
-    "国产剧",
-    "国产动漫",
-    "泰国剧",
-    "台湾剧",
-    "香港剧",
-    "欧美剧",
-    "韩国剧",
-    "日本剧",
-    "动漫",
-    "体育",
-    "剧情片",
-    "动作片",
-    "爱情片",
-    "喜剧片"
-   ]
-  },
-  {
    "key": "tv_back-023_虎牙",
    "name": "🐯虎牙采集·ok线路1",
    "type": 1,
@@ -855,24 +829,6 @@
     "日本动漫",
     "欧美动漫"
    ]
-  },
-  {
-   "key": "tv_back-012_feifan",
-   "name": "🍀┃非凡┃资源·二月红接口",
-   "type": 1,
-   "api": "http://ffzy5.tv/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "categories": [
-    "韩国剧",
-    "欧美剧",
-    "台湾剧",
-    "战争片",
-    "国产剧",
-    "大陆综艺"
-   ],
-   "hide": 1
   },
   {
    "key": "tv_back-023_taopian",
