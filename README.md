@@ -2,21 +2,20 @@
 
 每天 06:30（Asia/Shanghai）自动从上游拉取并净化后推送，地址固定不变，TVBox 里配一次即可。
 
-## 点播配置（only merged.json）
+## 点播配置（只维护 merged.json）
 
 | 文件 | 站点 | 特点 |
 |---|---|---|
-| **merged.json** | 105 | 唯一维护的点播配置。官方上游净化版 + 王二小独有站点，spider 相同（145 类） |
+| **merged.json** | 101 | 摸鱼儿（`https://6800.kstore.vip/fish.json`）净化版：101 个 csp 站点全部命中 spider 类（0 缺类），其中 37 个 4K 标签，另有网盘/音乐/体育/少儿/动漫等分类 |
 
-上游的 `official.json` / `fish.json` 不再单独发布，只把官方上游作为 `merged.json` 的数据源。
+上游是单一完整 spider（md5 `322eb74e7c0bb9d768e690f13ece6af1`，1623 个 spider 类），不再合并官方拼盘和王二小。
 
-## 直播（live.json / m3u 均已撤下）
+## 直播、解析
 
-`live.json` 已删除，`update.py` 不再生成它。仓库里的 `cctv.m3u`、`cctv_ysp.m3u`、`hubei_unicom.m3u`、`iptv_extra.m3u` 已于 2026-12-01 全部下架，不再对外发布。
+- 上游自带的本地 `127.0.0.1:5266` 直播源（superiptv）和弹幕地址依赖摸鱼儿客户端本地服务，`update.py` 会去掉；TVBox 自己的 `127.0.0.1:9978` 壁纸代理保留。
+- 仓库里的 `cctv.m3u`、`cctv_ysp.m3u`、`hubei_unicom.m3u`、`iptv_extra.m3u` 已于 2026-12-01 全部下架，不再对外发布，也不再从仓库拉取。
 
-这四个播放列表已下载到本机保存（`D:\dev\tvbox\m3u\`），不再从仓库拉取，也不再对外发布；仓库只保留 `merged.json` / `blocklist.json` / `status.json` 与净化脚本 `update.py` / `probe.py`。
-
-`merged.json` 内仍带上游清理后的 17 组直播组。
+仓库只保留 `merged.json` / `blocklist.json` / `status.json` 与净化脚本 `update.py` / `probe.py`。
 
 ## 地址
 
@@ -24,32 +23,32 @@
 https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 ```
 
+镜像（可选）：
+
+```
+https://cdn.jsdelivr.net/gh/xutaocn/tvbox-config@main/merged.json
+```
 
 ## 净化规则
 
-- 上游配置里 type=3（`csp_` 类爬虫）的站点，逐个比对 spider 包内 classes.dex 的真实类名，缺类的直接剔除（这些站点加载时必 SpiderNull）
-- `blocklist.json` 里列出的直连站点（type=1 HTTP 接口）直接剔除，判定依据是 DNS NXDOMAIN、GFW 污染指向假 IP、连接超时
-- 直播、解析、rules、ads、doh、headers、spider 全部原样保留
+- 上游配置里 type=3（`csp_` 类爬虫）的站点，逐个比对 spider 包内 classes.dex 的真实类名，缺类的直接剔除（当前 101/101 全部命中）
+- `blocklist.json` 里列出的站点 key 直接剔除（当前上游无命中）
+- ext 完全相同的换皮站点去重（当前 0 个重复）
+- 去掉本地 5266 直播/弹幕等摸鱼儿客户端专属地址
 
 ## 当前结果
 
-| 文件 | 站点 | 解析 | 直播 | DoH |
-|---|---|---|---|---|
-| **merged.json** | 105 | 25 | 17 | 0 |
+| 文件 | 站点 | 4K 标签 | 解析 | 直播 | DoH |
+|---|---|---|---|---|---|
+| **merged.json** | 101 | 37 | 0 | 0 | 0 |
 
-## 各字段清理口径
-
-- `sites`：剔除 dex 里不存在的类（69）+ 直连死链（9）
-- `parses`：两轮核验（HTTP + DoH/TCP），剔除 24 个
-- `lives`：404 / DNS 不可达的剔除 6 个；type=3 python 类无 URL 的保留（无法静态测）
-- `doh`：5 个全部不可达，清空，TVBox 走系统 DNS
-- `rules` / `ads`：无法静态测活，保留（`ads` 在 app 里零引用）
+`hosts` 里固定写入 `raw.githubusercontent.com=185.199.108.133`，避免小米电视 IPv6 无出口时拉取超时。
 
 ## 维护机制
 
-- **每天 06:30（北京时间）**：GitHub Actions 跑 `update.py`，拉上游 → 校验 spider md5 → 解析 dex 类名 → 剔除缺类站点 → 按 `blocklist.json` 剔除死源 → 合并王二小 → 推送
-- **每月 1 号 05:30**：豆包定时任务在国内网络跑 `probe.py`，探测直连/解析/直播/DoH 的死活，更新 `blocklist.json` 后推送
-- `probe.py` 只删"确认死"（NXDOMAIN / 端口不通 / 假 IP / 404 / DoH 不可达），超时等不确定的不动；活过来的会从 blocklist 自动移除
+- **每天 06:30（北京时间）**：GitHub Actions 跑 `update.py`，拉取摸鱼儿上游 → 校验 spider md5 → 解析 dex 类名 → 剔除缺类站点 → 清理本地专属地址 → 去重 → 更新 `merged.json` 并推送；上游失败时保留旧 `merged.json` 并以非零退出码让 Actions 报错
+- **每月 1 号 05:30**：豆包定时任务运行 `probe.py`，探测直连/解析/直播/DoH 死链，更新 `blocklist.json` 后推送
+- `probe.py` 只删“确认死”（NXDOMAIN / 端口不通 / 假 IP / 404 / DoH 不可达），超时和本地回环地址不动
 
 ## 更新日志
 

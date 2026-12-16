@@ -82,6 +82,8 @@ def judge(url):
     p = urlparse(url)
     host = p.hostname or ""
     port = p.port or (443 if p.scheme == "https" else 80)
+    if host in ("127.0.0.1", "localhost", "::1"):
+        return "unknown"
     if host.replace(".", "").isdigit():
         return "ok" if tcp_ok(host, port) else "dead"
     st, ips = doh_lookup(host)
@@ -106,7 +108,7 @@ def judge_doh(item):
     return "ok" if http_probe(url + "?name=example.com&type=A", 8) == "ok" else "dead"
 
 
-UPSTREAM = "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json"
+UPSTREAM = "https://6800.kstore.vip/fish.json"
 
 
 def main():

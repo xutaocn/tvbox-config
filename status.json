@@ -1,22 +1,17 @@
 {
- "updated_at": "2026-12-15T16:10:06Z",
+ "updated_at": "2026-12-16T05:12:55Z",
  "sources": {
-  "official_upstream": {
-   "config_md5": "518ec0886acdcbec7f11afaa4d40f860",
-   "spider_md5": "521eb1d932e9728845bb3649cd2b37e4",
-   "classes": 148,
-   "sites_total": 160,
-   "sites_kept": 95,
-   "dropped": 65
-  },
-  "wangerxiao": {
-   "spider_md5": "d27f07279c6986f4a218e8c89d147526",
-   "classes": 148,
-   "sites_total": 97,
-   "sites_kept": 97,
+  "moyuer": {
+   "url": "https://6800.kstore.vip/fish.json",
+   "config_md5": "5372a0463dc11ae7cd9fabc73856f4a1",
+   "spider_md5": "322eb74e7c0bb9d768e690f13ece6af1",
+   "classes": 1623,
+   "sites_total": 101,
+   "sites_kept": 101,
    "dropped": 0,
-   "spider_same_as_official": false,
-   "merged_added": 0
+   "dedup_dropped": 0,
+   "lives": 0,
+   "parses": 0
   }
  },
  "blocklist_size": 9,

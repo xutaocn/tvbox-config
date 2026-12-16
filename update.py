@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""每日更新 TVBox 配置：只发布 merged.json（官方上游净化版 + 王二小合并）。
+"""每日更新 TVBox 配置：只发布 merged.json（摸鱼儿上游净化版）。
 
 净化规则：type=3 且 api 为 csp_<类名> 的站点，若 spider 包内 classes.dex 找不到该类，剔除。
-任一上游失败则保留该文件旧版本，其余照常更新。
+上游失败则保留 merged.json 旧版本并返回非零退出码。
 """
 import hashlib
 import io
@@ -16,9 +16,8 @@ import urllib.request
 import zipfile
 
 UPSTREAM = {
-    # 官方上游只作为 merged.json 的数据源，不再单独发布 official.json
-    "official": "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json",
-    "wangerxiao": "https://9280.kstore.vip/newwex.json",
+    # 摸鱼儿：101 个 csp 站点里 37 个 4K 标签，单一完整 spider，替换官方拼盘上游
+    "moyuer": "https://6800.kstore.vip/fish.json",
 }
 UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
 
@@ -147,6 +146,22 @@ def clean_parses(cfg, pblock):
     return cfg
 
 
+def clean_local_endpoints(cfg):
+    """去掉依赖摸鱼儿客户端本地 5266 服务的直播/弹幕；TVBox 自己的 9978 本地代理保留。"""
+    out = dict(cfg)
+    lives = []
+    for l in out.get("lives", []):
+        url = str(l.get("url", ""))
+        if "127.0.0.1:5266" in url or "localhost:5266" in url:
+            continue
+        lives.append(l)
+    if "lives" in out:
+        out["lives"] = lives
+    if "127.0.0.1:5266" in str(out.get("danmaku", "")):
+        out.pop("danmaku", None)
+    return out
+
+
 def clean_sites(cfg, classes, block=None):
     block = block or set()
     kept, dropped = [], []
@@ -221,72 +236,43 @@ def main():
     status["live_blocklist_size"] = len(lblock)
     status["doh_blocklist_size"] = len(dblock)
 
-    # ---------- official ----------
+    ok = False
     try:
-        raw = fetch(UPSTREAM["official"])
-        cfg = json.loads(raw.decode("utf-8"))
+        raw = fetch(UPSTREAM["moyuer"])
+        cfg = json.loads(raw.decode("utf-8-sig"))
         cls, smd5, _ = load_spider(cfg.get("spider", ""))
         cleaned, dropped = clean_sites(cfg, cls, block)
         cleaned = clean_parses(cleaned, pblock)
         cleaned = clean_lives(cleaned, lblock)
         cleaned = clean_doh(cleaned, dblock)
-        # 只作 merged 的数据源，不落 official.json
-        status["sources"]["official_upstream"] = {
+        cleaned = clean_local_endpoints(cleaned)
+        sites, dup = dedup_sites(cleaned["sites"])
+        cleaned["sites"] = sites
+        if dup:
+            log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
+        write_json("merged.json", with_cdn_hosts(cleaned))
+        status["sources"]["moyuer"] = {
+            "url": UPSTREAM["moyuer"],
             "config_md5": hashlib.md5(raw).hexdigest(),
             "spider_md5": smd5,
             "classes": len(cls),
             "sites_total": len(cfg.get("sites", [])),
             "sites_kept": len(cleaned["sites"]),
             "dropped": len(dropped),
+            "dedup_dropped": len(dup),
+            "lives": len(cleaned.get("lives", [])),
+            "parses": len(cleaned.get("parses", [])),
         }
-        log("upstream ok: %d/%d 保留, 剔除 %d, 类 %d" % (
-            len(cleaned["sites"]), len(cfg.get("sites", [])), len(dropped), len(cls)))
+        ok = True
+        log("merged ok: %d/%d 保留, 剔缺类 %d, 去重 %d, 类 %d, spider %s" % (
+            len(cleaned["sites"]), len(cfg.get("sites", [])), len(dropped), len(dup), len(cls), smd5[:8]))
     except Exception as e:
         log("upstream FAIL: %r（merged.json 保留旧文件）" % (e,))
-        status["sources"]["official_upstream"] = {"error": repr(e)}
-        cfg, cls, smd5 = None, None, None
-
-    # ---------- merged ----------
-    merged_ok = False
-    if cfg is not None:
-        try:
-            w2 = json.loads(fetch(UPSTREAM["wangerxiao"]).decode("utf-8"))
-            wcls, wmd5, _ = load_spider(w2.get("spider", ""))
-            w2_clean, w2_drop = clean_sites(w2, wcls, block)
-            w2_clean = clean_parses(w2_clean, pblock)
-            w2_clean = clean_lives(w2_clean, lblock)
-            w2_clean = clean_doh(w2_clean, dblock)
-            spider_same = str(cfg.get("spider", "")) == str(w2.get("spider", ""))
-            o_keys = set(s["key"] for s in cleaned["sites"])
-            extra = [s for s in w2_clean["sites"] if s["key"] not in o_keys]
-            if spider_same:
-                m = dict(cleaned)
-                m["sites"] = list(cleaned["sites"]) + extra
-                m["sites"], dup = dedup_sites(m["sites"])
-                if dup:
-                    log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
-                write_json("merged.json", with_cdn_hosts(m))
-                merged_ok = True
-                log("merged ok: %d 站点 (+%d 来自王二小, spider 相同)" % (len(m["sites"]), len(extra)))
-            else:
-                m = dict(cleaned)
-                m["sites"], dup = dedup_sites(m["sites"])
-                if dup:
-                    log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
-                write_json("merged.json", with_cdn_hosts(m))
-                log("merged: spider 已变化(%s vs %s)，不合并，等于 official" % (smd5[:8], wmd5[:8]))
-            status["sources"]["wangerxiao"] = {
-                "spider_md5": wmd5, "classes": len(wcls), "sites_total": len(w2.get("sites", [])),
-                "sites_kept": len(w2_clean["sites"]), "dropped": len(w2_drop),
-                "spider_same_as_official": spider_same, "merged_added": len(extra) if spider_same else 0,
-            }
-        except Exception as e:
-            log("merged FAIL: %r（保留旧文件）" % (e,))
-            status["sources"]["wangerxiao"] = {"error": repr(e)}
+        status["sources"]["moyuer"] = {"url": UPSTREAM["moyuer"], "error": repr(e)}
 
     write_json("status.json", status)
-    log("done")
-    return 0
+    log("done" if ok else "FAILED")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
