@@ -4,91 +4,6 @@
  "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
  "sites": [
   {
-   "key": "Douban",
-   "name": "🌕️┆片单┆精选",
-   "type": 3,
-   "api": "csp_PianDan",
-   "searchable": 1,
-   "indexs": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "ext": {
-    "home": {
-     "douban": "https://tc-new.z.wiki/autoupload/k2fxc/20260918/r68R/douban.json",
-     "tmdb": "https://tc-new.z.wiki/autoupload/k2fxc/20260918/yAKC/tmdb.json"
-    }
-   }
-  },
-  {
-   "key": "YGP",
-   "name": "🔔┆新片┆预告",
-   "type": 3,
-   "api": "csp_YGP",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "FishConfig",
-   "name": "🍼┆设置┆中心",
-   "type": 3,
-   "api": "csp_FishConfig"
-  },
-  {
-   "key": "Local",
-   "name": "📁┆文件┆浏览",
-   "type": 3,
-   "api": "csp_Local",
-   "searchable": 0,
-   "changeable": 0,
-   "indexs": 0,
-   "style": {
-    "type": "list"
-   },
-   "ext": "https://tc-new.z.wiki/autoupload/k2fxc/20260918/VbeD/share.json"
-  },
-  {
-   "key": "ALLLive",
-   "name": "🌟┆星河┆共影",
-   "type": 3,
-   "api": "csp_ALLLive",
-   "searchable": 1
-  },
-  {
-   "key": "bili",
-   "name": "🎨┆笔触┆琉璃",
-   "type": 3,
-   "api": "csp_Bili",
-   "searchable": 1,
-   "quickSearch": 1,
-   "ext": {
-    "cookie": ""
-   }
-  },
-  {
-   "key": "FishPs",
-   "name": "🐟┆鱼鱼┆盘搜",
-   "type": 3,
-   "api": "csp_FishPs",
-   "searchable": 1,
-   "filterable": 0
-  },
-  {
-   "key": "HonHon",
-   "name": "🍅┆红红┆短剧",
-   "type": 3,
-   "api": "csp_HonHon",
-   "searchable": 1,
-   "quickSearch": 1,
-   "genre": "shortdrama",
-   "filterable": 1,
-   "changeable": 0,
-   "ext": {
-    "host": "https://honhon.wya6.com",
-    "quality": "1080p"
-   }
-  },
-  {
    "key": "Wogg",
    "name": "👽️┆玩偶┆4K",
    "type": 3,
@@ -1177,6 +1092,75 @@
    "style": {
     "type": "rect",
     "ratio": 0.56
+   }
+  },
+  {
+   "key": "YGP",
+   "name": "🔔┆新片┆预告",
+   "type": 3,
+   "api": "csp_YGP",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "FishConfig",
+   "name": "🍼┆设置┆中心",
+   "type": 3,
+   "api": "csp_FishConfig"
+  },
+  {
+   "key": "Local",
+   "name": "📁┆文件┆浏览",
+   "type": 3,
+   "api": "csp_Local",
+   "searchable": 0,
+   "changeable": 0,
+   "indexs": 0,
+   "style": {
+    "type": "list"
+   },
+   "ext": "https://tc-new.z.wiki/autoupload/k2fxc/20260918/VbeD/share.json"
+  },
+  {
+   "key": "ALLLive",
+   "name": "🌟┆星河┆共影",
+   "type": 3,
+   "api": "csp_ALLLive",
+   "searchable": 1
+  },
+  {
+   "key": "bili",
+   "name": "🎨┆笔触┆琉璃",
+   "type": 3,
+   "api": "csp_Bili",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": {
+    "cookie": ""
+   }
+  },
+  {
+   "key": "FishPs",
+   "name": "🐟┆鱼鱼┆盘搜",
+   "type": 3,
+   "api": "csp_FishPs",
+   "searchable": 1,
+   "filterable": 0
+  },
+  {
+   "key": "HonHon",
+   "name": "🍅┆红红┆短剧",
+   "type": 3,
+   "api": "csp_HonHon",
+   "searchable": 1,
+   "quickSearch": 1,
+   "genre": "shortdrama",
+   "filterable": 1,
+   "changeable": 0,
+   "ext": {
+    "host": "https://honhon.wya6.com",
+    "quality": "1080p"
    }
   }
  ],

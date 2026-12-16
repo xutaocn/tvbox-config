@@ -6,7 +6,7 @@
 
 | 文件 | 站点 | 特点 |
 |---|---|---|
-| **merged.json** | 101 | 摸鱼儿（`https://6800.kstore.vip/fish.json`）净化版：101 个 csp 站点全部命中 spider 类（0 缺类），其中 37 个 4K 标签，另有网盘/音乐/体育/少儿/动漫等分类 |
+| **merged.json** | 100 | 摸鱼儿（`https://6800.kstore.vip/fish.json`）净化版：去掉豆瓣“片单精选”坏默认页后保留 100 个 csp 站点（全部命中 spider 类，0 缺类），其中 37 个 4K 标签，首页默认打开「玩偶 4K」 |
 
 上游是单一完整 spider（md5 `322eb74e7c0bb9d768e690f13ece6af1`，1623 个 spider 类），不再合并官方拼盘和王二小。
 
@@ -32,6 +32,7 @@ https://cdn.jsdelivr.net/gh/xutaocn/tvbox-config@main/merged.json
 ## 净化规则
 
 - 上游配置里 type=3（`csp_` 类爬虫）的站点，逐个比对 spider 包内 classes.dex 的真实类名，缺类的直接剔除（当前 101/101 全部命中）
+- 去掉上游默认首站 `Douban`（豆瓣接口 997 反爬导致首屏“豆瓣加载失败”），并把设置/文件/盘搜等工具入口移到末尾，保证默认首页是 4K 影视源
 - `blocklist.json` 里列出的站点 key 直接剔除（当前上游无命中）
 - ext 完全相同的换皮站点去重（当前 0 个重复）
 - 去掉本地 5266 直播/弹幕等摸鱼儿客户端专属地址
@@ -40,7 +41,7 @@ https://cdn.jsdelivr.net/gh/xutaocn/tvbox-config@main/merged.json
 
 | 文件 | 站点 | 4K 标签 | 解析 | 直播 | DoH |
 |---|---|---|---|---|---|
-| **merged.json** | 101 | 37 | 0 | 0 | 0 |
+| **merged.json** | 100 | 37 | 0 | 0 | 0 |
 
 `hosts` 里固定写入 `raw.githubusercontent.com=185.199.108.133`，避免小米电视 IPv6 无出口时拉取超时。
 

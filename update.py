@@ -192,6 +192,25 @@ def ext_sig(s):
     return None
 
 
+# 上游第一个站点“片单精选”依赖豆瓣 frodo 接口，当前返回 997 反爬导致首页“豆瓣加载失败”；
+# 直接去掉，并把设置/文件/盘搜等工具入口移到末尾，让默认首页落在 4K 影视源上。
+DROP_KEYS = {"Douban"}
+TAIL_KEYS = {"YGP", "FishConfig", "Local", "ALLLive", "bili", "FishPs", "HonHon"}
+
+
+def arrange_sites(sites):
+    main, tail, dropped = [], [], []
+    for s in sites:
+        key = s.get("key", "")
+        if key in DROP_KEYS:
+            dropped.append(key)
+        elif key in TAIL_KEYS:
+            tail.append(s)
+        else:
+            main.append(s)
+    return main + tail, dropped
+
+
 def dedup_sites(sites):
     """ext 完全相同的站点视为换皮重复，只保留先出现的一个。"""
     kept, dropped, seen = [], [], {}
@@ -247,9 +266,12 @@ def main():
         cleaned = clean_doh(cleaned, dblock)
         cleaned = clean_local_endpoints(cleaned)
         sites, dup = dedup_sites(cleaned["sites"])
+        sites, bad = arrange_sites(sites)
         cleaned["sites"] = sites
         if dup:
             log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
+        if bad:
+            log("drop: 去掉坏默认页 %r" % (bad,))
         write_json("merged.json", with_cdn_hosts(cleaned))
         status["sources"]["moyuer"] = {
             "url": UPSTREAM["moyuer"],
@@ -260,6 +282,8 @@ def main():
             "sites_kept": len(cleaned["sites"]),
             "dropped": len(dropped),
             "dedup_dropped": len(dup),
+            "curated_dropped": bad,
+            "first_site": sites[0].get("name", "") if sites else "",
             "lives": len(cleaned.get("lives", [])),
             "parses": len(cleaned.get("parses", [])),
         }
