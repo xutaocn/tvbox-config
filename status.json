@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T05:22:56Z",
+ "updated_at": "2026-12-16T05:44:54Z",
  "sources": {
   "moyuer": {
    "url": "https://6800.kstore.vip/fish.json",
@@ -7,13 +7,14 @@
    "spider_md5": "322eb74e7c0bb9d768e690f13ece6af1",
    "classes": 1623,
    "sites_total": 101,
-   "sites_kept": 100,
+   "sites_kept": 101,
    "dropped": 0,
    "dedup_dropped": 0,
-   "curated_dropped": [
+   "curated_dropped": [],
+   "curated_fixed": [
     "Douban"
    ],
-   "first_site": "👽️┆玩偶┆4K",
+   "first_site": "🌕️┆片单┆精选",
    "lives": 0,
    "parses": 0
   }

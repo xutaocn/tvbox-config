@@ -192,10 +192,28 @@ def ext_sig(s):
     return None
 
 
-# 上游第一个站点“片单精选”依赖豆瓣 frodo 接口，当前返回 997 反爬导致首页“豆瓣加载失败”；
-# 直接去掉，并把设置/文件/盘搜等工具入口移到末尾，让默认首页落在 4K 影视源上。
-DROP_KEYS = {"Douban"}
+# 上游第一个站点“片单精选”硬编码 frodo.douban.com（返回 997 反爬），
+# 改为同仓库托管的 JS Spider（用 m.douban.com rexxar 接口），保留原 key/名称和首页位置。
+DOUBAN_JS = "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/douban.js"
+DROP_KEYS = set()
 TAIL_KEYS = {"YGP", "FishConfig", "Local", "ALLLive", "bili", "FishPs", "HonHon"}
+
+
+def fix_douban(sites):
+    out, fixed = [], []
+    for s in sites:
+        if s.get("key") == "Douban":
+            s = dict(s)
+            s["api"] = DOUBAN_JS
+            s.pop("ext", None)
+            s.pop("jar", None)
+            s["type"] = 3
+            s["searchable"] = 1
+            s["quickSearch"] = 1
+            s["filterable"] = 0
+            fixed.append(s["key"])
+        out.append(s)
+    return out, fixed
 
 
 def arrange_sites(sites):
@@ -266,10 +284,13 @@ def main():
         cleaned = clean_doh(cleaned, dblock)
         cleaned = clean_local_endpoints(cleaned)
         sites, dup = dedup_sites(cleaned["sites"])
+        sites, douban_fixed = fix_douban(sites)
         sites, bad = arrange_sites(sites)
         cleaned["sites"] = sites
         if dup:
             log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
+        if douban_fixed:
+            log("fix: 片单精选改用 rexxar JS Spider %r" % (douban_fixed,))
         if bad:
             log("drop: 去掉坏默认页 %r" % (bad,))
         write_json("merged.json", with_cdn_hosts(cleaned))
@@ -283,6 +304,7 @@ def main():
             "dropped": len(dropped),
             "dedup_dropped": len(dup),
             "curated_dropped": bad,
+            "curated_fixed": douban_fixed,
             "first_site": sites[0].get("name", "") if sites else "",
             "lives": len(cleaned.get("lives", [])),
             "parses": len(cleaned.get("parses", [])),

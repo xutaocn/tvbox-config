@@ -4,6 +4,16 @@
  "wallpaper": "http://127.0.0.1:9978/proxy?do=wallpaper",
  "sites": [
   {
+   "key": "Douban",
+   "name": "🌕️┆片单┆精选",
+   "type": 3,
+   "api": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/douban.js",
+   "searchable": 1,
+   "indexs": 1,
+   "quickSearch": 1,
+   "filterable": 0
+  },
+  {
    "key": "Wogg",
    "name": "👽️┆玩偶┆4K",
    "type": 3,
