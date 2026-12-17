@@ -799,7 +799,7 @@
   },
   {
    "key": "tv_back-026_feifan",
-   "name": "🍀┃非凡┃资源·1号VIP源",
+   "name": "非凡 资源·1号VIP源",
    "type": 1,
    "api": "http://ffzy5.tv/api.php/provide/vod",
    "searchable": 1,
@@ -817,7 +817,7 @@
   },
   {
    "key": "tv_back-026_tiantang",
-   "name": "🍀┃天堂┃资源·1号VIP源",
+   "name": "天堂 资源·1号VIP源",
    "type": 1,
    "api": "https://api.dyttcj.com/api.php/provide/vod",
    "searchable": 1,
@@ -835,7 +835,7 @@
   },
   {
    "key": "tv_back-026_JuLiang",
-   "name": "🍀┃巨量┃资源·1号VIP源",
+   "name": "巨量 资源·1号VIP源",
    "type": 1,
    "api": "https://api.juliang.live/api/provide/vod",
    "searchable": 1,
