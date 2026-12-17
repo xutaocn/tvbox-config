@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import struct
 import sys
 import time
@@ -191,6 +192,24 @@ def dedup_sites(sites):
     return kept, dropped
 
 
+# 上游配置的站点名普遍带 emoji 装饰（💓虎斑┃4K💓、💥咕噜┃秒播💥），手机版列表里
+# 一排排彩色图标很杂乱；写盘前统一剥掉装饰符号和零宽连接符，只留纯文字名称。
+NAME_EMOJI = re.compile("[\U0001F000-\U0001FAFF\u200d\ufe0f]")
+
+
+def clean_names(cfg):
+    for group in ("sites", "parses", "lives"):
+        for item in cfg.get(group) or []:
+            if not isinstance(item, dict) or not item.get("name"):
+                continue
+            name = NAME_EMOJI.sub("", str(item["name"]))
+            name = name.replace("┃", " ").replace("\u3000", " ")
+            name = re.sub(r"\s+", " ", name).strip().strip("【】|｜ ")
+            if name:
+                item["name"] = name
+    return cfg
+
+
 def write_json(path, obj):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
@@ -265,7 +284,7 @@ def main():
                 m["sites"], dup = dedup_sites(m["sites"])
                 if dup:
                     log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
-                write_json("merged.json", with_cdn_hosts(m))
+                write_json("merged.json", with_cdn_hosts(clean_names(m)))
                 merged_ok = True
                 log("merged ok: %d 站点 (+%d 来自王二小, spider 相同)" % (len(m["sites"]), len(extra)))
             else:
@@ -273,7 +292,7 @@ def main():
                 m["sites"], dup = dedup_sites(m["sites"])
                 if dup:
                     log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
-                write_json("merged.json", with_cdn_hosts(m))
+                write_json("merged.json", with_cdn_hosts(clean_names(m)))
                 log("merged: spider 已变化(%s vs %s)，不合并，等于 official" % (smd5[:8], wmd5[:8]))
             status["sources"]["wangerxiao"] = {
                 "spider_md5": wmd5, "classes": len(wcls), "sites_total": len(w2.get("sites", [])),
