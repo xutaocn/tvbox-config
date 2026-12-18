@@ -193,7 +193,8 @@ def dedup_sites(sites):
 
 
 # 上游配置的站点名普遍带 emoji 装饰（💓虎斑┃4K💓、💥咕噜┃秒播💥），手机版列表里
-# 一排排彩色图标很杂乱；写盘前统一剥掉装饰符号和零宽连接符，只留纯文字名称。
+# 一排排彩色图标很杂乱；写盘前统一剥掉装饰符号和零宽连接符，只留纯文字名称，
+# 站名中间的竖杠 ┃（如 花卷┃4K）保留，只去掉首尾多余的分隔符。
 NAME_EMOJI = re.compile("[\U0001F000-\U0001FAFF\u200d\ufe0f]")
 
 
@@ -203,8 +204,10 @@ def clean_names(cfg):
             if not isinstance(item, dict) or not item.get("name"):
                 continue
             name = NAME_EMOJI.sub("", str(item["name"]))
-            name = name.replace("┃", " ").replace("\u3000", " ")
-            name = re.sub(r"\s+", " ", name).strip().strip("【】|｜ ")
+            name = name.replace("\u3000", " ")
+            name = re.sub(r"\s+", " ", name)
+            name = re.sub(r"\s*┃\s*", "┃", name)
+            name = name.strip().strip("【】|｜┃ ")
             if name:
                 item["name"] = name
     return cfg
