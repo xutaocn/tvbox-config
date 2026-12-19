@@ -1,5 +1,5 @@
 {
- "spider": "http://oss4liview.moji.com/thd_file/2026/12/17/74a8b1cf80050a3170e365ac2bf8e255.jpg;md5;7fc76759d759b57c3b88278243182e6a",
+ "spider": "http://oss4liview.moji.com/thd_file/2026/12/18/2dc2895ed77d94cfb368acd4bae8cde7.jpg;md5;eccfaa9c5738fe1b4941586f8558416b",
  "wallpaper": "https://www.loliapi.com/acg/",
  "logo": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaFile/3CEAE9E_773_wexfnw_20250911190012684newMediaFile.gif",
  "sites": [
@@ -796,6 +796,60 @@
    "style": {
     "type": "list"
    }
+  },
+  {
+   "key": "tv_back-026_feifan",
+   "name": "非凡┃资源·1号VIP源",
+   "type": 1,
+   "api": "http://ffzy5.tv/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "categories": [
+    "韩国剧",
+    "欧美剧",
+    "台湾剧",
+    "战争片",
+    "国产剧",
+    "大陆综艺"
+   ],
+   "hide": 1
+  },
+  {
+   "key": "tv_back-026_tiantang",
+   "name": "天堂┃资源·1号VIP源",
+   "type": 1,
+   "api": "https://api.dyttcj.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "categories": [
+    "韩国剧",
+    "欧美剧",
+    "台湾剧",
+    "战争片",
+    "国产剧",
+    "大陆综艺"
+   ],
+   "hide": 1
+  },
+  {
+   "key": "tv_back-026_JuLiang",
+   "name": "巨量┃资源·1号VIP源",
+   "type": 1,
+   "api": "https://api.juliang.live/api/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "categories": [
+    "韩国剧",
+    "欧美剧",
+    "台湾剧",
+    "战争片",
+    "国产剧",
+    "大陆综艺"
+   ],
+   "hide": 1
   },
   {
    "key": "tv_back-023_虎牙",
@@ -1623,6 +1677,12 @@
    "logo": "https://epg.112114.xyz/logo/{name}.png"
   },
   {
+   "name": "Supprise0901",
+   "type": 0,
+   "url": "http://gh-proxy.org/raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
+   "playerType": 2
+  },
+  {
    "name": "Kimentanm",
    "type": 0,
    "url": "https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
@@ -1651,6 +1711,17 @@
    "playerType": 2,
    "timeout": 10,
    "ua": "okHttp/Mod-1.5.0.0"
+  },
+  {
+   "name": "平台直播",
+   "type": 0,
+   "url": "http://118.89.172.248:8025/jar/zb.php",
+   "playerType": 1
+  },
+  {
+   "name": "Guovin",
+   "type": 0,
+   "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u"
   },
   {
    "name": "24live",
@@ -1688,17 +1759,6 @@
    "name": "16万•MV",
    "type": 0,
    "url": "https://gh.tryxd.cn/raw.githubusercontent.com/lystv/short/main/影视/tvb/MTV.txt"
-  },
-  {
-   "name": "平台直播",
-   "type": 0,
-   "url": "http://118.89.172.248:8025/jar/zb.php",
-   "playerType": 1
-  },
-  {
-   "name": "Guovin",
-   "type": 0,
-   "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u"
   },
   {
    "name": "直播源",
