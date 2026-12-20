@@ -6,7 +6,7 @@
 
 | 文件 | 站点 | 特点 |
 |---|---|---|
-| **merged.json** | 105 | 唯一维护的点播配置。官方上游净化版 + 王二小独有站点，spider 相同（145 类） |
+| **merged.json** | 102 | 唯一维护的点播配置。官方上游净化版 + 王二小独有站点，spider 相同（145 类） |
 
 上游的 `official.json` / `fish.json` 不再单独发布，只把官方上游作为 `merged.json` 的数据源。
 
@@ -35,11 +35,11 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 
 | 文件 | 站点 | 解析 | 直播 | DoH |
 |---|---|---|---|---|
-| **merged.json** | 105 | 25 | 17 | 0 |
+| **merged.json** | 102 | 25 | 17 | 0 |
 
 ## 各字段清理口径
 
-- `sites`：剔除 dex 里不存在的类（69）+ 直连死链（9）
+- `sites`：剔除 dex 里不存在的类（69）+ 直连死链（12）
 - `parses`：两轮核验（HTTP + DoH/TCP），剔除 24 个
 - `lives`：404 / DNS 不可达的剔除 6 个；type=3 python 类无 URL 的保留（无法静态测）
 - `doh`：5 个全部不可达，清空，TVBox 走系统 DNS
