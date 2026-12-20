@@ -1,5 +1,5 @@
 {
- "spider": "http://oss4liview.moji.com/thd_file/2026/12/18/2dc2895ed77d94cfb368acd4bae8cde7.jpg;md5;eccfaa9c5738fe1b4941586f8558416b",
+ "spider": "http://oss4liview.moji.com/thd_file/2026/12/19/01afdba81732da873f3cac358cd26262.jpg;md5;27a4dc1c26a0a839ba248264a8e9245e",
  "wallpaper": "https://www.loliapi.com/acg/",
  "logo": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaFile/3CEAE9E_773_wexfnw_20250911190012684newMediaFile.gif",
  "sites": [
@@ -1677,7 +1677,7 @@
    "logo": "https://epg.112114.xyz/logo/{name}.png"
   },
   {
-   "name": "Supprise0901",
+   "name": "Supprise",
    "type": 0,
    "url": "http://gh-proxy.org/raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt",
    "playerType": 2
@@ -1722,6 +1722,12 @@
    "name": "Guovin",
    "type": 0,
    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u"
+  },
+  {
+   "name": "港澳台",
+   "type": 0,
+   "url": "http://62.210.89.250:24696/?list=txt",
+   "playerType": 1
   },
   {
    "name": "24live",
