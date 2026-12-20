@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 ## 净化规则
 
 - 上游配置里 type=3（`csp_` 类爬虫）的站点，逐个比对 spider 包内 classes.dex 的真实类名，缺类的直接剔除（这些站点加载时必 SpiderNull）
-- `blocklist.json` 里列出的直连站点（type=1 HTTP 接口）直接剔除，判定依据是 DNS NXDOMAIN、GFW 污染指向假 IP、连接超时
+- `blocklist.json` 里列出的直连站点（type=1 HTTP 接口）直接剔除，判定依据是 DNS NXDOMAIN、GFW 污染指向假 IP、连接超时、以及 app 真实请求（`?ac=list`）持续 5xx
 - 直播、解析、rules、ads、doh、headers、spider 全部原样保留
 
 ## 当前结果
@@ -49,7 +49,9 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 
 - **每天 06:30（北京时间）**：GitHub Actions 跑 `update.py`，拉上游 → 校验 spider md5 → 解析 dex 类名 → 剔除缺类站点 → 按 `blocklist.json` 剔除死源 → 合并王二小 → 推送
 - **每月 1 号 05:30**：豆包定时任务在国内网络跑 `probe.py`，探测直连/解析/直播/DoH 的死活，更新 `blocklist.json` 后推送
-- `probe.py` 只删"确认死"（NXDOMAIN / 端口不通 / 假 IP / 404 / DoH 不可达），超时等不确定的不动；活过来的会从 blocklist 自动移除
+- `probe.py` 只删"确认死"（NXDOMAIN / 端口不通 / 假 IP / 404·410 / 5xx 连续 3 次 / DoH 不可达），超时等不确定的不动
+- type=1 采集站按 app 的真实请求探测：自动补 `ac=list` 并校验返回确实是接口数据（含 `class`/`list`/`code`/`pageindex`）。不带参数时 base 可能 200 而带参数 503，只看 base 会把死源探成活的
+- `keys` 只增不减：本次探测判活的旧条目不会自动放回（这类站多为间歇性 5xx，放回去会让用户随机白屏），只在运行日志里提示"疑似复活"，要不要恢复由人工决定；`manual_keys` 里人工钉死的站永久保留
 
 ## 更新日志
 

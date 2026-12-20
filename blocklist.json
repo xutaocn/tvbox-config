@@ -16,6 +16,19 @@
   "tv_back-026_feifan",
   "tv_back-026_tiantang"
  ],
+ "manual_keys": [
+  "tv_back-012_feifan",
+  "tv_back-023_49zy",
+  "tv_back-023_MV_vod",
+  "tv_back-023_csp_SNzy",
+  "tv_back-023_csp_小胡",
+  "tv_back-023_csp_非凡资源",
+  "tv_back-023_可可资源",
+  "tv_back-023_奇虎资源",
+  "tv_back-023_量子资源",
+  "tv_back-024_暴風",
+  "tv_back-024_索尼"
+ ],
  "parse_keys": [
   "-zui-|https://jx.zui.cm/",
   "365|https://chaxun.truechat365.com/",
@@ -57,5 +70,5 @@
   "Google",
   "Quad9"
  ],
- "note": "probe.py 自动生成：只删确认死的（NXDOMAIN / 端口不通 / 假 IP / 404 / DoH 不可达）。超时等不确定的不删。"
+ "note": "probe.py 自动生成：只删确认死的（NXDOMAIN / 端口不通 / 假 IP / 404·410 / app 真实请求 5xx×3 / DoH 不可达）。超时不删；keys 只增不减，判活只在日志提示人工复核；manual_keys 为人工钉死，永久保留。"
 }
