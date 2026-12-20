@@ -213,6 +213,23 @@ def clean_names(cfg):
     return cfg
 
 
+# 首页站点（indexs:1）在上游里叫「免费分享」，是引流话术，且上游哪天改名也不可控；
+# 按 key 固定成中性名，写盘前覆盖，上游改名同样生效。
+SITE_RENAME = {
+    "Douban": "豆瓣┃推荐",
+}
+
+
+def rename_sites(cfg):
+    for s in cfg.get("sites") or []:
+        if not isinstance(s, dict):
+            continue
+        new = SITE_RENAME.get(str(s.get("key", "")))
+        if new and s.get("name") != new:
+            s["name"] = new
+    return cfg
+
+
 def write_json(path, obj):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
@@ -287,7 +304,7 @@ def main():
                 m["sites"], dup = dedup_sites(m["sites"])
                 if dup:
                     log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
-                write_json("merged.json", with_cdn_hosts(clean_names(m)))
+                write_json("merged.json", with_cdn_hosts(rename_sites(clean_names(m))))
                 merged_ok = True
                 log("merged ok: %d 站点 (+%d 来自王二小, spider 相同)" % (len(m["sites"]), len(extra)))
             else:
@@ -295,7 +312,7 @@ def main():
                 m["sites"], dup = dedup_sites(m["sites"])
                 if dup:
                     log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
-                write_json("merged.json", with_cdn_hosts(clean_names(m)))
+                write_json("merged.json", with_cdn_hosts(rename_sites(clean_names(m))))
                 log("merged: spider 已变化(%s vs %s)，不合并，等于 official" % (smd5[:8], wmd5[:8]))
             status["sources"]["wangerxiao"] = {
                 "spider_md5": wmd5, "classes": len(wcls), "sites_total": len(w2.get("sites", [])),
