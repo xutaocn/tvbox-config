@@ -1,25 +1,25 @@
 {
- "updated_at": "2026-12-20T01:18:30Z",
+ "updated_at": "2026-12-21T01:29:17Z",
  "sources": {
   "official_upstream": {
-   "config_md5": "a4f7d633d9b387d6331152369ec78e90",
-   "spider_md5": "27a4dc1c26a0a839ba248264a8e9245e",
-   "classes": 148,
+   "config_md5": "673f5d30a5e83aab9391599b27c3833b",
+   "spider_md5": "d972360452f7c9599f9d5a2f4fa6471f",
+   "classes": 149,
    "sites_total": 160,
-   "sites_kept": 94,
-   "dropped": 66
+   "sites_kept": 92,
+   "dropped": 68
   },
   "wangerxiao": {
-   "spider_md5": "27a4dc1c26a0a839ba248264a8e9245e",
-   "classes": 148,
-   "sites_total": 97,
-   "sites_kept": 97,
+   "spider_md5": "d972360452f7c9599f9d5a2f4fa6471f",
+   "classes": 149,
+   "sites_total": 98,
+   "sites_kept": 98,
    "dropped": 0,
    "spider_same_as_official": true,
    "merged_added": 12
   }
  },
- "blocklist_size": 11,
+ "blocklist_size": 14,
  "parse_blocklist_size": 24,
  "live_blocklist_size": 6,
  "doh_blocklist_size": 5
