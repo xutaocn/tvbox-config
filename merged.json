@@ -806,6 +806,24 @@
    }
   },
   {
+   "key": "tv_back-026_JuLiang",
+   "name": "巨量┃资源·1号VIP源",
+   "type": 1,
+   "api": "https://api.juliang.live/api/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "categories": [
+    "韩国剧",
+    "欧美剧",
+    "台湾剧",
+    "战争片",
+    "国产剧",
+    "大陆综艺"
+   ],
+   "hide": 1
+  },
+  {
    "key": "tv_back-023_虎牙",
    "name": "虎牙采集·ok线路1",
    "type": 1,
@@ -1624,6 +1642,23 @@
    "ua": "okHttp/Mod-1.5.0.0"
   },
   {
+   "name": "平台直播",
+   "type": 0,
+   "url": "http://118.89.172.248:8025/jar/zb.php",
+   "playerType": 1
+  },
+  {
+   "name": "Guovin",
+   "type": 0,
+   "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u"
+  },
+  {
+   "name": "港澳台",
+   "type": 0,
+   "url": "http://62.210.89.250:24696/?list=txt",
+   "playerType": 1
+  },
+  {
    "name": "24live",
    "type": 0,
    "url": "https://urlzf.zone.id/iptv-api/output/user_result.m3u",
@@ -1659,17 +1694,6 @@
    "name": "16万•MV",
    "type": 0,
    "url": "https://gh.tryxd.cn/raw.githubusercontent.com/lystv/short/main/影视/tvb/MTV.txt"
-  },
-  {
-   "name": "平台直播",
-   "type": 0,
-   "url": "http://118.89.172.248:8025/jar/zb.php",
-   "playerType": 1
-  },
-  {
-   "name": "Guovin",
-   "type": 0,
-   "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u"
   },
   {
    "name": "直播源",
