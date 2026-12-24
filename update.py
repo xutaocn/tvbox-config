@@ -116,7 +116,11 @@ def load_blocklist():
 
 
 def drop_lives(cfg):
-    """直播源已全量撤下：merged.json 不再输出 lives 段，上游带的直播源一律丢弃。"""
+    """直播源已全量撤下：merged.json 的 lives 置为空数组（键保留、值为空），上游带的直播源一律丢弃。
+
+    保留键而不是删掉，是为了让客户端仍进入「配置里有 lives 字段」的分支，
+    顺手把本地缓存的直播组一起清掉；删键会让客户端直接跳过这段，旧缓存留在机器上。
+    """
     cfg = dict(cfg)
     cfg["lives"] = []
     return cfg

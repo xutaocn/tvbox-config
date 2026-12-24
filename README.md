@@ -16,7 +16,7 @@
 
 这四个播放列表已下载到本机保存（`D:\dev\tvbox\m3u\`），不再从仓库拉取，也不再对外发布；仓库只保留 `merged.json` / `blocklist.json` / `status.json` 与净化脚本 `update.py` / `probe.py`。
 
-`merged.json` 也不再输出 `lives` 段：`update.py` 写盘前由 `drop_lives()` 统一清空，上游带的直播源一律丢弃。电视版里「直播」入口打开是空列表。
+`merged.json` 里的 `lives` 统一置为空数组（键保留、值为空）：`update.py` 写盘前由 `drop_lives()` 处理，上游带的直播源一律丢弃。保留键而不删掉，是为了让客户端仍进入「有 `lives` 字段」的分支，把本地缓存的直播组一并清掉；电视版里「直播」入口打开是空列表。
 
 ## 地址
 
@@ -29,7 +29,7 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 
 - 上游配置里 type=3（`csp_` 类爬虫）的站点，逐个比对 spider 包内 classes.dex 的真实类名，缺类的直接剔除（这些站点加载时必 SpiderNull）
 - `blocklist.json` 里列出的直连站点（type=1 HTTP 接口）直接剔除，判定依据是 DNS NXDOMAIN、GFW 污染指向假 IP、连接超时、以及 app 真实请求（`?ac=list`）持续 5xx
-- 解析、rules、ads、doh、headers、spider 全部原样保留；`lives` 一律丢弃（不输出该段）
+- 解析、rules、ads、doh、headers、spider 全部原样保留；`lives` 一律置空（保留键、值为空数组）
 
 ## 当前结果
 
@@ -41,7 +41,7 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 
 - `sites`：剔除 dex 里不存在的类（69）+ 直连死链（12）
 - `parses`：两轮核验（HTTP + DoH/TCP），剔除 24 个
-- `lives`：不再输出。上游带来的直播组全部丢弃，电视版「直播」入口为空
+- `lives`：置为空数组（键保留）。上游带来的直播组全部丢弃，电视版「直播」入口为空
 - `doh`：5 个全部不可达，清空，TVBox 走系统 DNS
 - `rules` / `ads`：无法静态测活，保留（`ads` 在 app 里零引用）
 
