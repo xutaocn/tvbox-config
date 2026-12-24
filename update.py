@@ -115,12 +115,10 @@ def load_blocklist():
         return set(), set(), set(), set()
 
 
-def clean_lives(cfg, lblock):
-    if not lblock:
-        return cfg
+def drop_lives(cfg):
+    """直播源已全量撤下：merged.json 不再输出 lives 段，上游带的直播源一律丢弃。"""
     cfg = dict(cfg)
-    cfg["lives"] = [l for l in cfg.get("lives", [])
-                    if (str(l.get("name", "")) + "|" + str(l.get("url", ""))) not in lblock]
+    cfg["lives"] = []
     return cfg
 
 
@@ -267,7 +265,6 @@ def main():
         cls, smd5, _ = load_spider(cfg.get("spider", ""))
         cleaned, dropped = clean_sites(cfg, cls, block)
         cleaned = clean_parses(cleaned, pblock)
-        cleaned = clean_lives(cleaned, lblock)
         cleaned = clean_doh(cleaned, dblock)
         # 只作 merged 的数据源，不落 official.json
         status["sources"]["official_upstream"] = {
@@ -293,7 +290,6 @@ def main():
             wcls, wmd5, _ = load_spider(w2.get("spider", ""))
             w2_clean, w2_drop = clean_sites(w2, wcls, block)
             w2_clean = clean_parses(w2_clean, pblock)
-            w2_clean = clean_lives(w2_clean, lblock)
             w2_clean = clean_doh(w2_clean, dblock)
             spider_same = str(cfg.get("spider", "")) == str(w2.get("spider", ""))
             o_keys = set(s["key"] for s in cleaned["sites"])
@@ -304,7 +300,7 @@ def main():
                 m["sites"], dup = dedup_sites(m["sites"])
                 if dup:
                     log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
-                write_json("merged.json", with_cdn_hosts(rename_sites(clean_names(m))))
+                write_json("merged.json", with_cdn_hosts(rename_sites(clean_names(drop_lives(m)))))
                 merged_ok = True
                 log("merged ok: %d 站点 (+%d 来自王二小, spider 相同)" % (len(m["sites"]), len(extra)))
             else:
@@ -312,7 +308,7 @@ def main():
                 m["sites"], dup = dedup_sites(m["sites"])
                 if dup:
                     log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
-                write_json("merged.json", with_cdn_hosts(rename_sites(clean_names(m))))
+                write_json("merged.json", with_cdn_hosts(rename_sites(clean_names(drop_lives(m)))))
                 log("merged: spider 已变化(%s vs %s)，不合并，等于 official" % (smd5[:8], wmd5[:8]))
             status["sources"]["wangerxiao"] = {
                 "spider_md5": wmd5, "classes": len(wcls), "sites_total": len(w2.get("sites", [])),
