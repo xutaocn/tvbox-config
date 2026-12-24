@@ -1,5 +1,5 @@
 {
- "spider": "http://oss4liview.moji.com/thd_file/2026/12/21/57382087446faf222ef9918d16378baa.jpg;md5;d972360452f7c9599f9d5a2f4fa6471f",
+ "spider": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
  "wallpaper": "https://www.loliapi.com/acg/",
  "logo": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaFile/3CEAE9E_773_wexfnw_20250911190012684newMediaFile.gif",
  "sites": [
@@ -459,6 +459,14 @@
    "changeable": 0
   },
   {
+   "key": "AnimeVivyTV",
+   "name": "微微┃动漫",
+   "type": 3,
+   "api": "csp_AnimeVivyTVGuard",
+   "searchable": 1,
+   "changeable": 0
+  },
+  {
    "key": "AnimeXiFan",
    "name": "稀饭┃动漫",
    "type": 3,
@@ -804,24 +812,6 @@
    "style": {
     "type": "list"
    }
-  },
-  {
-   "key": "tv_back-026_JuLiang",
-   "name": "巨量┃资源·1号VIP源",
-   "type": 1,
-   "api": "https://api.juliang.live/api/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "categories": [
-    "韩国剧",
-    "欧美剧",
-    "台湾剧",
-    "战争片",
-    "国产剧",
-    "大陆综艺"
-   ],
-   "hide": 1
   },
   {
    "key": "tv_back-023_虎牙",
@@ -1642,23 +1632,6 @@
    "ua": "okHttp/Mod-1.5.0.0"
   },
   {
-   "name": "平台直播",
-   "type": 0,
-   "url": "http://118.89.172.248:8025/jar/zb.php",
-   "playerType": 1
-  },
-  {
-   "name": "Guovin",
-   "type": 0,
-   "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u"
-  },
-  {
-   "name": "港澳台",
-   "type": 0,
-   "url": "http://62.210.89.250:24696/?list=txt",
-   "playerType": 1
-  },
-  {
    "name": "24live",
    "type": 0,
    "url": "https://urlzf.zone.id/iptv-api/output/user_result.m3u",
@@ -1694,6 +1667,17 @@
    "name": "16万•MV",
    "type": 0,
    "url": "https://gh.tryxd.cn/raw.githubusercontent.com/lystv/short/main/影视/tvb/MTV.txt"
+  },
+  {
+   "name": "平台直播",
+   "type": 0,
+   "url": "http://118.89.172.248:8025/jar/zb.php",
+   "playerType": 1
+  },
+  {
+   "name": "Guovin",
+   "type": 0,
+   "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u"
   },
   {
    "name": "直播源",
