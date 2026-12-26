@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-25T02:42:52Z",
+ "updated_at": "2026-12-26T02:31:17Z",
  "sources": {
   "official_upstream": {
-   "config_md5": "a6403cc703165f28f1d55d3ae2940d28",
+   "config_md5": "d8f276b4cd7b1d1162b44ed0a925c11a",
    "spider_md5": "d9a7b9f8074eb7fac55ac64a5f045227",
    "classes": 150,
    "sites_total": 160,
