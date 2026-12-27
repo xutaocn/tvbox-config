@@ -35,7 +35,7 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 
 | 文件 | 站点 | 解析 | 直播 | DoH |
 |---|---|---|---|---|
-| **merged.json** | 104 | 22 | 0 | 0 |
+| **merged.json** | 102 | 22 | 0 | 0 |
 
 ## 各字段清理口径
 

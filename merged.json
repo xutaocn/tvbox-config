@@ -141,15 +141,6 @@
    "changeable": 0
   },
   {
-   "key": "AiPan1Me",
-   "name": "盘迷┃4K",
-   "type": 3,
-   "api": "csp_AiPan1MeGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0
-  },
-  {
    "key": "AiNewYiDong4K",
    "name": "逸动┃4K",
    "type": 3,
@@ -698,18 +689,6 @@
    "api": "csp_SportAiWweGuard",
    "searchable": 1,
    "changeable": 0,
-   "style": {
-    "type": "list"
-   }
-  },
-  {
-   "key": "FakeAi115Share",
-   "name": "115┃分享",
-   "type": 3,
-   "api": "csp_FakeAi115ShareGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "timeout": 50,
    "style": {
     "type": "list"
    }
