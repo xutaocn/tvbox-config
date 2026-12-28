@@ -15,6 +15,7 @@ import sys
 import time
 import urllib.request
 import zipfile
+import zlib
 
 UPSTREAM = {
     # 官方上游只作为 merged.json 的数据源，不再单独发布 official.json
@@ -23,11 +24,13 @@ UPSTREAM = {
 }
 UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
 
-# 已知不可用的 spider 包（md5 -> 原因）。上游更新 spider 时若带入坏包，会让 JAR 全局初始化失败，
-# 整份配置所有站点都不可用，因此发布前直接拦截。上游修复后 md5 变化，无需改这里。
-BAD_SPIDER = {
-    "7aba12c4619370b3f9961a2711c01a7c": "FreeTip.attachMarquee 字节码非法，触发 VerifyError，JAR 全局初始化失败",
-}
+# 上游 2026-12-28 的 spider 包在 Init.init 中调用了有问题的 FreeTip.show(Context)，
+# FreeTip.attachMarquee 字节码寄存器数不匹配，Android 17 会直接 VerifyError 导致 JAR 全局
+# 初始化失败。这里只把 Init.init 里那一条 invoke 改成 NOP（同时重算 dex 校验和），
+# 修补后的包发布到本仓库 spider.jar，merged.json 内的 spider 指向它并带 md5。
+FREE_TIP_CALL = bytes.fromhex("7110c7140a00")  # invoke-static {v10}, FreeTip.show(Context)
+FREE_TIP_DESC = b"Lcom/github/catvod/spider/FreeTip;"
+LOCAL_SPIDER_URL = "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/spider.jar"
 
 
 def log(msg):
@@ -98,7 +101,7 @@ def dex_classes(data):
 
 
 def load_spider(spider):
-    """下载 spider 包并解析类名，返回 (classes, md5, declared_md5)。失败抛异常。"""
+    """下载 spider 包并解析类名，返回 (classes, md5, declared_md5, data)。失败抛异常。"""
     url, declared = parse_spider(spider)
     data = fetch(url, timeout=120)
     real = hashlib.md5(data).hexdigest()
@@ -108,7 +111,32 @@ def load_spider(spider):
     cls = set()
     for n in [x for x in zf.namelist() if x.endswith(".dex")]:
         cls |= dex_classes(zf.read(n))
-    return cls, real, declared
+    return cls, real, declared, data
+
+
+def patch_spider(data):
+    """修补 Init.init 里触发 VerifyError 的 FreeTip.show 调用；无需修补返回 None。"""
+    zf = zipfile.ZipFile(io.BytesIO(data))
+    patched = False
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zo:
+        for n in zf.namelist():
+            if n.startswith("META-INF/"):
+                continue  # dex 已改动，旧签名无用，直接丢弃
+            raw = zf.read(n)
+            if n.endswith(".dex") and FREE_TIP_DESC in raw and raw.count(FREE_TIP_CALL) == 1:
+                dex = bytearray(raw)
+                i = dex.find(FREE_TIP_CALL)
+                dex[i:i + 6] = b"\x00" * 6
+                dex[12:32] = hashlib.sha1(bytes(dex[32:])).digest()
+                struct.pack_into("<I", dex, 8, zlib.adler32(bytes(dex[12:])) & 0xFFFFFFFF)
+                raw = bytes(dex)
+                patched = True
+            zi = zipfile.ZipInfo(n, date_time=zf.getinfo(n).date_time)
+            zi.compress_type = zf.getinfo(n).compress_type
+            zi.external_attr = zf.getinfo(n).external_attr
+            zo.writestr(zi, raw)
+    return out.getvalue() if patched else None
 
 
 def load_blocklist():
@@ -175,13 +203,26 @@ def clean_sites(cfg, classes, block=None):
     return out, dropped
 
 
-def require_home(cfg, stage):
-    """配置必须保留可用的首页站点，否则客户端首页会加载失败。"""
+def ensure_home(cfg, stage):
+    """配置必须保留可用首页：优先固定豆瓣为 indexs=1，否则沿用上游已有首页标记。"""
     sites = cfg.get("sites") or []
     if not sites:
         raise ValueError("%s 站点为空" % stage)
-    if not any(str(s.get("key", "")) == "Douban" and s.get("indexs") for s in sites):
-        raise ValueError("%s 缺少首页站点 Douban(indexs=1)，保留旧 merged.json" % stage)
+    home = None
+    for key in ("Douban", "豆瓣"):
+        for site in sites:
+            if str(site.get("key", "")) == key:
+                home = site
+                break
+        if home is not None:
+            break
+    if home is not None:
+        for site in sites:
+            site.pop("indexs", None)
+        home["indexs"] = 1
+    if not any(site.get("indexs") for site in sites):
+        raise ValueError("%s 缺少可用首页站点(indexs=1)，保留旧 merged.json" % stage)
+    return cfg
 
 
 def ext_sig(s):
@@ -235,6 +276,7 @@ def clean_names(cfg):
 # 按 key 固定成中性名，写盘前覆盖，上游改名同样生效。
 SITE_RENAME = {
     "Douban": "豆瓣┃推荐",
+    "豆瓣": "豆瓣┃推荐",
 }
 
 
@@ -282,17 +324,25 @@ def main():
     try:
         raw = fetch(UPSTREAM["official"])
         cfg = json.loads(raw.decode("utf-8"))
-        cls, smd5, _ = load_spider(cfg.get("spider", ""))
-        if smd5 in BAD_SPIDER:
-            raise ValueError("官方 spider 已知不可用(%s): %s" % (smd5[:8], BAD_SPIDER[smd5]))
+        official_spider_raw = str(cfg.get("spider", ""))
+        cls, smd5, _, spider_data = load_spider(official_spider_raw)
+        patched = patch_spider(spider_data)
+        if patched is not None:
+            pmd5 = hashlib.md5(patched).hexdigest()
+            cfg = dict(cfg)
+            cfg["spider"] = "%s;md5;%s" % (LOCAL_SPIDER_URL, pmd5)
+            log("spider patched: %s -> %s" % (smd5[:8], pmd5[:8]))
+        else:
+            pmd5 = smd5
         cleaned, dropped = clean_sites(cfg, cls, block)
         cleaned = clean_parses(cleaned, pblock)
         cleaned = clean_doh(cleaned, dblock)
-        require_home(cleaned, "official")
         # 只作 merged 的数据源，不落 official.json
         status["sources"]["official_upstream"] = {
             "config_md5": hashlib.md5(raw).hexdigest(),
             "spider_md5": smd5,
+            "spider_published_md5": pmd5,
+            "spider_patched": patched is not None,
             "classes": len(cls),
             "sites_total": len(cfg.get("sites", [])),
             "sites_kept": len(cleaned["sites"]),
@@ -303,18 +353,18 @@ def main():
     except Exception as e:
         log("upstream FAIL: %r（merged.json 保留旧文件）" % (e,))
         status["sources"]["official_upstream"] = {"error": repr(e)}
-        cfg, cls, smd5 = None, None, None
+        cfg, cls, smd5, patched = None, None, None, None
 
     # ---------- merged ----------
     merged_ok = False
     if cfg is not None:
         try:
             w2 = json.loads(fetch(UPSTREAM["wangerxiao"]).decode("utf-8"))
-            wcls, wmd5, _ = load_spider(w2.get("spider", ""))
+            wcls, wmd5, _, _ = load_spider(w2.get("spider", ""))
             w2_clean, w2_drop = clean_sites(w2, wcls, block)
             w2_clean = clean_parses(w2_clean, pblock)
             w2_clean = clean_doh(w2_clean, dblock)
-            spider_same = str(cfg.get("spider", "")) == str(w2.get("spider", ""))
+            spider_same = official_spider_raw == str(w2.get("spider", ""))
             o_keys = set(s["key"] for s in cleaned["sites"])
             extra = [s for s in w2_clean["sites"] if s["key"] not in o_keys]
             if spider_same:
@@ -324,7 +374,7 @@ def main():
                 if dup:
                     log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
                 out = with_cdn_hosts(rename_sites(clean_names(drop_lives(m))))
-                require_home(out, "merged")
+                out = ensure_home(out, "merged")
                 write_json("merged.json", out)
                 merged_ok = True
                 log("merged ok: %d 站点 (+%d 来自王二小, spider 相同)" % (len(m["sites"]), len(extra)))
@@ -334,8 +384,9 @@ def main():
                 if dup:
                     log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
                 out = with_cdn_hosts(rename_sites(clean_names(drop_lives(m))))
-                require_home(out, "merged")
+                out = ensure_home(out, "merged")
                 write_json("merged.json", out)
+                merged_ok = True
                 log("merged: spider 已变化(%s vs %s)，不合并，等于 official" % (smd5[:8], wmd5[:8]))
             status["sources"]["wangerxiao"] = {
                 "spider_md5": wmd5, "classes": len(wcls), "sites_total": len(w2.get("sites", [])),
@@ -346,6 +397,13 @@ def main():
             log("merged FAIL: %r（保留旧文件）" % (e,))
             status["sources"]["wangerxiao"] = {"error": repr(e)}
 
+    if merged_ok:
+        if patched is not None:
+            if not os.path.exists("spider.jar") or open("spider.jar", "rb").read() != patched:
+                with open("spider.jar", "wb") as f:
+                    f.write(patched)
+        elif os.path.exists("spider.jar"):
+            os.remove("spider.jar")
     write_json("status.json", status)
     log("done")
     return 0

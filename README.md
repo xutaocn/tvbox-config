@@ -4,10 +4,12 @@
 
 ## 点播配置
 
+只维护一个点播配置 **merged.json**，不再发布其它源配置文件；上游原版不再单独落盘。
+
 | 文件 | 站点 | 特点 |
 |---|---|---|
-| **merged.json** | 102 | 默认维护的点播配置。官方上游净化版 + 王二小独有站点，spider 相同（145 类） |
-| official.json | 158 | 上游原版预览（2026-12-28 快照）：保留上游原始站点名/顺序，仅按 blocklist 剔除盘迷、索尼死源；`lives` 置空；spider 仍为上游有问题的包，仅供查看源列表，不建议日常使用 |
+| **merged.json** | 55 | 唯一对外配置。官方上游净化版（剔除缺类、blocklist 死源与死解析），首页固定为「豆瓣┃推荐」 |
+| spider.jar | - | 上游 spider 的字节码修补版（仅移除 `Init.init` 里触发 VerifyError 的 `FreeTip.show` 调用），由 merged.json 内 `spider` 字段引用并带 md5 校验 |
 
 ## 直播（live.json / m3u / merged.json 的 lives 全部撤下）
 
@@ -34,19 +36,19 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 
 | 文件 | 站点 | 解析 | 直播 | DoH |
 |---|---|---|---|---|
-| **merged.json** | 102 | 22 | 0 | 0 |
+| **merged.json** | 55 | 19 | 0 | 0 |
 
 ## 各字段清理口径
 
-- `sites`：剔除 dex 里不存在的类（69）+ 直连死链（12）
-- `parses`：两轮核验（HTTP + DoH/TCP），剔除 24 个
+- `sites`：上游 160 站中剔除 dex 缺类（103）+ blocklist 屏蔽（2，盘迷、索尼死源），保留 55 站
+- `parses`：两轮核验（HTTP + DoH/TCP），按 `parse_keys` 剔除 27 个，保留 19 个
 - `lives`：置为空数组（键保留）。上游带来的直播组全部丢弃，电视版「直播」入口为空
 - `doh`：5 个全部不可达，清空，TVBox 走系统 DNS
 - `rules` / `ads`：无法静态测活，保留（`ads` 在 app 里零引用）
 
 ## 维护机制
 
-- **每天 06:30（北京时间）**：GitHub Actions 跑 `update.py`，拉上游 → 校验 spider md5 → 解析 dex 类名 → 剔除缺类站点 → 按 `blocklist.json` 剔除死源 → 合并王二小 → 推送
+- **每天 06:30（北京时间）**：GitHub Actions 跑 `update.py`，拉上游 → 校验 spider md5 → 必要时修补并更新 `spider.jar` → 解析 dex 类名 → 剔除缺类站点 → 按 `blocklist.json` 剔除死源/死解析 → 固定首页 → 推送
 - **每月 1 号 05:30**：豆包定时任务在国内网络跑 `probe.py`，探测直连/解析/DoH 的死活，更新 `blocklist.json` 后推送
 - `probe.py` 只删"确认死"（NXDOMAIN / 端口不通 / 假 IP / 404·410 / 5xx 连续 3 次 / DoH 不可达），超时等不确定的不动
 - type=1 采集站按 app 的真实请求探测：自动补 `ac=list` 并校验返回确实是接口数据（含 `class`/`list`/`code`/`pageindex`）。不带参数时 base 可能 200 而带参数 503，只看 base 会把死源探成活的
