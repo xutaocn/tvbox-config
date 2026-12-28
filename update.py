@@ -27,10 +27,10 @@ UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
 # 上游 2026-12-28 的 spider 包在 Init.init 中调用了有问题的 FreeTip.show(Context)，
 # FreeTip.attachMarquee 字节码寄存器数不匹配，Android 17 会直接 VerifyError 导致 JAR 全局
 # 初始化失败。这里只把 Init.init 里那一条 invoke 改成 NOP（同时重算 dex 校验和），
-# 修补后的包发布到本仓库 spider.jar，merged.json 内的 spider 指向它并带 md5。
+# 修补后的包以 spider.jpg 发布到本仓库（jsDelivr 不允许 .jar 扩展名），merged.json 内的 spider 指向它并带 md5。
 FREE_TIP_CALL = bytes.fromhex("7110c7140a00")  # invoke-static {v10}, FreeTip.show(Context)
 FREE_TIP_DESC = b"Lcom/github/catvod/spider/FreeTip;"
-LOCAL_SPIDER_URL = "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/spider.jar"
+LOCAL_SPIDER_URL = "https://cdn.jsdelivr.net/gh/xutaocn/tvbox-config@main/spider.jpg"
 
 
 def log(msg):
@@ -399,11 +399,11 @@ def main():
 
     if merged_ok:
         if patched is not None:
-            if not os.path.exists("spider.jar") or open("spider.jar", "rb").read() != patched:
-                with open("spider.jar", "wb") as f:
+            if not os.path.exists("spider.jpg") or open("spider.jpg", "rb").read() != patched:
+                with open("spider.jpg", "wb") as f:
                     f.write(patched)
-        elif os.path.exists("spider.jar"):
-            os.remove("spider.jar")
+        elif os.path.exists("spider.jpg"):
+            os.remove("spider.jpg")
     write_json("status.json", status)
     log("done")
     return 0

@@ -9,7 +9,7 @@
 | 文件 | 站点 | 特点 |
 |---|---|---|
 | **merged.json** | 55 | 唯一对外配置。官方上游净化版（剔除缺类、blocklist 死源与死解析），首页固定为「豆瓣┃推荐」 |
-| spider.jar | - | 上游 spider 的字节码修补版（仅移除 `Init.init` 里触发 VerifyError 的 `FreeTip.show` 调用），由 merged.json 内 `spider` 字段引用并带 md5 校验 |
+| spider.jpg | - | 上游 spider 的字节码修补版（仅移除 `Init.init` 里触发 VerifyError 的 `FreeTip.show` 调用），经 jsDelivr 引用（避免手机 DoH 下 raw.githubusercontent.com 的 hosts 映射失效），由 merged.json 内 `spider` 字段引用并带 md5 校验 |
 
 ## 直播（live.json / m3u / merged.json 的 lives 全部撤下）
 
@@ -48,7 +48,7 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 
 ## 维护机制
 
-- **每天 06:30（北京时间）**：GitHub Actions 跑 `update.py`，拉上游 → 校验 spider md5 → 必要时修补并更新 `spider.jar` → 解析 dex 类名 → 剔除缺类站点 → 按 `blocklist.json` 剔除死源/死解析 → 固定首页 → 推送
+- **每天 06:30（北京时间）**：GitHub Actions 跑 `update.py`，拉上游 → 校验 spider md5 → 必要时修补并更新 `spider.jpg` → 解析 dex 类名 → 剔除缺类站点 → 按 `blocklist.json` 剔除死源/死解析 → 固定首页 → 推送
 - **每月 1 号 05:30**：豆包定时任务在国内网络跑 `probe.py`，探测直连/解析/DoH 的死活，更新 `blocklist.json` 后推送
 - `probe.py` 只删"确认死"（NXDOMAIN / 端口不通 / 假 IP / 404·410 / 5xx 连续 3 次 / DoH 不可达），超时等不确定的不动
 - type=1 采集站按 app 的真实请求探测：自动补 `ac=list` 并校验返回确实是接口数据（含 `class`/`list`/`code`/`pageindex`）。不带参数时 base 可能 200 而带参数 503，只看 base 会把死源探成活的
