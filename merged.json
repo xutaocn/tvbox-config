@@ -1,5 +1,5 @@
 {
- "spider": "https://cdn.jsdelivr.net/gh/xutaocn/tvbox-config@main/spider.jpg;md5;26a5b82b9e6ffd941a8a166f6cd3f71a",
+ "spider": "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/spider.jpg;md5;26a5b82b9e6ffd941a8a166f6cd3f71a",
  "wallpaper": "https://动态壁纸.饭.eu.org/",
  "logo": "http://xhztv.top/xhz/logo.png",
  "sites": [
@@ -938,7 +938,5 @@
   }
  ],
  "doh": [],
- "hosts": [
-  "raw.githubusercontent.com=185.199.108.133"
- ]
+ "hosts": []
 }

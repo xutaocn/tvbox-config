@@ -9,7 +9,7 @@
 | 文件 | 站点 | 特点 |
 |---|---|---|
 | **merged.json** | 55 | 唯一对外配置。官方上游净化版（剔除缺类、blocklist 死源与死解析），首页固定为「豆瓣┃推荐」 |
-| spider.jpg | - | 上游 spider 的字节码修补版（仅移除 `Init.init` 里触发 VerifyError 的 `FreeTip.show` 调用），经 jsDelivr 引用（避免手机 DoH 下 raw.githubusercontent.com 的 hosts 映射失效），由 merged.json 内 `spider` 字段引用并带 md5 校验 |
+| spider.jpg | - | 上游 spider 的字节码修补版（仅移除 `Init.init` 里触发 VerifyError 的 `FreeTip.show` 调用），由 merged.json 内 `spider` 字段引用（raw.githubusercontent.com）并带 md5 校验；不再写 raw 的 hosts 映射，避免手机 DoH 下被映射成 IP 后再走 DoH 解析失败 |
 
 ## 直播（live.json / m3u / merged.json 的 lives 全部撤下）
 
