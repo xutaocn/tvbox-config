@@ -23,6 +23,12 @@ UPSTREAM = {
 }
 UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
 
+# 已知不可用的 spider 包（md5 -> 原因）。上游更新 spider 时若带入坏包，会让 JAR 全局初始化失败，
+# 整份配置所有站点都不可用，因此发布前直接拦截。上游修复后 md5 变化，无需改这里。
+BAD_SPIDER = {
+    "7aba12c4619370b3f9961a2711c01a7c": "FreeTip.attachMarquee 字节码非法，触发 VerifyError，JAR 全局初始化失败",
+}
+
 
 def log(msg):
     print(time.strftime("%H:%M:%S"), msg, flush=True)
@@ -168,6 +174,15 @@ def clean_sites(cfg, classes, block=None):
     return out, dropped
 
 
+def require_home(cfg, stage):
+    """配置必须保留可用的首页站点，否则客户端首页会加载失败。"""
+    sites = cfg.get("sites") or []
+    if not sites:
+        raise ValueError("%s 站点为空" % stage)
+    if not any(str(s.get("key", "")) == "Douban" and s.get("indexs") for s in sites):
+        raise ValueError("%s 缺少首页站点 Douban(indexs=1)，保留旧 merged.json" % stage)
+
+
 def ext_sig(s):
     """站点的后端标识：ext 归一化字符串。无 ext 可比较时返回 None，不参与判重。"""
     e = s.get("ext")
@@ -267,9 +282,12 @@ def main():
         raw = fetch(UPSTREAM["official"])
         cfg = json.loads(raw.decode("utf-8"))
         cls, smd5, _ = load_spider(cfg.get("spider", ""))
+        if smd5 in BAD_SPIDER:
+            raise ValueError("官方 spider 已知不可用(%s): %s" % (smd5[:8], BAD_SPIDER[smd5]))
         cleaned, dropped = clean_sites(cfg, cls, block)
         cleaned = clean_parses(cleaned, pblock)
         cleaned = clean_doh(cleaned, dblock)
+        require_home(cleaned, "official")
         # 只作 merged 的数据源，不落 official.json
         status["sources"]["official_upstream"] = {
             "config_md5": hashlib.md5(raw).hexdigest(),
@@ -304,7 +322,9 @@ def main():
                 m["sites"], dup = dedup_sites(m["sites"])
                 if dup:
                     log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
-                write_json("merged.json", with_cdn_hosts(rename_sites(clean_names(drop_lives(m)))))
+                out = with_cdn_hosts(rename_sites(clean_names(drop_lives(m))))
+                require_home(out, "merged")
+                write_json("merged.json", out)
                 merged_ok = True
                 log("merged ok: %d 站点 (+%d 来自王二小, spider 相同)" % (len(m["sites"]), len(extra)))
             else:
@@ -312,7 +332,9 @@ def main():
                 m["sites"], dup = dedup_sites(m["sites"])
                 if dup:
                     log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
-                write_json("merged.json", with_cdn_hosts(rename_sites(clean_names(drop_lives(m)))))
+                out = with_cdn_hosts(rename_sites(clean_names(drop_lives(m))))
+                require_home(out, "merged")
+                write_json("merged.json", out)
                 log("merged: spider 已变化(%s vs %s)，不合并，等于 official" % (smd5[:8], wmd5[:8]))
             status["sources"]["wangerxiao"] = {
                 "spider_md5": wmd5, "classes": len(wcls), "sites_total": len(w2.get("sites", [])),
