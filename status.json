@@ -1,28 +1,12 @@
 {
- "updated_at": "2026-12-28T04:35:21Z",
+ "updated_at": "2026-12-28T04:46:06Z",
  "sources": {
   "official_upstream": {
-   "config_md5": "a453fcb06f0575be4bf5b5ae8c34d85c",
-   "spider_md5": "7aba12c4619370b3f9961a2711c01a7c",
-   "spider_published_md5": "26a5b82b9e6ffd941a8a166f6cd3f71a",
-   "spider_patched": true,
-   "classes": 2974,
-   "sites_total": 160,
-   "sites_kept": 55,
-   "dropped": 105
-  },
-  "wangerxiao": {
-   "spider_md5": "d9a7b9f8074eb7fac55ac64a5f045227",
-   "classes": 150,
-   "sites_total": 99,
-   "sites_kept": 97,
-   "dropped": 2,
-   "spider_same_as_official": false,
-   "merged_added": 0
+   "error": "ValueError('官方 spider 已知不可用(7aba12c4): FreeTip.attachMarquee 字节码非法，触发 VerifyError，JAR 全局初始化失败')"
   }
  },
  "blocklist_size": 17,
- "parse_blocklist_size": 28,
+ "parse_blocklist_size": 24,
  "live_blocklist_size": 6,
  "doh_blocklist_size": 5
 }
