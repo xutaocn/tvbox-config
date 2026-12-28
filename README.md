@@ -2,13 +2,12 @@
 
 每天 06:30（Asia/Shanghai）自动从上游拉取并净化后推送，地址固定不变，TVBox 里配一次即可。
 
-## 点播配置（only merged.json）
+## 点播配置
 
 | 文件 | 站点 | 特点 |
 |---|---|---|
-| **merged.json** | 102 | 唯一维护的点播配置。官方上游净化版 + 王二小独有站点，spider 相同（145 类） |
-
-上游的 `official.json` / `fish.json` 不再单独发布，只把官方上游作为 `merged.json` 的数据源。
+| **merged.json** | 102 | 默认维护的点播配置。官方上游净化版 + 王二小独有站点，spider 相同（145 类） |
+| official.json | 158 | 上游原版预览（2026-12-28 快照）：保留上游原始站点名/顺序，仅按 blocklist 剔除盘迷、索尼死源；`lives` 置空；spider 仍为上游有问题的包，仅供查看源列表，不建议日常使用 |
 
 ## 直播（live.json / m3u / merged.json 的 lives 全部撤下）
 

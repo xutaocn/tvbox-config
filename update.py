@@ -160,9 +160,10 @@ def clean_sites(cfg, classes, block=None):
     block = block or set()
     kept, dropped = [], []
     for s in cfg.get("sites", []):
-        key = s.get("key", "")
+        key = str(s.get("key", ""))
         api = str(s.get("api", ""))
-        if key in block:
+        # 上游会把站点 key 加上 tv_pref-001_ / tv_back-023_ 等前缀，去掉前缀后原名命中 blocklist 同样剔除
+        if key in block or any(b and key.endswith("_" + b) for b in block):
             dropped.append(key + "(blocklist)")
             continue
         if s.get("type") == 3 and api.startswith("csp_") and api[4:] not in classes:
