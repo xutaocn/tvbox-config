@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28T04:10:59Z",
+ "updated_at": "2026-12-29T11:16:33Z",
  "keys": [
   "tv_back-012_feifan",
   "tv_back-023_49zy",
@@ -17,7 +17,9 @@
   "tv_back-026_tiantang",
   "AiPan1Me",
   "FakeAi115Share",
-  "tv_pref-001_AiPan1Me"
+  "tv_pref-001_AiPan1Me",
+  "AiNewLaBi",
+  "tv_back-023_feisu"
  ],
  "manual_keys": [
   "tv_back-012_feifan",
@@ -33,7 +35,9 @@
   "tv_back-024_索尼",
   "AiPan1Me",
   "FakeAi115Share",
-  "tv_pref-001_AiPan1Me"
+  "tv_pref-001_AiPan1Me",
+  "AiNewLaBi",
+  "tv_back-023_feisu"
  ],
  "parse_keys": [
   "-zui-|https://jx.zui.cm/",

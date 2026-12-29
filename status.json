@@ -5,7 +5,7 @@
    "error": "ValueError('官方 spider 已知不可用(7aba12c4): FreeTip.attachMarquee 字节码非法，触发 VerifyError，JAR 全局初始化失败')"
   }
  },
- "blocklist_size": 17,
+ "blocklist_size": 19,
  "parse_blocklist_size": 24,
  "live_blocklist_size": 6,
  "doh_blocklist_size": 5

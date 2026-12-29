@@ -8,7 +8,7 @@
 
 | 文件 | 站点 | 特点 |
 |---|---|---|
-| **merged.json** | 102 | 唯一对外配置（稳定版）。官方上游净化版 + 王二小独有站点，spider 相同（145 类） |
+| **merged.json** | 100 | 唯一对外配置（稳定版）。官方上游净化版 + 王二小独有站点，spider 相同（145 类） |
 
 ## 直播（live.json / m3u / merged.json 的 lives 全部撤下）
 
@@ -39,7 +39,7 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 
 ## 各字段清理口径
 
-- `sites`：剔除 dex 里不存在的类（69）+ 直连死链（12），保留 102 站
+- `sites`：剔除 dex 里不存在的类（69）+ 直连死链（12），保留 100 站
 - `parses`：两轮核验（HTTP + DoH/TCP），保留 25 个
 - `lives`：置为空数组（键保留）。上游带来的直播组全部丢弃，电视版「直播」入口为空
 - `doh`：5 个全部不可达，清空，TVBox 走系统 DNS
