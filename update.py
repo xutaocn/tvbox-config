@@ -1,33 +1,47 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""每日更新 TVBox 配置：只发布 merged.json（官方上游净化版 + 王二小合并）。
+"""每日更新 TVBox 配置：只发布 merged.json，站点直接沿用官方上游。
 
-净化规则：type=3 且 api 为 csp_<类名> 的站点，若 spider 包内 classes.dex 找不到该类，剔除。
-任一上游失败则保留该文件旧版本，其余照常更新。
+只做三类清理：
+1. 按 blocklist.json 剔除确认死链/死解析/死 DoH（含人工钉死的 115-only 源）；
+2. 直播字段统一置空（保留 lives 键，值为 []）；
+3. 仅对没有站点级 jar 的 csp_ 站点校验本地修补版 spider 的类，缺类站点剔除；
+   有站点级 jar 的站点按上游原样保留，不再误判。站点名、emoji、顺序均保持上游默认。
+上游拉取失败时保留旧 merged.json。
 """
 import hashlib
 import io
 import json
-import os
-import re
 import struct
 import sys
 import time
 import urllib.request
 import zipfile
 
-UPSTREAM = {
-    # 官方上游只作为 merged.json 的数据源，不再单独发布 official.json
-    "official": "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json",
-    "wangerxiao": "https://9280.kstore.vip/newwex.json",
-}
+UPSTREAM = "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json"
 UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
 
-# 已知不可用的 spider 包（md5 -> 原因）。上游更新 spider 时若带入坏包，会让 JAR 全局初始化失败，
-# 整份配置所有站点都不可用，因此发布前直接拦截。上游修复后 md5 变化，无需改这里。
-BAD_SPIDER = {
-    "7aba12c4619370b3f9961a2711c01a7c": "FreeTip.attachMarquee 字节码非法，触发 VerifyError，JAR 全局初始化失败",
-}
+SPIDER_FILE = "spider.jpg"
+# 修补版官方 spider（修复 FreeTip 字节码，删除顶部提示条），固定到已推送的提交，
+# 避免 jsDelivr 主分支缓存拿到旧文件导致 md5 不匹配。
+PINNED_SPIDER = (
+    "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@"
+    "6e57922d9a1b6a8ae69924289ba0bc86fb9a03ad/spider.jpg"
+    ";md5;f6a966831b4c39365c4179dce506be8d"
+)
+PINNED_SPIDER_MD5 = "f6a966831b4c39365c4179dce506be8d"
+
+# 上游 65 个王二小站点自带 old Guard spider（oss4liview...8c3038...）。
+# 换成我们带 115 过滤和 Android 14 修复的同一套 Guard 包，避免 115 结果和旧加载问题回流。
+LEGACY_GUARD_JAR = (
+    "http://oss4liview.moji.com/thd_file/2026/12/24/"
+    "8c3038c1f362ca21a4420512ef464c4d.jpg"
+)
+PATCHED_GUARD_JAR = (
+    "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@"
+    "ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg"
+    ";md5;4d90dd253c0c8ac3370764cac5c40364"
+)
 
 
 def log(msg):
@@ -45,16 +59,6 @@ def fetch(url, timeout=90):
             last = e
             time.sleep(2 + attempt * 2)
     raise last
-
-
-def parse_spider(spider):
-    parts = str(spider).split(";")
-    url = parts[0].strip()
-    md5 = None
-    for i, p in enumerate(parts):
-        if p.strip().lower() == "md5" and i + 1 < len(parts):
-            md5 = parts[i + 1].strip().lower()
-    return url, md5
 
 
 def dex_classes(data):
@@ -97,62 +101,22 @@ def dex_classes(data):
     return names
 
 
-def load_spider(spider):
-    """下载 spider 包并解析类名，返回 (classes, md5, declared_md5)。失败抛异常。"""
-    url, declared = parse_spider(spider)
-    data = fetch(url, timeout=120)
+def load_pinned_spider():
+    """读取仓库内修补版 spider.jpg，校验 md5 后返回 classes.dex 中的类名集合。"""
+    with open(SPIDER_FILE, "rb") as f:
+        data = f.read()
     real = hashlib.md5(data).hexdigest()
-    if declared and real != declared:
-        raise ValueError("spider md5 不匹配 声明=%s 实际=%s" % (declared, real))
+    if real != PINNED_SPIDER_MD5:
+        raise ValueError("本地 spider.jpg md5=%s 与固定 spider 声明=%s 不一致" % (
+            real, PINNED_SPIDER_MD5))
     zf = zipfile.ZipFile(io.BytesIO(data))
-    cls = set()
-    for n in [x for x in zf.namelist() if x.endswith(".dex")]:
-        cls |= dex_classes(zf.read(n))
-    return cls, real, declared
-
-
-SPIDER_FILE = "spider.jpg"
-
-
-def local_pinned_spider():
-    """保留已验证的本地 spider 镜像地址，避免每日自动更新把它改回上游地址。
-
-    本地 spider.jpg 的 md5 与当前 merged.json 声明的 md5 一致时，同时返回该 spider
-    地址和本地 spider 的站点类集合，供后续按本地 spider 过滤站点。
-    """
-    try:
-        with open("merged.json", encoding="utf-8") as f:
-            current = json.load(f)
-        spider = str(current.get("spider", "")).strip()
-        url, declared = parse_spider(spider)
-        if not url or not declared:
-            return None, None
-        with open(SPIDER_FILE, "rb") as f:
-            data = f.read()
-        if hashlib.md5(data).hexdigest() != declared:
-            return None, None
-        zf = zipfile.ZipFile(io.BytesIO(data))
-        classes = set()
-        for n in [x for x in zf.namelist() if x.endswith(".dex")]:
+    classes = set()
+    for n in zf.namelist():
+        if n.endswith(".dex"):
             classes |= dex_classes(zf.read(n))
-        if not classes:
-            return None, None
-        return spider, classes
-    except Exception:
-        return None, None
-
-
-def apply_pinned_spider(cfg, pinned_spider, pinned_classes, block, stage):
-    """写出前恢复本地固定 spider，并剔除本地 spider 不支持的 csp_ 站点。"""
-    if not pinned_spider:
-        return cfg
-    cfg = dict(cfg)
-    cfg["spider"] = pinned_spider
-    if pinned_classes:
-        cfg, dropped = clean_sites(cfg, pinned_classes, block)
-        if dropped:
-            log("pinned-spider %s: 剔除 %d 个不兼容站点 %r" % (stage, len(dropped), dropped[:5]))
-    return cfg
+    if not classes:
+        raise ValueError("本地 spider.jpg 未解析到任何类")
+    return classes
 
 
 def load_blocklist():
@@ -166,130 +130,74 @@ def load_blocklist():
 
 
 def drop_lives(cfg):
-    """直播源已全量撤下：merged.json 的 lives 置为空数组（键保留、值为空），上游带的直播源一律丢弃。
-
-    保留键而不是删掉，是为了让客户端仍进入「配置里有 lives 字段」的分支，
-    顺手把本地缓存的直播组一起清掉；删键会让客户端直接跳过这段，旧缓存留在机器上。
-    """
+    """直播源全量撤下：保留 lives 键并置空数组，让客户端清掉本地缓存的直播组。"""
     cfg = dict(cfg)
     cfg["lives"] = []
     return cfg
 
 
 def clean_doh(cfg, dblock):
-    if not dblock:
+    if not dblock or not cfg.get("doh"):
         return cfg
     cfg = dict(cfg)
-    cfg["doh"] = [x for x in cfg.get("doh", []) if str(x.get("name", "")) not in dblock]
+    cfg["doh"] = [x for x in cfg.get("doh", [])
+                  if str(x.get("name", "")) not in dblock]
     return cfg
 
 
 def clean_parses(cfg, pblock):
     if not pblock:
-        return cfg
+        return cfg, []
     cfg = dict(cfg)
-    kept = []
+    kept, dropped = [], []
     for p in cfg.get("parses", []):
         name = str(p.get("name", ""))
         url = str(p.get("url", ""))
         base = url.split("?")[0]
         if (name + "|" + url) in pblock or (name + "|" + base) in pblock:
+            dropped.append(name + "|" + base)
             continue
         kept.append(p)
     cfg["parses"] = kept
-    return cfg
+    return cfg, dropped
 
 
-def clean_sites(cfg, classes, block=None):
-    block = block or set()
-    kept, dropped = [], []
+def clean_sites(cfg, classes, block):
+    """按 blocklist 和缺失类清理站点；尊重站点级 jar，不误删带独立 jar 的站点。"""
+    kept, dropped_block, dropped_class = [], [], []
     for s in cfg.get("sites", []):
         key = str(s.get("key", ""))
         api = str(s.get("api", ""))
-        # 上游会把站点 key 加上 tv_pref-001_ / tv_back-023_ 等前缀，去掉前缀后原名命中 blocklist 同样剔除
         if key in block or any(b and key.endswith("_" + b) for b in block):
-            dropped.append(key + "(blocklist)")
+            dropped_block.append(key)
             continue
-        if s.get("type") == 3 and api.startswith("csp_") and api[4:] not in classes:
-            dropped.append(key)
+        s = dict(s)
+        jar = str(s.get("jar", "")).strip()
+        if jar and jar.split(";")[0].strip() == LEGACY_GUARD_JAR:
+            s["jar"] = PATCHED_GUARD_JAR
+            jar = PATCHED_GUARD_JAR
+        # 只有没有站点级 jar 的 csp_ 站点才依赖全局 spider；缺类才真是死源。
+        if not jar and s.get("type") == 3 and api.startswith("csp_") \
+                and api[4:] not in classes:
+            dropped_class.append(key)
             continue
         kept.append(s)
     out = dict(cfg)
     out["sites"] = kept
-    return out, dropped
+    return out, dropped_block, dropped_class
 
 
-def require_home(cfg, stage):
-    """配置必须保留可用的首页站点，否则客户端首页会加载失败。"""
+def require_home(cfg, classes, stage):
     sites = cfg.get("sites") or []
     if not sites:
         raise ValueError("%s 站点为空" % stage)
-    if not any(str(s.get("key", "")) == "Douban" and s.get("indexs") for s in sites):
-        raise ValueError("%s 缺少首页站点 Douban(indexs=1)，保留旧 merged.json" % stage)
-
-
-def ext_sig(s):
-    """站点的后端标识：ext 归一化字符串。无 ext 可比较时返回 None，不参与判重。"""
-    e = s.get("ext")
-    if isinstance(e, str):
-        e = e.strip()
-        return e or None
-    if isinstance(e, dict):
-        vals = sorted(str(v).strip() for v in e.values() if isinstance(v, str))
-        return "|".join(vals) or None
-    return None
-
-
-def dedup_sites(sites):
-    """ext 完全相同的站点视为换皮重复，只保留先出现的一个。"""
-    kept, dropped, seen = [], [], {}
-    for s in sites:
-        sig = ext_sig(s)
-        if sig:
-            if sig in seen:
-                dropped.append("%s(dup:%s)" % (s.get("key", ""), seen[sig]))
-                continue
-            seen[sig] = s.get("key", "")
-        kept.append(s)
-    return kept, dropped
-
-
-# 上游配置的站点名普遍带 emoji 装饰（💓虎斑┃4K💓、💥咕噜┃秒播💥），手机版列表里
-# 一排排彩色图标很杂乱；写盘前统一剥掉装饰符号和零宽连接符，只留纯文字名称，
-# 站名中间的竖杠 ┃（如 花卷┃4K）保留，只去掉首尾多余的分隔符。
-NAME_EMOJI = re.compile("[\U0001F000-\U0001FAFF\u200d\ufe0f]")
-
-
-def clean_names(cfg):
-    for group in ("sites", "parses", "lives"):
-        for item in cfg.get(group) or []:
-            if not isinstance(item, dict) or not item.get("name"):
-                continue
-            name = NAME_EMOJI.sub("", str(item["name"]))
-            name = name.replace("\u3000", " ")
-            name = re.sub(r"\s+", " ", name)
-            name = re.sub(r"\s*┃\s*", "┃", name)
-            name = name.strip().strip("【】|｜┃ ")
-            if name:
-                item["name"] = name
-    return cfg
-
-
-# 首页站点（indexs:1）在上游里叫「免费分享」，是引流话术，且上游哪天改名也不可控；
-# 按 key 固定成中性名，写盘前覆盖，上游改名同样生效。
-SITE_RENAME = {
-    "Douban": "豆瓣┃推荐",
-}
-
-
-def rename_sites(cfg):
-    for s in cfg.get("sites") or []:
-        if not isinstance(s, dict):
-            continue
-        new = SITE_RENAME.get(str(s.get("key", "")))
-        if new and s.get("name") != new:
-            s["name"] = new
-    return cfg
+    first = sites[0]
+    api = str(first.get("api", ""))
+    jar = str(first.get("jar", "")).strip()
+    if first.get("type") == 3 and api.startswith("csp_") and not jar \
+            and api[4:] not in classes:
+        raise ValueError("%s 首页站点 %s 缺少 spider 类 %s，保留旧 merged.json" % (
+            stage, first.get("key"), api))
 
 
 def write_json(path, obj):
@@ -297,104 +205,45 @@ def write_json(path, obj):
         json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
-# 小米电视的 IPv6 只有地址没有出口：raw.githubusercontent.com 被系统 DNS 解析到
-# 2606:50c0:8003::154 后连接必然 10 秒超时，merged.json / cctv.m3u 都拉不下来。
-# 用 TVBox 配置自带的 hosts 机制把该域名钉死到 IPv4，CustomDns.lookup 会直接返回这个 IP。
-CDN_HOSTS = [
-    "raw.githubusercontent.com=185.199.108.133",
-]
-
-
-def with_cdn_hosts(cfg):
-    """合并上游 hosts 与固定 IPv4 映射，去掉重复的 raw.githubusercontent.com 条目"""
-    hosts = [str(h) for h in cfg.get("hosts") or []
-             if "raw.githubusercontent.com=" not in str(h)]
-    out = dict(cfg)
-    out["hosts"] = hosts + list(CDN_HOSTS)
-    return out
-
-
 def main():
-    status = {"updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sources": {}}
+    status = {"updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "sources": {}}
     block, pblock, lblock, dblock = load_blocklist()
     status["blocklist_size"] = len(block)
     status["parse_blocklist_size"] = len(pblock)
     status["live_blocklist_size"] = len(lblock)
     status["doh_blocklist_size"] = len(dblock)
-
-    # ---------- official ----------
+    status["pinned_spider"] = PINNED_SPIDER
     try:
-        raw = fetch(UPSTREAM["official"])
+        classes = load_pinned_spider()
+        raw = fetch(UPSTREAM)
         cfg = json.loads(raw.decode("utf-8"))
-        cls, smd5, _ = load_spider(cfg.get("spider", ""))
-        if smd5 in BAD_SPIDER:
-            raise ValueError("官方 spider 已知不可用(%s): %s" % (smd5[:8], BAD_SPIDER[smd5]))
-        cleaned, dropped = clean_sites(cfg, cls, block)
-        cleaned = clean_parses(cleaned, pblock)
+        upstream_spider = str(cfg.get("spider", ""))
+        cleaned, dropped_block, dropped_class = clean_sites(cfg, classes, block)
+        cleaned, dropped_parses = clean_parses(cleaned, pblock)
         cleaned = clean_doh(cleaned, dblock)
-        require_home(cleaned, "official")
-        # 只作 merged 的数据源，不落 official.json
+        out = drop_lives(cleaned)
+        out["spider"] = PINNED_SPIDER
+        require_home(out, classes, "merged")
+        write_json("merged.json", out)
         status["sources"]["official_upstream"] = {
             "config_md5": hashlib.md5(raw).hexdigest(),
-            "spider_md5": smd5,
-            "classes": len(cls),
+            "upstream_spider": upstream_spider,
+            "spider_md5": PINNED_SPIDER_MD5,
+            "classes": len(classes),
             "sites_total": len(cfg.get("sites", [])),
-            "sites_kept": len(cleaned["sites"]),
-            "dropped": len(dropped),
+            "sites_kept": len(out["sites"]),
+            "dropped_blocklist": dropped_block,
+            "dropped_missing_class": dropped_class,
+            "dropped_parses": dropped_parses,
+            "parses_kept": len(out.get("parses", [])),
         }
-        log("upstream ok: %d/%d 保留, 剔除 %d, 类 %d" % (
-            len(cleaned["sites"]), len(cfg.get("sites", [])), len(dropped), len(cls)))
+        log("merged ok: %d/%d 站，blocklist 剔除 %d，缺类剔除 %d，解析剔除 %d，保留 %d" % (
+            len(out["sites"]), len(cfg.get("sites", [])), len(dropped_block),
+            len(dropped_class), len(dropped_parses), len(out.get("parses", []))))
     except Exception as e:
         log("upstream FAIL: %r（merged.json 保留旧文件）" % (e,))
         status["sources"]["official_upstream"] = {"error": repr(e)}
-        cfg, cls, smd5 = None, None, None
-
-    # ---------- merged ----------
-    merged_ok = False
-    pinned_spider, pinned_classes = local_pinned_spider()
-    if pinned_spider:
-        log("pinned spider: %s" % pinned_spider)
-    status["pinned_spider"] = pinned_spider or ""
-    if cfg is not None:
-        try:
-            w2 = json.loads(fetch(UPSTREAM["wangerxiao"]).decode("utf-8"))
-            wcls, wmd5, _ = load_spider(w2.get("spider", ""))
-            w2_clean, w2_drop = clean_sites(w2, wcls, block)
-            w2_clean = clean_parses(w2_clean, pblock)
-            w2_clean = clean_doh(w2_clean, dblock)
-            spider_same = str(cfg.get("spider", "")) == str(w2.get("spider", ""))
-            o_keys = set(s["key"] for s in cleaned["sites"])
-            extra = [s for s in w2_clean["sites"] if s["key"] not in o_keys]
-            if spider_same:
-                m = dict(cleaned)
-                m["sites"] = list(cleaned["sites"]) + extra
-                m["sites"], dup = dedup_sites(m["sites"])
-                if dup:
-                    log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
-                out = with_cdn_hosts(rename_sites(clean_names(drop_lives(m))))
-                out = apply_pinned_spider(out, pinned_spider, pinned_classes, block, "merged")
-                require_home(out, "merged")
-                write_json("merged.json", out)
-                merged_ok = True
-                log("merged ok: %d 站点 (+%d 来自王二小, spider 相同)" % (len(out["sites"]), len(extra)))
-            else:
-                m = dict(cleaned)
-                m["sites"], dup = dedup_sites(m["sites"])
-                if dup:
-                    log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
-                out = with_cdn_hosts(rename_sites(clean_names(drop_lives(m))))
-                out = apply_pinned_spider(out, pinned_spider, pinned_classes, block, "merged")
-                require_home(out, "merged")
-                write_json("merged.json", out)
-                log("merged: spider 已变化(%s vs %s)，不合并，等于 official" % (smd5[:8], wmd5[:8]))
-            status["sources"]["wangerxiao"] = {
-                "spider_md5": wmd5, "classes": len(wcls), "sites_total": len(w2.get("sites", [])),
-                "sites_kept": len(w2_clean["sites"]), "dropped": len(w2_drop),
-                "spider_same_as_official": spider_same, "merged_added": len(extra) if spider_same else 0,
-            }
-        except Exception as e:
-            log("merged FAIL: %r（保留旧文件）" % (e,))
-            status["sources"]["wangerxiao"] = {"error": repr(e)}
 
     write_json("status.json", status)
     log("done")
