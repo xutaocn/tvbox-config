@@ -31,7 +31,7 @@ UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
 MARQUEE_BAD = bytes.fromhex("6e30a2002003")
 MARQUEE_FIXED = bytes.fromhex("6e40a2002043")
 FREE_TIP_DESC = b"Lcom/github/catvod/spider/FreeTip;"
-LOCAL_SPIDER_URL = "https://cdn.jsdelivr.net/gh/xutaocn/tvbox-config@main/spider.jpg"
+LOCAL_SPIDER_URL = "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/spider.jpg"
 SPIDER_FILE = "spider.jpg"
 
 
@@ -230,20 +230,11 @@ def write_json(path, obj):
         json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
-# 小米电视的 IPv6 只有地址没有出口：raw.githubusercontent.com 被系统 DNS 解析到
-# 2606:50c0:8003::154 后连接必然 10 秒超时，merged.json / cctv.m3u 都拉不下来。
-# 用 TVBox 配置自带的 hosts 机制把该域名钉死到 IPv4，CustomDns.lookup 会直接返回这个 IP。
-CDN_HOSTS = [
-    "raw.githubusercontent.com=185.199.108.133",
-]
-
-
 def with_cdn_hosts(cfg):
-    """合并上游 hosts 与固定 IPv4 映射，去掉重复的 raw.githubusercontent.com 条目"""
-    hosts = [str(h) for h in cfg.get("hosts") or []
-             if "raw.githubusercontent.com=" not in str(h)]
+    """不追加 raw.githubusercontent.com 的 hosts 映射：手机开 DoH 时 OkDns 会把
+    映射后的 IP 交给 DoH 解析，导致 spider 下载报 UnknownHostException；上游 hosts 原样保留。"""
     out = dict(cfg)
-    out["hosts"] = hosts + list(CDN_HOSTS)
+    out["hosts"] = [str(h) for h in cfg.get("hosts") or []]
     return out
 
 
