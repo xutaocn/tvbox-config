@@ -30,6 +30,7 @@ UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
 # 修补后的包发布到本仓库 spider.jpg（jsDelivr 不承载 .jar），merged.json 指向它并带 md5。
 MARQUEE_BAD = bytes.fromhex("6e30a2002003")
 MARQUEE_FIXED = bytes.fromhex("6e40a2002043")
+FREE_TIP_CALL = bytes.fromhex("7110c7140a00")  # Init.init 里 invoke-static {v10}, FreeTip.show(Context)
 FREE_TIP_DESC = b"Lcom/github/catvod/spider/FreeTip;"
 LOCAL_SPIDER_URL = "https://raw.githubusercontent.com/xutaocn/tvbox-config/main/spider.jpg"
 SPIDER_FILE = "spider.jpg"
@@ -152,6 +153,10 @@ def patch_spider(data):
                 i = dex.find(MARQUEE_BAD)
                 dex[i:i + 6] = MARQUEE_FIXED
                 fix_marquee_flow(dex, i)
+                # 去掉 Init.init 对 FreeTip.show 的调用，不再挂顶部滚动提示条。
+                if dex.count(FREE_TIP_CALL) == 1:
+                    j = dex.find(FREE_TIP_CALL)
+                    dex[j:j + 6] = b"\x00" * 6
                 dex[12:32] = hashlib.sha1(bytes(dex[32:])).digest()
                 struct.pack_into("<I", dex, 8, zlib.adler32(bytes(dex[12:])) & 0xFFFFFFFF)
                 raw = bytes(dex)

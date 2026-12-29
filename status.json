@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-29T00:55:10Z",
+ "updated_at": "2026-12-29T01:20:11Z",
  "sources": {
   "official_upstream": {
    "config_md5": "a453fcb06f0575be4bf5b5ae8c34d85c",
    "spider_md5": "7aba12c4619370b3f9961a2711c01a7c",
-   "spider_published_md5": "ea6194ec391a39be64635b8e9072fcec",
+   "spider_published_md5": "f6a966831b4c39365c4179dce506be8d",
    "spider_patched": true,
    "classes": 2974,
    "sites_total": 160,
