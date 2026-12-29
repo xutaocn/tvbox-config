@@ -111,6 +111,50 @@ def load_spider(spider):
     return cls, real, declared
 
 
+SPIDER_FILE = "spider.jpg"
+
+
+def local_pinned_spider():
+    """保留已验证的本地 spider 镜像地址，避免每日自动更新把它改回上游地址。
+
+    本地 spider.jpg 的 md5 与当前 merged.json 声明的 md5 一致时，同时返回该 spider
+    地址和本地 spider 的站点类集合，供后续按本地 spider 过滤站点。
+    """
+    try:
+        with open("merged.json", encoding="utf-8") as f:
+            current = json.load(f)
+        spider = str(current.get("spider", "")).strip()
+        url, declared = parse_spider(spider)
+        if not url or not declared:
+            return None, None
+        with open(SPIDER_FILE, "rb") as f:
+            data = f.read()
+        if hashlib.md5(data).hexdigest() != declared:
+            return None, None
+        zf = zipfile.ZipFile(io.BytesIO(data))
+        classes = set()
+        for n in [x for x in zf.namelist() if x.endswith(".dex")]:
+            classes |= dex_classes(zf.read(n))
+        if not classes:
+            return None, None
+        return spider, classes
+    except Exception:
+        return None, None
+
+
+def apply_pinned_spider(cfg, pinned_spider, pinned_classes, block, stage):
+    """写出前恢复本地固定 spider，并剔除本地 spider 不支持的 csp_ 站点。"""
+    if not pinned_spider:
+        return cfg
+    cfg = dict(cfg)
+    cfg["spider"] = pinned_spider
+    if pinned_classes:
+        cfg, dropped = clean_sites(cfg, pinned_classes, block)
+        if dropped:
+            log("pinned-spider %s: 剔除 %d 个不兼容站点 %r" % (stage, len(dropped), dropped[:5]))
+    return cfg
+
+
 def load_blocklist():
     try:
         with open("blocklist.json", encoding="utf-8") as f:
@@ -307,6 +351,10 @@ def main():
 
     # ---------- merged ----------
     merged_ok = False
+    pinned_spider, pinned_classes = local_pinned_spider()
+    if pinned_spider:
+        log("pinned spider: %s" % pinned_spider)
+    status["pinned_spider"] = pinned_spider or ""
     if cfg is not None:
         try:
             w2 = json.loads(fetch(UPSTREAM["wangerxiao"]).decode("utf-8"))
@@ -324,16 +372,18 @@ def main():
                 if dup:
                     log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
                 out = with_cdn_hosts(rename_sites(clean_names(drop_lives(m))))
+                out = apply_pinned_spider(out, pinned_spider, pinned_classes, block, "merged")
                 require_home(out, "merged")
                 write_json("merged.json", out)
                 merged_ok = True
-                log("merged ok: %d 站点 (+%d 来自王二小, spider 相同)" % (len(m["sites"]), len(extra)))
+                log("merged ok: %d 站点 (+%d 来自王二小, spider 相同)" % (len(out["sites"]), len(extra)))
             else:
                 m = dict(cleaned)
                 m["sites"], dup = dedup_sites(m["sites"])
                 if dup:
                     log("dedup: 去掉 %d 个换皮重复站点 %r" % (len(dup), dup))
                 out = with_cdn_hosts(rename_sites(clean_names(drop_lives(m))))
+                out = apply_pinned_spider(out, pinned_spider, pinned_classes, block, "merged")
                 require_home(out, "merged")
                 write_json("merged.json", out)
                 log("merged: spider 已变化(%s vs %s)，不合并，等于 official" % (smd5[:8], wmd5[:8]))
