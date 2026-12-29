@@ -47,7 +47,7 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 
 ## 维护机制
 
-- **每天 06:30（北京时间）**：GitHub Actions 跑 `update.py`，拉上游 → 解析 dex 类名 → 剔除缺类站点 → 按 `blocklist.json` 剔除死源 → 修正 spider 里 `FreeTip.attachMarquee` 的非法寄存器列表并写为 `spider.jpg`（配置走 GitHub raw + md5 校验）→ 推送。当前王二小 spider 与官方不同，不与官方站点合并
+- **每天 06:30（北京时间）**：GitHub Actions 跑 `update.py`，拉上游 → 解析 dex 类名 → 剔除缺类站点 → 按 `blocklist.json` 剔除死源 → 修正 spider 里 `FreeTip.attachMarquee` 的非法寄存器列表及 catch 块 fallthrough 并写为 `spider.jpg`（配置走 GitHub raw + md5 校验）→ 推送。当前王二小 spider 与官方不同，不与官方站点合并
 - **每月 1 号 05:30**：豆包定时任务在国内网络跑 `probe.py`，探测直连/解析/DoH 的死活，更新 `blocklist.json` 后推送
 - `probe.py` 只删"确认死"（NXDOMAIN / 端口不通 / 假 IP / 404·410 / 5xx 连续 3 次 / DoH 不可达），超时等不确定的不动
 - type=1 采集站按 app 的真实请求探测：自动补 `ac=list` 并校验返回确实是接口数据（含 `class`/`list`/`code`/`pageindex`）。不带参数时 base 可能 200 而带参数 503，只看 base 会把死源探成活的

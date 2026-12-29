@@ -116,6 +116,26 @@ def load_spider(spider):
     return cls, real, declared, data
 
 
+def fix_marquee_flow(dex, invoke_off):
+    """修 attachMarquee 末尾正常执行会掉进 catch 的 move-exception 的校验错误。
+
+    原方法 0xB3 处有一个 nop 占位。把 0xB4 起的方法尾部整体前移 1 个 code unit，
+    在 postDelayed 后补一条 return-void，catch 块仍留在 0xE0（move-exception 开头）。
+    同时把 0xAE 的 goto 目标从 0xB4 改成 0xB3。只改代码区，方法总长度不变。
+    """
+    start = invoke_off - 0x1BA  # attachMarquee 起始：0xDD 是 postDelayed 指令
+    chunk = bytes(dex[start:start + 0x1C8])
+    if (chunk[0x166:0x168] != b"\x00\x00" or chunk[0x15C:0x15E] != b"\x28\x06"
+            or chunk[0x1C0:0x1C2] != b"\x0d\x0e"):
+        raise ValueError("attachMarquee 代码形态变化，无法应用控制流修补")
+    new = bytearray(chunk)
+    new[0x15C:0x15E] = b"\x28\x05"                  # goto 0xB4 -> 0xB3
+    new[0x166:0x1BE] = chunk[0x168:0x1C0]             # 尾部前移 1 unit
+    new[0x1BE:0x1C0] = b"\x0e\x00"                  # return-void
+    new[0x1C0:0x1C8] = chunk[0x1C0:0x1C8]             # catch 块位置不变
+    dex[start:start + 0x1C8] = new
+
+
 def patch_spider(data):
     """修正 FreeTip.attachMarquee 的非法寄存器列表；无需修补返回 None。"""
     zf = zipfile.ZipFile(io.BytesIO(data))
@@ -131,6 +151,7 @@ def patch_spider(data):
                 dex = bytearray(raw)
                 i = dex.find(MARQUEE_BAD)
                 dex[i:i + 6] = MARQUEE_FIXED
+                fix_marquee_flow(dex, i)
                 dex[12:32] = hashlib.sha1(bytes(dex[32:])).digest()
                 struct.pack_into("<I", dex, 8, zlib.adler32(bytes(dex[12:])) & 0xFFFFFFFF)
                 raw = bytes(dex)
