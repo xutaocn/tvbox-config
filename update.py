@@ -2,16 +2,18 @@
 # -*- coding: utf-8 -*-
 """每日更新 TVBox 配置：只发布 merged.json，站点直接沿用官方上游。
 
-只做三类清理：
+只做四类清理：
 1. 按 blocklist.json 剔除确认死链/死解析/死 DoH（含人工钉死的 115-only 源）；
 2. 直播字段统一置空（保留 lives 键，值为 []）；
 3. 仅对没有站点级 jar 的 csp_ 站点校验本地修补版 spider 的类，缺类站点剔除；
-   有站点级 jar 的站点按上游原样保留，不再误判。站点名、emoji、顺序均保持上游默认。
+   有站点级 jar 的站点按上游原样保留，不再误判；
+4. 站点名去掉 emoji/图标，首页（豆瓣）显示名改为「豆瓣」，其余名称与顺序保持上游默认。
 上游拉取失败时保留旧 merged.json。
 """
 import hashlib
 import io
 import json
+import re
 import struct
 import sys
 import time
@@ -20,6 +22,10 @@ import zipfile
 
 UPSTREAM = "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json"
 UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
+
+HOME_KEY = "豆瓣"
+HOME_NAME = "豆瓣"
+ICON_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u200D\uFE0F\uFE0E\u20E3]")
 
 SPIDER_FILE = "spider.jpg"
 # 修补版官方 spider（修复 FreeTip 字节码，删除顶部提示条），固定到已推送的提交，
@@ -162,6 +168,13 @@ def clean_parses(cfg, pblock):
     return cfg, dropped
 
 
+def clean_site_name(name):
+    """去掉站点名里的 emoji/图标和首尾装饰分隔符，保留中文、英文和中间分隔。"""
+    text = ICON_RE.sub("", str(name))
+    text = re.sub(r"\s+", " ", text).strip(" \t\u3000┃｜•·")
+    return text or str(name).strip()
+
+
 def clean_sites(cfg, classes, block):
     """按 blocklist 和缺失类清理站点；尊重站点级 jar，不误删带独立 jar 的站点。"""
     kept, dropped_block, dropped_class = [], [], []
@@ -172,6 +185,7 @@ def clean_sites(cfg, classes, block):
             dropped_block.append(key)
             continue
         s = dict(s)
+        s["name"] = HOME_NAME if key == HOME_KEY else clean_site_name(s.get("name", ""))
         jar = str(s.get("jar", "")).strip()
         if jar and jar.split(";")[0].strip() == LEGACY_GUARD_JAR:
             s["jar"] = PATCHED_GUARD_JAR

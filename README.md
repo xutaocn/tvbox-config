@@ -8,7 +8,7 @@
 
 | 文件 | 站点 | 特点 |
 |---|---|---|
-| **merged.json** | 117 | 唯一对外配置。直接沿用官方上游站点列表（名称、emoji、顺序不变），只剔除确认死链、直播源和人工钉死的 115-only 源（盘迷、115分享） |
+| **merged.json** | 117 | 唯一对外配置。直接沿用官方上游站点列表（去掉站点名 emoji/图标，首页改名「豆瓣」，其余顺序不变），只剔除确认死链、直播源和人工钉死的 115-only 源（盘迷、115分享） |
 
 ## 直播（live.json / m3u / merged.json 的 lives 全部撤下）
 
@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 
 ## 净化规则
 
-- 站点直接使用官方上游 `TVboxorg/TVbox` 的 `official.json`，站点名、emoji、顺序保持上游默认，不再改名、不再合并王二小独立配置、不再去重
+- 站点直接使用官方上游 `TVboxorg/TVbox` 的 `official.json`，去掉站点名里的 emoji/图标和首尾装饰分隔符，首页（`豆瓣`）显示名改为「豆瓣」；其余站点名与顺序保持上游默认，不再合并王二小独立配置、不再去重
 - `blocklist.json` 的 `keys`（确认死链 + 人工钉死，含盘迷/115分享）直接剔除；`parse_keys` 剔除确认死的解析；`doh_names` 剔除死 DoH
 - 上游 `parses` 原样保留，只按 `parse_keys` 剔除死解析
 - `lives` 一律置空（保留键，值为空数组）
