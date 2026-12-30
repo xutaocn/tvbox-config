@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T07:07:49Z",
+ "updated_at": "2026-12-30T07:21:54Z",
  "keys": [
   "AiNewLaBi",
   "AiPan1Me",
@@ -35,7 +35,9 @@
   "初见影视.py",
   "各种豆采集.py",
   "咕噜1080p.py",
-  "迅雷吧"
+  "迅雷吧",
+  "New6v",
+  "美剧迷"
  ],
  "manual_keys": [
   "AiNewLaBi",
@@ -69,7 +71,9 @@
   "初见影视.py",
   "各种豆采集.py",
   "咕噜1080p.py",
-  "迅雷吧"
+  "迅雷吧",
+  "New6v",
+  "美剧迷"
  ],
  "parse_keys": [
   "-zui-|https://jx.zui.cm/",

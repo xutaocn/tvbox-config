@@ -8,7 +8,7 @@
 
 | 文件 | 站点 | 特点 |
 |---|---|---|
-| **merged.json** | 111 | 唯一对外配置。直接沿用官方上游站点列表（去掉站点名 emoji/图标，首页改名「豆瓣」，其余顺序不变），剔除确认死链、直播源、人工钉死的 115-only 源（盘迷、115分享）以及全部 Python 站点和迅雷源 |
+| **merged.json** | 109 | 唯一对外配置。直接沿用官方上游站点列表（去掉站点名 emoji/图标，首页改名「豆瓣」，其余顺序不变），剔除确认死链、直播源、人工钉死的 115-only 源（盘迷、115分享）以及全部 Python 站点和迅雷源 |
 
 ## 直播（live.json / m3u / merged.json 的 lives 全部撤下）
 
@@ -38,7 +38,7 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 
 | 文件 | 站点 | 解析 | 直播 | DoH |
 |---|---|---|---|---|
-| **merged.json** | 111 | 28 | 0 | 0 |
+| **merged.json** | 109 | 28 | 0 | 0 |
 
 ## 维护机制
 
