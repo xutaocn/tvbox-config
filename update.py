@@ -32,10 +32,10 @@ SPIDER_FILE = "spider.jpg"
 # 避免 jsDelivr 主分支缓存拿到旧文件导致 md5 不匹配。
 PINNED_SPIDER = (
     "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@"
-    "254e8332c5e14809eaf05f9cf046035a26cadca7/spider.jpg"
-    ";md5;d5527b5cf141ac5ec90cc1e4371bf29a"
+    "f6c3123d4f91dcbb165472e60da751ff94710e95/spider.jpg"
+    ";md5;dbf6684b7a9086b866928127357a249e"
 )
-PINNED_SPIDER_MD5 = "d5527b5cf141ac5ec90cc1e4371bf29a"
+PINNED_SPIDER_MD5 = "dbf6684b7a9086b866928127357a249e"
 
 # 上游 65 个王二小站点自带 old Guard spider（oss4liview...8c3038...）。
 # 换成我们带 115 过滤和 Android 14 修复的同一套 Guard 包，避免 115 结果和旧加载问题回流。
