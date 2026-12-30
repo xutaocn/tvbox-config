@@ -32,7 +32,7 @@ https://raw.githubusercontent.com/xutaocn/tvbox-config/main/merged.json
 - `lives` 一律置空（保留键，值为空数组）
 - 站点自带 `jar` 的 csp 站点按上游原样保留，不再拿全局 spider 去误判缺类；只有没有站点级 `jar` 的 csp 站点才校验本地修补版 `spider.jpg` 的类，缺类的确为死源才剔除
 - 上游 65 个王二小 Guard 站点自带的旧 jar 地址统一替换为本地带 115 过滤的修补版 Guard 包（固定提交地址），避免 115 结果回流
-- 全局 spider 固定为仓库内修补版官方 `spider.jpg`（修复 `FreeTip` 字节码并去掉顶部提示条），通过 `testingcf.jsdelivr.net` 固定提交地址分发，避免上游坏包导致 JAR 初始化失败
+- 全局 spider 固定为仓库内修补版官方 `spider.jpg`（修复 `FreeTip` 字节码、去掉顶部提示条；云盘 Cookie 同步写入 App 私有目录并在外部文件读不到时回退读取，修复 Android 11+ 扫码成功仍显示未登录），通过 `testingcf.jsdelivr.net` 固定提交地址分发，避免上游坏包导致 JAR 初始化失败
 
 ## 当前结果
 

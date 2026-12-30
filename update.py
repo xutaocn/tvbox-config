@@ -28,14 +28,14 @@ HOME_NAME = "豆瓣"
 ICON_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u200D\uFE0F\uFE0E\u20E3]")
 
 SPIDER_FILE = "spider.jpg"
-# 修补版官方 spider（修复 FreeTip 字节码，删除顶部提示条），固定到已推送的提交，
+# 修补版官方 spider（修复 FreeTip 字节码，删除顶部提示条，云盘 Cookie 双写应用私有目录兜底），固定到已推送的提交，
 # 避免 jsDelivr 主分支缓存拿到旧文件导致 md5 不匹配。
 PINNED_SPIDER = (
     "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@"
     "6e57922d9a1b6a8ae69924289ba0bc86fb9a03ad/spider.jpg"
     ";md5;f6a966831b4c39365c4179dce506be8d"
 )
-PINNED_SPIDER_MD5 = "f6a966831b4c39365c4179dce506be8d"
+PINNED_SPIDER_MD5 = "d5527b5cf141ac5ec90cc1e4371bf29a"
 
 # 上游 65 个王二小站点自带 old Guard spider（oss4liview...8c3038...）。
 # 换成我们带 115 过滤和 Android 14 修复的同一套 Guard 包，避免 115 结果和旧加载问题回流。
