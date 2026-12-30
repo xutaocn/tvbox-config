@@ -67,13 +67,6 @@
    "timeout": 60
   },
   {
-   "key": "4k-av",
-   "name": "4k-av",
-   "type": 3,
-   "api": "http://150.158.52.248/tgyglib/21da377c5e328d67e943a2acc1947ff3.py",
-   "jar": "http://oss4liview.moji.com/thd_file/2026/09/11/21bf5077bc286e074ee40ba1d527e814.jpg;md5;bd387114ab7a7078f8ae8f120c733907"
-  },
-  {
    "key": "123",
    "name": "123 • 4K",
    "type": 3,
@@ -214,16 +207,6 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
-  },
-  {
-   "key": "迅雷吧",
-   "name": "迅雷吧 • 磁力",
-   "type": 3,
-   "api": "csp_Xunlei8",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "ext": "https://xunlei8.me"
   },
   {
    "key": "drpy_js_310直播",
@@ -383,30 +366,6 @@
    "style": {
     "type": "list"
    }
-  },
-  {
-   "key": "咕噜1080p.py",
-   "name": "咕噜1080",
-   "type": 3,
-   "api": "http://150.158.52.248/tgyglib/咕噜1080p.py"
-  },
-  {
-   "key": "九合一版",
-   "name": "九合一版.py",
-   "type": 3,
-   "api": "http://150.158.52.248/tgyglib/九合一版.py"
-  },
-  {
-   "key": "各种豆采集.py",
-   "name": "各种豆采集",
-   "type": 3,
-   "api": "http://150.158.52.248/tgyglib/各种豆采集.py"
-  },
-  {
-   "key": "初见影视.py",
-   "name": "初见影视.py",
-   "type": 3,
-   "api": "http://150.158.52.248/tgyglib/初见影视.py"
   },
   {
    "key": "配置中心",

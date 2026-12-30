@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T12:45:32Z",
+ "updated_at": "2026-12-30T07:07:49Z",
  "keys": [
   "AiNewLaBi",
   "AiPan1Me",
@@ -29,7 +29,13 @@
   "tv_pref-006_upyunsou",
   "tv_pref-006_yisou",
   "tv_pref-006_找资源",
-  "雪狐"
+  "雪狐",
+  "4k-av",
+  "九合一版",
+  "初见影视.py",
+  "各种豆采集.py",
+  "咕噜1080p.py",
+  "迅雷吧"
  ],
  "manual_keys": [
   "AiNewLaBi",
@@ -57,7 +63,13 @@
   "tv_pref-006_upyunsou",
   "tv_pref-006_yisou",
   "tv_pref-006_找资源",
-  "雪狐"
+  "雪狐",
+  "4k-av",
+  "九合一版",
+  "初见影视.py",
+  "各种豆采集.py",
+  "咕噜1080p.py",
+  "迅雷吧"
  ],
  "parse_keys": [
   "-zui-|https://jx.zui.cm/",
