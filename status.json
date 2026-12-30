@@ -4,7 +4,7 @@
   "official_upstream": {
    "config_md5": "a453fcb06f0575be4bf5b5ae8c34d85c",
    "upstream_spider": "http://150.158.52.248/tgyg/spider.jar",
-   "spider_md5": "f6a966831b4c39365c4179dce506be8d",
+   "spider_md5": "d5527b5cf141ac5ec90cc1e4371bf29a",
    "classes": 2974,
    "sites_total": 160,
    "sites_kept": 109,
@@ -82,5 +82,5 @@
  "parse_blocklist_size": 18,
  "live_blocklist_size": 6,
  "doh_blocklist_size": 0,
- "pinned_spider": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@6e57922d9a1b6a8ae69924289ba0bc86fb9a03ad/spider.jpg;md5;f6a966831b4c39365c4179dce506be8d"
+ "pinned_spider": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@254e8332c5e14809eaf05f9cf046035a26cadca7/spider.jpg;md5;d5527b5cf141ac5ec90cc1e4371bf29a"
 }

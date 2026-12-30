@@ -32,8 +32,8 @@ SPIDER_FILE = "spider.jpg"
 # 避免 jsDelivr 主分支缓存拿到旧文件导致 md5 不匹配。
 PINNED_SPIDER = (
     "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@"
-    "6e57922d9a1b6a8ae69924289ba0bc86fb9a03ad/spider.jpg"
-    ";md5;f6a966831b4c39365c4179dce506be8d"
+    "254e8332c5e14809eaf05f9cf046035a26cadca7/spider.jpg"
+    ";md5;d5527b5cf141ac5ec90cc1e4371bf29a"
 )
 PINNED_SPIDER_MD5 = "d5527b5cf141ac5ec90cc1e4371bf29a"
 
