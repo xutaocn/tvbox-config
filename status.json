@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T11:38:52Z",
+ "updated_at": "2026-12-31T13:14:21Z",
  "sources": {
   "official_upstream": {
    "config_md5": "9e3929ea3b3559bc52937707c204a948",
@@ -7,7 +7,7 @@
    "spider_md5": "dbf6684b7a9086b866928127357a249e",
    "classes": 2974,
    "sites_total": 160,
-   "sites_kept": 98,
+   "sites_kept": 96,
    "dropped_blocklist": [
     "4k-av",
     "雪狐",
@@ -21,6 +21,8 @@
     "九合一版",
     "各种豆采集.py",
     "初见影视.py",
+    "韩圈",
+    "剧圈99",
     "tv_pref-001_AiNewLaBi",
     "tv_pref-001_AiPan1Me",
     "tv_pref-006_csp_xb_lgyys",
@@ -99,7 +101,7 @@
    "parses_kept": 28
   }
  },
- "blocklist_size": 39,
+ "blocklist_size": 41,
  "parse_blocklist_size": 18,
  "live_blocklist_size": 6,
  "doh_blocklist_size": 0,

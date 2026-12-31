@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T01:25:04Z",
+ "updated_at": "2026-12-31T13:14:21Z",
  "keys": [
   "AiNewLaBi",
   "AiPan1Me",
@@ -39,7 +39,9 @@
   "New6v",
   "美剧迷",
   "123",
-  "趣盘"
+  "趣盘",
+  "韩圈",
+  "剧圈99"
  ],
  "manual_keys": [
   "AiNewLaBi",
@@ -77,7 +79,9 @@
   "New6v",
   "美剧迷",
   "123",
-  "趣盘"
+  "趣盘",
+  "韩圈",
+  "剧圈99"
  ],
  "parse_keys": [
   "-zui-|https://jx.zui.cm/",
@@ -108,5 +112,5 @@
   "肥猫|http://我不是.肥猫.live/TV/tvzb.txt"
  ],
  "doh_names": [],
- "note": "probe.py 自动生成：只删确认死的（NXDOMAIN / 端口不通 / 假 IP / 404·410 / app 真实请求 5xx×3 / DoH 不可达）。超时不删；keys 只增不减，判活只在日志提示人工复核；manual_keys 为人工钉死，永久保留。"
+ "note": "probe.py 自动生成：只删确认死的（NXDOMAIN / 端口不通 / 假 IP / 404·410 / app 真实请求 5xx×3 / DoH 不可达）。超时不删；keys 只增不减，判活只在日志提示人工复核；manual_keys 为人工钉死，永久保留。另：搜索实测搜不出结果的站点按死源处理，由人工钉死在 manual_keys。"
 }
