@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T13:14:21Z",
+ "updated_at": "2026-12-31T21:32:04Z",
  "sources": {
   "official_upstream": {
    "config_md5": "9e3929ea3b3559bc52937707c204a948",
@@ -82,12 +82,15 @@
     "帅|http://pan.qiaoji8.com/tvbox/neibu.php",
     "365|https://chaxun.truechat365.com/",
     "parwix稳定|https://jx.bozrc.com:4433/player/",
+    "parwix1|https://jx.parwix.com:4433/player/",
+    "parwix2|https://jx.parwix.com:4433/player/analysis.php",
     "油果|http://json.youguo520.top/fufeng/",
     "EXO|https://rx.69mj.com/",
     "懒懒2|http://lanlan.ckflv.cn/",
     "公众号：肥猫宝贝|http://json.84jia.com/home/api",
     "肥猫最可爱|http://xn--ihqu10cn4c.xn--z7x900a.live/jx.php",
     "神秘的哥哥们|http://api.888484.xyz/神秘哥哥/super.php",
+    "VIP|https://6.789bh.com/",
     "米饭|https://api.json.icu/api/",
     "全民|http://api.wpsseo.cn/",
     "m3u8|https://jx.m3u8.tv/jiexi/",
@@ -98,11 +101,11 @@
     "-zui-|https://jx.zui.cm/",
     "巧技二|http://pan.qiaoji8.com/tvbox/gouzi.php"
    ],
-   "parses_kept": 28
+   "parses_kept": 25
   }
  },
  "blocklist_size": 41,
- "parse_blocklist_size": 18,
+ "parse_blocklist_size": 21,
  "live_blocklist_size": 6,
  "doh_blocklist_size": 0,
  "pinned_spider": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@f6c3123d4f91dcbb165472e60da751ff94710e95/spider.jpg;md5;dbf6684b7a9086b866928127357a249e"
