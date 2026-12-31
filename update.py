@@ -41,11 +41,12 @@ PINNED_SPIDER = (
 PINNED_SPIDER_MD5 = "dbf6684b7a9086b866928127357a249e"
 
 # 上游王二小 Guard 站点自带的 jar（oss4liview.moji.com，地址会随日期变化）。
-# 统一换成我们带 115 过滤和 Android 14 修复的同一套 Guard 包，避免 115 结果和旧加载问题回流。
+# 统一换成我们带 115 过滤、Android 14 修复和去提示的同一套 Guard 包（2026-12-31 负载），
+# 独立存为 guard.jpg，避免覆盖全局 spider.jpg；固定提交地址防止 jsDelivr 缓存旧包。
 PATCHED_GUARD_JAR = (
     "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@"
-    "ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg"
-    ";md5;4d90dd253c0c8ac3370764cac5c40364"
+    "580ee16b89bcc974a8585ca9b18c1aca44d20b55/guard.jpg"
+    ";md5;d0449f9857bf2961da4457e872d7eb93"
 )
 
 
