@@ -1,16 +1,26 @@
 {
- "updated_at": "2026-12-30T02:55:06Z",
+ "updated_at": "2026-12-31T01:26:07Z",
  "sources": {
   "official_upstream": {
-   "config_md5": "1f61a925e0d765b9ca1bcade6525e54f",
+   "config_md5": "9e3929ea3b3559bc52937707c204a948",
    "upstream_spider": "http://150.158.52.248/tgyg/spider.jar",
    "spider_md5": "dbf6684b7a9086b866928127357a249e",
    "classes": 2974,
    "sites_total": 160,
    "sites_kept": 98,
    "dropped_blocklist": [
+    "4k-av",
     "雪狐",
+    "123",
     "P123",
+    "New6v",
+    "美剧迷",
+    "迅雷吧",
+    "趣盘",
+    "咕噜1080p.py",
+    "九合一版",
+    "各种豆采集.py",
+    "初见影视.py",
     "tv_pref-001_AiNewLaBi",
     "tv_pref-001_AiPan1Me",
     "tv_pref-006_csp_xb_lgyys",
@@ -22,6 +32,17 @@
     "tv_pref-006_AliPS",
     "tv_pref-006_push_agent",
     "tv_back-023_csp_SNzy"
+   ],
+   "dropped_duplicate": [
+    "tv_pref-001_玩偶",
+    "tv_pref-001_WexAiGuaZi",
+    "tv_pref-001_WexAiDuBoKu",
+    "tv_pref-001_WexAiReBo",
+    "tv_pref-001_WexAiIkanBot",
+    "tv_pref-001_biliys",
+    "tv_pref-001_bilibili",
+    "tv_pref-001_MusicAiLiYuan",
+    "tv_pref-001_MusicAiQingTing"
    ],
    "dropped_missing_class": [
     "花卷",
@@ -78,7 +99,7 @@
    "parses_kept": 28
   }
  },
- "blocklist_size": 48,
+ "blocklist_size": 39,
  "parse_blocklist_size": 18,
  "live_blocklist_size": 6,
  "doh_blocklist_size": 0,
