@@ -530,16 +530,6 @@
    "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
   },
   {
-   "key": "tv_pref-001_玩偶",
-   "name": "玩偶┃4K·王二小",
-   "type": 3,
-   "api": "csp_AiNewWoggGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0,
-   "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
-  },
-  {
    "key": "tv_pref-001_AiNewGuanYing",
    "name": "观影┃4K·王二小",
    "type": 3,
@@ -693,30 +683,10 @@
    "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
   },
   {
-   "key": "tv_pref-001_WexAiGuaZi",
-   "name": "瓜子┃秒播·王二小",
-   "type": 3,
-   "api": "csp_WexAiGuaZiGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0,
-   "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
-  },
-  {
    "key": "tv_pref-001_WexAiGuLu",
    "name": "咕噜┃秒播·王二小",
    "type": 3,
    "api": "csp_WexAiGuLuGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0,
-   "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
-  },
-  {
-   "key": "tv_pref-001_WexAiDuBoKu",
-   "name": "独播┃秒播·王二小",
-   "type": 3,
-   "api": "csp_WexAiDuBoKuGuard",
    "searchable": 1,
    "quickSearch": 1,
    "changeable": 0,
@@ -803,16 +773,6 @@
    "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
   },
   {
-   "key": "tv_pref-001_WexAiReBo",
-   "name": "热播┃秒播·王二小",
-   "type": 3,
-   "api": "csp_WexAiReBoGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0,
-   "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
-  },
-  {
    "key": "tv_pref-001_WexAiBoBo",
    "name": "伯伯┃秒播·王二小",
    "type": 3,
@@ -820,44 +780,6 @@
    "searchable": 1,
    "quickSearch": 1,
    "changeable": 0,
-   "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
-  },
-  {
-   "key": "tv_pref-001_WexAiIkanBot",
-   "name": "爱看┃采集·王二小",
-   "type": 3,
-   "api": "csp_WexAiIkanBotGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0,
-   "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
-  },
-  {
-   "key": "tv_pref-001_biliys",
-   "name": "哔哩┃影视·王二小",
-   "type": 3,
-   "api": "csp_BiliYsGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
-  },
-  {
-   "key": "tv_pref-001_bilibili",
-   "name": "哔哩┃合集·王二小",
-   "type": 3,
-   "api": "csp_BiliGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "changeable": 0,
-   "style": {
-    "type": "rect",
-    "ratio": 1.433
-   },
-   "ext": {
-    "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkE9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--47a8ff0e68559a89a9a75b37d09a2b0854dc5a8a/bili001.txt"
-   },
    "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
   },
   {
@@ -1123,28 +1045,6 @@
     "type": "rect",
     "ratio": 2
    },
-   "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
-  },
-  {
-   "key": "tv_pref-001_MusicAiLiYuan",
-   "name": "戏曲┃秒播·王二小",
-   "type": 3,
-   "api": "csp_MusicAiLiYuanGuard",
-   "searchable": 1,
-   "changeable": 0,
-   "style": {
-    "type": "rect",
-    "ratio": 2
-   },
-   "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
-  },
-  {
-   "key": "tv_pref-001_MusicAiQingTing",
-   "name": "蜻蜓┃电台·王二小",
-   "type": 3,
-   "api": "csp_MusicAiQingTingGuard",
-   "searchable": 1,
-   "changeable": 0,
    "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@ba9f8a98f694d212a3a456f9c9cffac9d3772131/spider.jpg;md5;4d90dd253c0c8ac3370764cac5c40364"
   },
   {

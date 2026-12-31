@@ -7,7 +7,7 @@
    "spider_md5": "dbf6684b7a9086b866928127357a249e",
    "classes": 2974,
    "sites_total": 160,
-   "sites_kept": 107,
+   "sites_kept": 98,
    "dropped_blocklist": [
     "雪狐",
     "P123",
@@ -78,7 +78,7 @@
    "parses_kept": 28
   }
  },
- "blocklist_size": 39,
+ "blocklist_size": 48,
  "parse_blocklist_size": 18,
  "live_blocklist_size": 6,
  "doh_blocklist_size": 0,

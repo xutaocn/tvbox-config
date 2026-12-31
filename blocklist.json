@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T00:54:48Z",
+ "updated_at": "2026-12-31T01:16:08Z",
  "keys": [
   "AiNewLaBi",
   "AiPan1Me",
@@ -39,7 +39,16 @@
   "New6v",
   "美剧迷",
   "123",
-  "趣盘"
+  "趣盘",
+  "tv_pref-001_玩偶",
+  "tv_pref-001_WexAiGuaZi",
+  "tv_pref-001_WexAiReBo",
+  "tv_pref-001_WexAiIkanBot",
+  "tv_pref-001_biliys",
+  "tv_pref-001_bilibili",
+  "tv_pref-001_WexAiDuBoKu",
+  "tv_pref-001_MusicAiQingTing",
+  "tv_pref-001_MusicAiLiYuan"
  ],
  "manual_keys": [
   "AiNewLaBi",
@@ -77,7 +86,16 @@
   "New6v",
   "美剧迷",
   "123",
-  "趣盘"
+  "趣盘",
+  "tv_pref-001_玩偶",
+  "tv_pref-001_WexAiGuaZi",
+  "tv_pref-001_WexAiReBo",
+  "tv_pref-001_WexAiIkanBot",
+  "tv_pref-001_biliys",
+  "tv_pref-001_bilibili",
+  "tv_pref-001_WexAiDuBoKu",
+  "tv_pref-001_MusicAiQingTing",
+  "tv_pref-001_MusicAiLiYuan"
  ],
  "parse_keys": [
   "-zui-|https://jx.zui.cm/",
