@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""每日更新 TVBox 配置：只发布 merged.json，站点直接沿用官方上游。
+"""每日更新 TVBox 配置：只发布 merged.json，站点基于官方上游净化。
 
-只做五类清理：
+处理规则：
 1. 按 blocklist.json 剔除确认死链/死解析/死 DoH（含人工钉死的 115-only 源）；
-2. 直播字段统一置空（保留 lives 键，值为 []）；
-3. 仅对没有站点级 jar 的 csp_ 站点校验本地修补版 spider 的类，缺类站点剔除；
+2. 王二小 Guard 站点（key 以 tv_pref-001_ 开头或名称含「王二小」）整体剔除；
+3. 直播字段统一置空（保留 lives 键，值为 []）；
+4. 仅对没有站点级 jar 的 csp_ 站点校验本地修补版 spider 的类，缺类站点剔除；
    有站点级 jar 的站点按上游原样保留，不再误判；
-4. 站点名去掉 emoji/图标，首页（豆瓣）显示名改为「豆瓣」，其余名称与顺序保持上游默认；
-5. 按品牌去重：王二小 Guard 站点与官方站点品牌相同时，只保留官方站点。
+5. 站点名去掉 emoji/图标，首页站点（key=豆瓣）显示名改为「豆瓣热门」；
+6. 排序：首页站点固定第一位，名称含 4K 的站点紧随其后优先，其余保持上游相对顺序。
 上游拉取失败时保留旧 merged.json。
 """
 import hashlib
@@ -25,9 +26,8 @@ UPSTREAM = "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.
 UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
 
 HOME_KEY = "豆瓣"
-HOME_NAME = "豆瓣"
+HOME_NAME = "豆瓣热门"
 GUARD_KEY_PREFIX = "tv_pref-001_"
-NAME_SPLIT_RE = re.compile(r"[┃｜•·\s]+")
 ICON_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u200D\uFE0F\uFE0E\u20E3]")
 
 SPIDER_FILE = "spider.jpg"
@@ -39,15 +39,6 @@ PINNED_SPIDER = (
     ";md5;dbf6684b7a9086b866928127357a249e"
 )
 PINNED_SPIDER_MD5 = "dbf6684b7a9086b866928127357a249e"
-
-# 上游王二小 Guard 站点自带的 jar（oss4liview.moji.com，地址会随日期变化）。
-# 统一换成我们带 115 过滤、Android 14 修复和去提示的同一套 Guard 包（2026-12-31 负载），
-# 独立存为 guard.jpg，避免覆盖全局 spider.jpg；固定提交地址防止 jsDelivr 缓存旧包。
-PATCHED_GUARD_JAR = (
-    "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@"
-    "580ee16b89bcc974a8585ca9b18c1aca44d20b55/guard.jpg"
-    ";md5;d0449f9857bf2961da4457e872d7eb93"
-)
 
 
 def log(msg):
@@ -175,32 +166,40 @@ def clean_site_name(name):
     return text or str(name).strip()
 
 
-def site_brand(site):
-    """取站点名的品牌词：去装饰后按分隔符取第一段，忽略大小写。"""
-    name = clean_site_name(site.get("name", ""))
-    return NAME_SPLIT_RE.split(name, 1)[0].strip().casefold()
-
-
 def is_guard_site(site):
     """王二小 Guard 站点：优先按上游 key 前缀识别，名称带「王二小」也兜底识别。"""
     return (str(site.get("key", "")).startswith(GUARD_KEY_PREFIX)
             or "王二小" in str(site.get("name", "")))
 
 
-def dedup_guard_sites(cfg):
-    """同一品牌的官方站点与王二小 Guard 站点重复时，只保留官方站点。"""
-    sites = cfg.get("sites", [])
-    official_brands = {site_brand(s) for s in sites if not is_guard_site(s)}
+def drop_guard_sites(cfg):
+    """王二小 Guard 站点整体剔除，一个都不保留。"""
     kept, dropped = [], []
-    for s in sites:
-        brand = site_brand(s)
-        if is_guard_site(s) and brand and brand in official_brands:
+    for s in cfg.get("sites", []):
+        if is_guard_site(s):
             dropped.append(str(s.get("key", "")))
             continue
         kept.append(s)
     out = dict(cfg)
     out["sites"] = kept
     return out, dropped
+
+
+def is_4k_site(site):
+    """名称含 4K（不区分大小写）的站点。"""
+    return "4k" in clean_site_name(site.get("name", "")).casefold()
+
+
+def order_sites(cfg):
+    """首页站点（key=豆瓣）固定第一位，名称带 4K 的站点紧随其后优先，其余保持上游相对顺序。"""
+    sites = cfg.get("sites", [])
+    home = [s for s in sites if str(s.get("key", "")) == HOME_KEY]
+    rest = [s for s in sites if str(s.get("key", "")) != HOME_KEY]
+    four_k = [s for s in rest if is_4k_site(s)]
+    others = [s for s in rest if not is_4k_site(s)]
+    out = dict(cfg)
+    out["sites"] = home + four_k + others
+    return out
 
 
 def clean_sites(cfg, classes, block):
@@ -215,9 +214,6 @@ def clean_sites(cfg, classes, block):
         s = dict(s)
         s["name"] = HOME_NAME if key == HOME_KEY else clean_site_name(s.get("name", ""))
         jar = str(s.get("jar", "")).strip()
-        if jar and is_guard_site(s):
-            s["jar"] = PATCHED_GUARD_JAR
-            jar = PATCHED_GUARD_JAR
         # 只有没有站点级 jar 的 csp_ 站点才依赖全局 spider；缺类才真是死源。
         if not jar and s.get("type") == 3 and api.startswith("csp_") \
                 and api[4:] not in classes:
@@ -261,11 +257,12 @@ def main():
         raw = fetch(UPSTREAM)
         cfg = json.loads(raw.decode("utf-8"))
         upstream_spider = str(cfg.get("spider", ""))
-        cleaned, dropped_block, dropped_class = clean_sites(cfg, classes, block)
-        cleaned, dropped_duplicate = dedup_guard_sites(cleaned)
+        cleaned, dropped_guard = drop_guard_sites(cfg)
+        cleaned, dropped_block, dropped_class = clean_sites(cleaned, classes, block)
         cleaned, dropped_parses = clean_parses(cleaned, pblock)
         cleaned = clean_doh(cleaned, dblock)
         out = drop_lives(cleaned)
+        out = order_sites(out)
         out["spider"] = PINNED_SPIDER
         require_home(out, classes, "merged")
         write_json("merged.json", out)
@@ -276,15 +273,15 @@ def main():
             "classes": len(classes),
             "sites_total": len(cfg.get("sites", [])),
             "sites_kept": len(out["sites"]),
+            "dropped_guard": dropped_guard,
             "dropped_blocklist": dropped_block,
-            "dropped_duplicate": dropped_duplicate,
             "dropped_missing_class": dropped_class,
             "dropped_parses": dropped_parses,
             "parses_kept": len(out.get("parses", [])),
         }
-        log("merged ok: %d/%d 站，blocklist 剔除 %d，重复品牌剔除 %d，缺类剔除 %d，解析剔除 %d，保留 %d" % (
-            len(out["sites"]), len(cfg.get("sites", [])), len(dropped_block),
-            len(dropped_duplicate), len(dropped_class), len(dropped_parses),
+        log("merged ok: %d/%d 站，王二小剔除 %d，blocklist 剔除 %d，缺类剔除 %d，解析剔除 %d，保留 %d" % (
+            len(out["sites"]), len(cfg.get("sites", [])), len(dropped_guard),
+            len(dropped_block), len(dropped_class), len(dropped_parses),
             len(out.get("parses", []))))
     except Exception as e:
         log("upstream FAIL: %r（merged.json 保留旧文件）" % (e,))
