@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T14:39:29Z",
+ "updated_at": "2027-01-01T14:39:46Z",
  "sources": {
   "official_upstream": {
    "config_md5": "9e3929ea3b3559bc52937707c204a948",
@@ -7,7 +7,7 @@
    "spider_md5": "dbf6684b7a9086b866928127357a249e",
    "classes": 2974,
    "sites_total": 160,
-   "sites_kept": 91,
+   "sites_kept": 89,
    "dropped_blocklist": [
     "指南",
     "人人",
@@ -30,6 +30,8 @@
     "剧圈99",
     "tv_pref-001_AiNewLaBi",
     "tv_pref-001_AiPan1Me",
+    "tv_pref-001_Emby",
+    "tv_pref-001_Emby001",
     "tv_pref-006_csp_xb_lgyys",
     "tv_pref-006_nbys",
     "tv_pref-006_Gitcafe",
@@ -109,7 +111,7 @@
    "parses_kept": 25
   }
  },
- "blocklist_size": 46,
+ "blocklist_size": 48,
  "parse_blocklist_size": 21,
  "live_blocklist_size": 6,
  "doh_blocklist_size": 0,

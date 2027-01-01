@@ -177,29 +177,6 @@
    "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@580ee16b89bcc974a8585ca9b18c1aca44d20b55/guard.jpg;md5;d0449f9857bf2961da4457e872d7eb93"
   },
   {
-   "key": "tv_pref-001_Emby",
-   "name": "Emby┃4K",
-   "type": 3,
-   "api": "csp_EmbyGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0,
-   "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@580ee16b89bcc974a8585ca9b18c1aca44d20b55/guard.jpg;md5;d0449f9857bf2961da4457e872d7eb93"
-  },
-  {
-   "key": "tv_pref-001_Emby001",
-   "name": "Emby001┃4K",
-   "type": 3,
-   "api": "csp_EmbyDiyGuard",
-   "searchable": 1,
-   "quickSearch": 1,
-   "changeable": 0,
-   "ext": {
-    "embynumber": 0
-   },
-   "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@580ee16b89bcc974a8585ca9b18c1aca44d20b55/guard.jpg;md5;d0449f9857bf2961da4457e872d7eb93"
-  },
-  {
    "key": "双星",
    "name": "双星 • 4K",
    "type": 3,
