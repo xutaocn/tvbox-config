@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T13:52:10Z",
+ "updated_at": "2027-01-01T13:52:34Z",
  "sources": {
   "official_upstream": {
    "config_md5": "9e3929ea3b3559bc52937707c204a948",
@@ -7,7 +7,7 @@
    "spider_md5": "dbf6684b7a9086b866928127357a249e",
    "classes": 2974,
    "sites_total": 160,
-   "sites_kept": 93,
+   "sites_kept": 92,
    "dropped_blocklist": [
     "指南",
     "人人",
@@ -19,6 +19,7 @@
     "New6v",
     "美剧迷",
     "迅雷吧",
+    "drpy_js_310直播",
     "趣盘",
     "咕噜1080p.py",
     "九合一版",
@@ -107,7 +108,7 @@
    "parses_kept": 25
   }
  },
- "blocklist_size": 44,
+ "blocklist_size": 45,
  "parse_blocklist_size": 21,
  "live_blocklist_size": 6,
  "doh_blocklist_size": 0,
