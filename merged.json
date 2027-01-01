@@ -47,19 +47,6 @@
    "timeout": 60
   },
   {
-   "key": "双星",
-   "name": "双星 • 4K",
-   "type": 3,
-   "api": "csp_ShuangXing",
-   "searchable": 1,
-   "quickSearch": 0,
-   "filterable": 0,
-   "style": {
-    "type": "list"
-   },
-   "timeout": 60
-  },
-  {
    "key": "tv_pref-001_花卷",
    "name": "花卷┃4K",
    "type": 3,
@@ -211,6 +198,19 @@
     "embynumber": 0
    },
    "jar": "https://testingcf.jsdelivr.net/gh/xutaocn/tvbox-config@580ee16b89bcc974a8585ca9b18c1aca44d20b55/guard.jpg;md5;d0449f9857bf2961da4457e872d7eb93"
+  },
+  {
+   "key": "双星",
+   "name": "双星 • 4K",
+   "type": 3,
+   "api": "csp_ShuangXing",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "style": {
+    "type": "list"
+   },
+   "timeout": 60
   },
   {
    "key": "荐片",

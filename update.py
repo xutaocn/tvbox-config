@@ -9,7 +9,8 @@
    有站点级 jar 的站点按上游原样保留，不再误判；
 4. 站点名去掉 emoji/图标和「王二小」字样，首页站点（key=豆瓣）显示名改为「豆瓣热门」；
 5. 按品牌去重：王二小 Guard 站点与官方站点品牌相同时，只保留官方站点；
-6. 排序：首页站点固定第一位，名称含 4K 的站点紧随其后优先，其余保持上游相对顺序。
+6. 排序：首页站点固定第一位，名称含 4K 的站点紧随其后优先，其余保持上游相对顺序；
+   其中「双星」固定排在整个 4K 组的末尾（全部 4K 站之后、其余站点之前）。
 上游拉取失败时保留旧 merged.json。
 """
 import hashlib
@@ -27,6 +28,8 @@ UA = "Mozilla/5.0 (Linux; Android 14; armv7l) AppleWebKit/537.36 TVBox"
 
 HOME_KEY = "豆瓣"
 HOME_NAME = "豆瓣热门"
+# 这些 4K 站点固定排在整个 4K 组的末尾（全部 4K 站之后、其余站点之前）
+TAIL_4K_KEYS = {"双星"}
 GUARD_KEY_PREFIX = "tv_pref-001_"
 NAME_SPLIT_RE = re.compile(r"[┃｜•·\s]+")
 ICON_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u200D\uFE0F\uFE0E\u20E3]")
@@ -211,14 +214,17 @@ def is_4k_site(site):
 
 
 def order_sites(cfg):
-    """首页站点（key=豆瓣）固定第一位，名称带 4K 的站点紧随其后优先，其余保持上游相对顺序。"""
+    """首页站点（key=豆瓣）固定第一位，名称带 4K 的站点紧随其后优先，其余保持上游相对顺序。
+    TAIL_4K_KEYS 里的站点排在整个 4K 组的末尾（全部 4K 站之后、其余站点之前）。"""
     sites = cfg.get("sites", [])
     home = [s for s in sites if str(s.get("key", "")) == HOME_KEY]
     rest = [s for s in sites if str(s.get("key", "")) != HOME_KEY]
     four_k = [s for s in rest if is_4k_site(s)]
+    four_k_main = [s for s in four_k if str(s.get("key", "")) not in TAIL_4K_KEYS]
+    four_k_tail = [s for s in four_k if str(s.get("key", "")) in TAIL_4K_KEYS]
     others = [s for s in rest if not is_4k_site(s)]
     out = dict(cfg)
-    out["sites"] = home + four_k + others
+    out["sites"] = home + four_k_main + four_k_tail + others
     return out
 
 
