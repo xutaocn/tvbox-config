@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T13:51:40Z",
+ "updated_at": "2027-01-01T13:52:10Z",
  "sources": {
   "official_upstream": {
    "config_md5": "9e3929ea3b3559bc52937707c204a948",
@@ -7,9 +7,10 @@
    "spider_md5": "dbf6684b7a9086b866928127357a249e",
    "classes": 2974,
    "sites_total": 160,
-   "sites_kept": 94,
+   "sites_kept": 93,
    "dropped_blocklist": [
     "指南",
+    "人人",
     "4k-av",
     "雪狐",
     "123",
@@ -106,7 +107,7 @@
    "parses_kept": 25
   }
  },
- "blocklist_size": 43,
+ "blocklist_size": 44,
  "parse_blocklist_size": 21,
  "live_blocklist_size": 6,
  "doh_blocklist_size": 0,
