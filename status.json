@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T13:52:34Z",
+ "updated_at": "2027-01-01T13:56:22Z",
  "sources": {
   "official_upstream": {
    "config_md5": "9e3929ea3b3559bc52937707c204a948",
@@ -7,7 +7,7 @@
    "spider_md5": "dbf6684b7a9086b866928127357a249e",
    "classes": 2974,
    "sites_total": 160,
-   "sites_kept": 92,
+   "sites_kept": 91,
    "dropped_blocklist": [
     "指南",
     "人人",
@@ -25,6 +25,7 @@
     "九合一版",
     "各种豆采集.py",
     "初见影视.py",
+    "预告",
     "韩圈",
     "剧圈99",
     "tv_pref-001_AiNewLaBi",
@@ -108,7 +109,7 @@
    "parses_kept": 25
   }
  },
- "blocklist_size": 45,
+ "blocklist_size": 46,
  "parse_blocklist_size": 21,
  "live_blocklist_size": 6,
  "doh_blocklist_size": 0,
